@@ -7,9 +7,9 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakart
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'IntentDiff Studio — Cryptographic Clear Signing Verifier',
+  title: 'IntentDiff Studio — Solana Clear Signing Verifier',
   description:
-    'PR-time Clear Signing conformance & blind-spot mutation verifier for Solana dApps (sRFC 39 / 41 + Codama).',
+    'PR-time Clear Signing conformance, blind-spot mutation testing, sRFC 41 flow collapse, and live Solana chain auditing.',
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`dark ${syne.variable} ${jakarta.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-[#090B0E] text-[#F3F4F0] font-sans antialiased selection:bg-[#22C55E]/25 selection:text-[#F3F4F0]">
+      <body className="min-h-screen bg-[#05070B] text-[#F5F7FA] font-sans antialiased selection:bg-[#22C55E]/25 selection:text-[#F5F7FA]">
         {children}
       </body>
     </html>

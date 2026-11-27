@@ -54,7 +54,7 @@ export function WalletMockCard({
 
   return (
     <div
-      className={`relative bg-[#0B0E12] border ${borderTone} transition-colors duration-200 flex flex-col justify-between overflow-hidden`}
+      className={`relative liquid-glass rounded-[22px] border ${borderTone} transition-all duration-200 flex flex-col justify-between overflow-hidden`}
     >
       {/* Tactile hardware side button indicators */}
       <div
@@ -195,16 +195,16 @@ export function WalletMockCard({
         )}
       </div>
 
-      {/* Interactive Tactile Hardware Confirmation Bar */}
-      <div className="px-3.5 py-2.5 border-t border-[#202630] bg-[#0E1116]">
+      {/* Interactive Tactile Liquid Glass Confirmation Bar */}
+      <div className="px-3.5 py-2.5 border-t border-white/10 bg-black/35">
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setDecision(decision === 'rejected' ? 'idle' : 'rejected')}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
               decision === 'rejected'
                 ? 'border-[#EF4444]/60 bg-[#EF4444]/15 text-[#EF4444]'
-                : 'border-[#252D39] bg-[#12161D] text-[#9AA3AF] hover:text-[#F3F4F0] hover:border-[#3A4556]'
+                : 'border-white/14 bg-white/[0.05] text-[#A3B0C2] hover:text-white hover:border-white/30'
             }`}
           >
             <X className="w-3.5 h-3.5" />
@@ -213,12 +213,12 @@ export function WalletMockCard({
           <button
             type="button"
             onClick={() => setDecision(decision === 'signed' ? 'idle' : 'signed')}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
               decision === 'signed'
                 ? blindSpotAlert || status !== 'PASS'
                   ? 'border-[#EF4444] bg-[#EF4444]/20 text-[#EF4444]'
                   : 'border-[#22C55E] bg-[#22C55E]/15 text-[#22C55E]'
-                : 'border-[#2E3744] bg-[#161B24] text-[#F3F4F0] hover:border-[#F3F4F0]/50'
+                : 'border-white/20 bg-white/[0.09] text-white hover:border-white/40'
             }`}
           >
             <Check className="w-3.5 h-3.5" />
