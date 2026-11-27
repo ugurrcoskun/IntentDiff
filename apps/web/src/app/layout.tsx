@@ -24,7 +24,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'IntentDiff Studio — Solana Clear Signing Verifier',
+  title: 'IntentDiff — Solana Clear Signing Verifier',
   description:
     'PR-time Clear Signing conformance, blind-spot mutation testing, sRFC 41 flow collapse, and live Solana chain auditing.',
 };
@@ -39,7 +39,41 @@ export default function RootLayout({
       lang="en"
       className={`dark ${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-[#04060A] text-[#F5F7FA] font-sans antialiased selection:bg-emerald-400/25 selection:text-white">
+      <body className="min-h-screen bg-[#000000] text-[#F5F5F7] font-sans antialiased selection:bg-white/20 selection:text-white">
+        {/* SVG Optical Refraction Map for Apple Liquid Glass (Chromium progressive enhancement) */}
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          className="fixed pointer-events-none opacity-0"
+        >
+          <defs>
+            <filter
+              id="apple-liquid-glass"
+              x="0%"
+              y="0%"
+              width="100%"
+              height="100%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.008 0.012"
+                numOctaves="2"
+                seed="7"
+                result="noise"
+              />
+              <feGaussianBlur stdDeviation="2.5" in="noise" result="softNoise" />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="softNoise"
+                scale="18"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
         {children}
       </body>
     </html>

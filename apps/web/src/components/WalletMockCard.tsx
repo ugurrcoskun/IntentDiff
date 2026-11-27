@@ -6,7 +6,6 @@ import {
   AlertOctagon,
   AlertTriangle,
   Check,
-  Cpu,
   Lock,
   ShieldAlert,
   ShieldCheck,
@@ -30,7 +29,7 @@ export function WalletMockCard({
   preview,
   status,
   errorMessage,
-  deviceLabel = 'SECURE ELEMENT · sRFC-39',
+  deviceLabel = 'Secure Enclave · sRFC 39',
   variant = 'primary',
   blindSpotAlert = false,
   frozenNotice = false,
@@ -40,79 +39,58 @@ export function WalletMockCard({
   const palette = getStatusPalette(blindSpotAlert ? 'FAIL' : status);
 
   const borderTone = blindSpotAlert
-    ? 'border-red-400/70 animate-blindspot'
+    ? 'border-[#FF453A]/70 animate-blindspot'
     : variant === 'mutated' && status === 'PASS'
-      ? 'border-emerald-400/45'
-      : 'border-white/14';
+      ? 'border-[#30D158]/45'
+      : 'border-white/16';
 
   const statusLedColor = blindSpotAlert
-    ? 'bg-red-400 shadow-[0_0_10px_rgba(248,113,113,0.9)]'
+    ? 'bg-[#FF453A] shadow-[0_0_10px_rgba(255,69,58,0.85)]'
     : status === 'PASS'
-      ? 'bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]'
+      ? 'bg-[#30D158] shadow-[0_0_10px_rgba(48,209,88,0.85)]'
       : status === 'UNVERIFIABLE'
-        ? 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)]'
-        : 'bg-red-400 shadow-[0_0_10px_rgba(248,113,113,0.9)]';
+        ? 'bg-[#FF9F0A] shadow-[0_0_10px_rgba(255,159,10,0.85)]'
+        : 'bg-[#FF453A] shadow-[0_0_10px_rgba(255,69,58,0.85)]';
 
   return (
     <div
-      className={`relative liquid-glass rounded-[28px] border ${borderTone} transition-all duration-300 flex flex-col justify-between overflow-hidden`}
+      className={`relative liquid-glass rounded-[32px] border ${borderTone} transition-all duration-300 flex flex-col justify-between overflow-hidden`}
     >
-      {/* Tactile Metallic Side Hardware Buttons */}
-      <div
-        aria-hidden="true"
-        className="absolute right-0 top-12 w-[3px] h-8 rounded-l-full bg-white/25"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute right-0 top-24 w-[3px] h-8 rounded-l-full bg-white/20"
-      />
-
-      {/* Titanium Liquid Glass Top Bezel */}
-      <div className="flex items-center justify-between gap-2 px-4.5 py-3.5 border-b border-white/10 bg-white/[0.03]">
+      {/* Apple Dynamic Island Style Top Header */}
+      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.025]">
         <div className="flex items-center gap-2 min-w-0">
-          <Cpu className="w-4 h-4 text-sky-300/85 shrink-0" />
-          <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-[#CBD5E1] truncate">
+          <Lock className="w-3.5 h-3.5 text-[#A1A1A6] shrink-0" />
+          <span className="font-sans text-xs font-medium text-[#D1D1D6] truncate">
             {deviceLabel}
           </span>
         </div>
+
+        {/* Dynamic Island Status Pill */}
         <div className="flex items-center gap-2 shrink-0">
           {frozenNotice && (
-            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-400/40">
-              SCREEN FROZEN
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF453A]/15 text-[#FF453A] border border-[#FF453A]/45">
+              Frozen
             </span>
           )}
-          <span className={`w-2.5 h-2.5 rounded-full ${statusLedColor}`} />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-white/12 font-mono text-[11px] uppercase">
+            <span className={`w-2 h-2 rounded-full ${statusLedColor}`} />
+            <span className={palette.text}>{blindSpotAlert ? 'Blind Spot' : status}</span>
+          </span>
         </div>
       </div>
 
       {/* Recessed OLED Clear Signing Viewport */}
       <div
-        className={`relative hardware-scanlines bg-[#04060A]/92 ${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4`}
+        className={`relative hardware-scanlines bg-[#060609]/92 ${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4`}
       >
-        {/* Top Screen Header */}
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-          <div className="flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#94A3B8]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A3B8]">
-              Review Transaction
-            </span>
-          </div>
-          <span
-            className={`font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${palette.bg} ${palette.text} ${palette.border}`}
-          >
-            {blindSpotAlert ? 'BLIND SPOT' : status}
-          </span>
-        </div>
-
-        {/* Rendered Codama Output (Strictly Live) */}
         {preview ? (
           <>
             <div className="space-y-1.5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A3B8]">
-                {preview.intent ?? 'Instruction Intent'}
+              <div className="font-sans text-xs font-medium text-[#A1A1A6]">
+                {preview.intent ?? 'Transaction Intent'}
               </div>
               <p
-                className={`font-display font-semibold tracking-[-0.015em] text-white leading-snug break-words ${
+                className={`font-display font-semibold tracking-[-0.02em] text-white leading-snug break-words ${
                   compact ? 'text-[17px]' : 'text-[19px]'
                 }`}
               >
@@ -122,8 +100,8 @@ export function WalletMockCard({
               </p>
             </div>
 
-            {/* Structured On-Device Fields */}
-            <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] overflow-hidden">
+            {/* iOS Grouped Inset Fields */}
+            <div className="rounded-2xl liquid-well divide-y divide-white/[0.07] overflow-hidden">
               {preview.fields.length > 0 ? (
                 preview.fields.map((field, idx) => {
                   const looksLikeAddress =
@@ -133,7 +111,7 @@ export function WalletMockCard({
                       key={`${field.label}-${idx}`}
                       className="flex items-baseline justify-between gap-3 px-4 py-3 text-xs"
                     >
-                      <span className="font-sans text-xs font-medium text-[#94A3B8] shrink-0">
+                      <span className="font-sans text-xs font-medium text-[#A1A1A6] shrink-0">
                         {field.label}
                       </span>
                       <span
@@ -148,35 +126,35 @@ export function WalletMockCard({
                   );
                 })
               ) : (
-                <div className="px-4 py-3 font-mono text-xs text-amber-300">
+                <div className="px-4 py-3 font-sans text-xs text-[#FF9F0A]">
                   No display fields emitted by Codama AST.
                 </div>
               )}
             </div>
 
-            {/* Collapsible Raw Codama Rendered Text */}
+            {/* Collapsible Raw Codama Output */}
             {preview.renderedText && (
               <details className="rounded-xl border border-white/[0.08] bg-white/[0.02] group">
-                <summary className="px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A3B8] hover:text-white cursor-pointer list-none flex items-center justify-between">
+                <summary className="px-3.5 py-2.5 font-sans text-xs font-medium text-[#A1A1A6] hover:text-white cursor-pointer list-none flex items-center justify-between">
                   <span>Raw Codama Output</span>
-                  <span className="text-[11px] text-[#64748B] group-open:hidden">Show</span>
-                  <span className="text-[11px] text-[#64748B] hidden group-open:inline">Hide</span>
+                  <span className="text-[11px] text-[#6E6E73] group-open:hidden">Show</span>
+                  <span className="text-[11px] text-[#6E6E73] hidden group-open:inline">Hide</span>
                 </summary>
-                <div className="px-3.5 pb-3 pt-1.5 border-t border-white/[0.06] font-mono text-xs text-[#CBD5E1] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
+                <div className="px-3.5 pb-3 pt-1.5 border-t border-white/[0.06] font-mono text-xs text-[#D1D1D6] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
                   {preview.renderedText}
                 </div>
               </details>
             )}
           </>
         ) : (
-          <div className="rounded-2xl flex flex-col items-start gap-2.5 py-5 px-4 border border-amber-400/35 bg-amber-500/[0.08]">
-            <div className="flex items-center gap-2 text-amber-300">
+          <div className="rounded-2xl flex flex-col items-start gap-2.5 py-5 px-4 border border-[#FF9F0A]/40 bg-[#FF9F0A]/[0.08]">
+            <div className="flex items-center gap-2 text-[#FF9F0A]">
               <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                CLEAR SIGNING BLOCKED
+              <span className="font-sans text-xs font-semibold uppercase tracking-wider">
+                Clear Signing Blocked
               </span>
             </div>
-            <p className="font-sans text-xs text-[#E2E8F0] leading-relaxed break-words">
+            <p className="font-sans text-xs text-[#E5E5EA] leading-relaxed break-words">
               {errorMessage ??
                 'No verified preview could be generated for this transaction message.'}
             </p>
@@ -185,29 +163,28 @@ export function WalletMockCard({
 
         {/* Blind Spot / Warning Callout */}
         {blindSpotAlert && (
-          <div className="rounded-2xl flex items-start gap-2.5 px-4 py-3 bg-red-500/12 border border-red-400/45 text-red-100">
-            <AlertOctagon className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+          <div className="rounded-2xl flex items-start gap-2.5 px-4 py-3 bg-[#FF453A]/14 border border-[#FF453A]/45 text-[#FFD0CD]">
+            <AlertOctagon className="w-4 h-4 text-[#FF453A] shrink-0 mt-0.5" />
             <div className="font-sans text-xs leading-relaxed">
-              <strong className="block font-mono text-[11px] uppercase tracking-wider text-red-300 mb-0.5">
-                WYSIWYS VIOLATION
+              <strong className="block font-semibold text-[#FF453A] mb-0.5">
+                WYSIWYS Violation
               </strong>
-              User sees identical hardware prompt while critical signed bytes
-              changed underneath.
+              User sees an identical prompt while critical signed bytes changed underneath.
             </div>
           </div>
         )}
       </div>
 
-      {/* Interactive Tactile Liquid Glass Confirmation Bar */}
-      <div className="px-4.5 py-3.5 border-t border-white/10 bg-black/40">
+      {/* Apple Tactile Liquid Glass Confirmation Bar */}
+      <div className="px-5 py-3.5 border-t border-white/[0.08] bg-black/50">
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => setDecision(decision === 'rejected' ? 'idle' : 'rejected')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
               decision === 'rejected'
-                ? 'border-red-400/60 bg-red-500/18 text-red-200'
-                : 'border-white/14 bg-white/[0.05] text-[#CBD5E1] hover:text-white hover:border-white/30'
+                ? 'border-[#FF453A]/60 bg-[#FF453A]/20 text-[#FF453A]'
+                : 'border-white/14 bg-white/[0.07] text-[#E5E5EA] hover:text-white hover:bg-white/[0.12]'
             }`}
           >
             <X className="w-4 h-4" />
@@ -216,12 +193,12 @@ export function WalletMockCard({
           <button
             type="button"
             onClick={() => setDecision(decision === 'signed' ? 'idle' : 'signed')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
               decision === 'signed'
                 ? blindSpotAlert || status !== 'PASS'
-                  ? 'border-red-400 bg-red-500/20 text-red-200'
-                  : 'border-emerald-400 bg-emerald-500/18 text-emerald-200'
-                : 'border-white/22 bg-white/[0.1] text-white hover:border-white/40 hover:bg-white/[0.15]'
+                  ? 'border-[#FF453A] bg-[#FF453A]/22 text-[#FF453A]'
+                  : 'border-[#30D158] bg-[#30D158]/20 text-[#30D158]'
+                : 'bg-white text-black border-white hover:bg-white/90'
             }`}
           >
             <Check className="w-4 h-4" />
@@ -240,10 +217,10 @@ export function WalletMockCard({
               <div
                 className={`rounded-xl px-3.5 py-2.5 font-sans text-xs border flex items-center gap-2 ${
                   decision === 'rejected'
-                    ? 'border-white/15 bg-white/[0.04] text-[#CBD5E1]'
+                    ? 'border-white/14 bg-white/[0.05] text-[#D1D1D6]'
                     : blindSpotAlert || status !== 'PASS'
-                      ? 'border-red-400/50 bg-red-500/12 text-red-200'
-                      : 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200'
+                      ? 'border-[#FF453A]/50 bg-[#FF453A]/14 text-[#FFD0CD]'
+                      : 'border-[#30D158]/40 bg-[#30D158]/14 text-[#B8F5C8]'
                 }`}
               >
                 {decision === 'rejected' ? (
@@ -255,16 +232,13 @@ export function WalletMockCard({
                   <>
                     <ShieldAlert className="w-4 h-4 shrink-0" />
                     <span>
-                      DANGER: User would have signed a compromised or drifted
-                      transaction!
+                      DANGER: User would have signed a compromised transaction!
                     </span>
                   </>
                 ) : (
                   <>
                     <ShieldCheck className="w-4 h-4 shrink-0" />
-                    <span>
-                      Verified Clear Signing mock approved (simulation only).
-                    </span>
+                    <span>Verified Clear Signing mock approved (simulation only).</span>
                   </>
                 )}
               </div>
