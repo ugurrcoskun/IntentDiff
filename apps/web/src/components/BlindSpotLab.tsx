@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Activity,
   AlertOctagon,
@@ -49,70 +50,76 @@ function ToggleSwitchCard({
 }: ToggleCardProps) {
   const activeBorder =
     dangerTone === 'amber'
-      ? 'border-[#F59E0B]/70 bg-[#F59E0B]/[0.08]'
-      : 'border-[#EF4444]/70 bg-[#EF4444]/[0.08]';
+      ? 'border-amber-400/55 bg-amber-500/[0.1]'
+      : 'border-red-400/55 bg-red-500/[0.1]';
   const activeBadge =
     dangerTone === 'amber'
-      ? 'text-[#F59E0B] border-[#F59E0B]/50'
-      : 'text-[#EF4444] border-[#EF4444]/50';
+      ? 'text-amber-300 border-amber-400/45 bg-amber-500/15'
+      : 'text-red-300 border-red-400/45 bg-red-500/15';
 
   return (
-    <button
+    <motion.button
       type="button"
+      whileTap={{ scale: 0.985 }}
       onClick={onToggle}
       aria-pressed={active}
-      className={`text-left w-full p-3 border transition-all cursor-pointer flex items-start justify-between gap-3 ${
+      className={`text-left w-full p-4 rounded-2xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
         active
           ? activeBorder
-          : 'border-[#202630] bg-[#0B0E13] hover:border-[#343F4F]'
+          : 'border-white/[0.08] bg-black/35 hover:border-white/20 hover:bg-white/[0.04]'
       }`}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#8792A1]">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#64748B]">
             {category}
           </span>
           {active && (
             <span
-              className={`font-mono text-[9px] uppercase px-1.5 py-0.2 border ${activeBadge}`}
+              className={`font-mono text-[9px] uppercase px-2 py-0.5 rounded-full border ${activeBadge}`}
             >
               ARMED
             </span>
           )}
         </div>
-        <div className="font-mono text-xs font-semibold text-[#F3F4F0] leading-snug">
+        <div className="font-display text-[13px] font-semibold text-white leading-snug">
           {title}
         </div>
-        <div className="font-mono text-[10px] text-[#9AA3AF] mt-0.5 leading-snug">
+        <div className="font-mono text-[10px] text-[#94A3B8] mt-1 leading-snug">
           {subtitle}
         </div>
       </div>
 
-      {/* Crisp Square Mechanical Toggle */}
+      {/* Apple iOS Liquid Glass Spring Toggle */}
       <div
-        className={`w-9 h-5 shrink-0 border flex items-center p-0.5 transition-colors mt-0.5 ${
+        className={`w-10 h-6 rounded-full shrink-0 border flex items-center p-0.5 transition-colors mt-0.5 ${
           active
             ? dangerTone === 'amber'
-              ? 'border-[#F59E0B] bg-[#F59E0B]/20 justify-end'
-              : 'border-[#EF4444] bg-[#EF4444]/20 justify-end'
-            : 'border-[#2E3744] bg-[#090B0E] justify-start'
+              ? 'border-amber-400/70 bg-amber-500/30 justify-end'
+              : 'border-red-400/70 bg-red-500/30 justify-end'
+            : 'border-white/15 bg-black/50 justify-start'
         }`}
       >
-        <div
-          className={`w-3.5 h-3.5 ${
+        <motion.div
+          layout
+          transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+          className={`w-4 h-4 rounded-full shadow-sm ${
             active
               ? dangerTone === 'amber'
-                ? 'bg-[#F59E0B]'
-                : 'bg-[#EF4444]'
-              : 'bg-[#646E7C]'
+                ? 'bg-amber-300'
+                : 'bg-red-300'
+              : 'bg-[#64748B]'
           }`}
         />
       </div>
-    </button>
+    </motion.button>
   );
 }
 
-export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: BlindSpotLabProps) {
+export function BlindSpotLab({
+  initialFlow = 'swap.exactIn',
+  initialFaults,
+}: BlindSpotLabProps) {
   const hasPresetFaults = Boolean(initialFaults && Object.keys(initialFaults).length > 0);
   const [flow, setFlow] = useState<FlowKind>(initialFlow);
   const [mutateMinOut, setMutateMinOut] = useState(
@@ -246,69 +253,69 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
     basePreviewText && mutPreviewText && basePreviewText === mutPreviewText,
   );
   const liveBlindSpotTriggered = messageBytesChanged && previewTextIdentical;
-  const baselineValues = new Map(baseline?.messageLayer.comparisons.map(({ field, actual }) => [field, actual]));
-  const messageChanges = mutated?.messageLayer.comparisons.flatMap(({ field, label, actual }) => {
-    const before = baselineValues.get(field);
-    return before && actual && before !== actual ? [`${label} ${before} → ${actual}`] : [];
-  }) ?? [];
-  const comparisonDetail = loading ? 'Comparing the selected messages and previews.' :
-    liveBlindSpotTriggered ? (messageChanges.join(' · ') || 'The compiled bytes changed and the Codama preview stayed the same.') :
-    messageBytesChanged ? 'The unsigned message and its preview both changed.' :
-    mutated && !previewTextIdentical ? 'The same message produced a different display.' :
-    'Select a mutation to compare the two previews.';
+  const baselineValues = new Map(
+    baseline?.messageLayer.comparisons.map(({ field, actual }) => [field, actual]),
+  );
+  const messageChanges =
+    mutated?.messageLayer.comparisons.flatMap(({ field, label, actual }) => {
+      const before = baselineValues.get(field);
+      return before && actual && before !== actual ? [`${label} ${before} → ${actual}`] : [];
+    }) ?? [];
+  const comparisonDetail = loading
+    ? 'Comparing the selected messages and previews…'
+    : liveBlindSpotTriggered
+      ? messageChanges.join(' · ') ||
+        'The compiled bytes changed while the Codama hardware preview stayed identical.'
+      : messageBytesChanged
+        ? 'The unsigned message and its Clear Signing preview both updated visibly.'
+        : mutated && !previewTextIdentical
+          ? 'The same message produced a drifted Clear Signing display.'
+          : 'Toggle any mutator above to test live Clear Signing resilience.';
 
   const hexTokens = diffHexBytes(mutHex, baseHex);
   const changedByteCount = hexTokens.filter((t) => t.changed).length;
 
   return (
-    <div className="space-y-5 animate-reveal">
+    <div className="space-y-6">
       {/* Lab Header & Flow Selector */}
-      <section className="border border-[#202630] bg-[#0E1116] p-4 sm:p-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#202630]">
+      <section className="liquid-glass rounded-[28px] p-5 sm:p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8792A1]">
-              <FlaskConical className="w-3.5 h-3.5 text-[#22C55E]" />
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">
+              <FlaskConical className="w-3.5 h-3.5" />
               LIVE BLIND-SPOT MUTATION OSCILLOSCOPE
             </div>
-            <h2 className="font-display font-bold text-lg sm:text-xl text-[#F3F4F0]">
+            <h2 className="font-display font-bold text-2xl text-white tracking-[-0.02em]">
               Mutate Transaction Bytes &amp; Inject IDL Faults Live
             </h2>
-            <p className="text-xs text-[#9AA3AF] max-w-2xl">
-              Every toggle executes real <code className="font-mono text-[#D7DCE2]">@solana/kit</code>{' '}
-              compilation and <code className="font-mono text-[#D7DCE2]">@codama/dynamic-instructions</code>{' '}
-              Clear Signing rendering via <code className="font-mono text-[#D7DCE2]">POST /api/analyze</code>.
+            <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl">
+              Every toggle executes real <code className="font-mono text-white">@solana/kit</code>{' '}
+              compilation and{' '}
+              <code className="font-mono text-white">@codama/dynamic-instructions</code> rendering.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="inline-flex border border-[#252D39] bg-[#090B0E]">
-              <button
-                type="button"
-                onClick={() => setFlow('swap.exactIn')}
-                className={`px-3 py-1.5 font-mono text-xs cursor-pointer transition-colors ${
-                  flow === 'swap.exactIn'
-                    ? 'bg-[#1D2430] text-[#F3F4F0]'
-                    : 'text-[#9AA3AF] hover:text-[#F3F4F0]'
-                }`}
-              >
-                swap.exactIn
-              </button>
-              <button
-                type="button"
-                onClick={() => setFlow('stake.withdraw')}
-                className={`px-3 py-1.5 font-mono text-xs cursor-pointer transition-colors ${
-                  flow === 'stake.withdraw'
-                    ? 'bg-[#1D2430] text-[#F3F4F0]'
-                    : 'text-[#9AA3AF] hover:text-[#F3F4F0]'
-                }`}
-              >
-                stake.withdraw
-              </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="inline-flex p-1 rounded-full bg-black/45 border border-white/10">
+              {(['swap.exactIn', 'stake.withdraw'] as FlowKind[]).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFlow(f)}
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs cursor-pointer transition-colors ${
+                    flow === f
+                      ? 'bg-white/15 text-white border border-white/15'
+                      : 'text-[#94A3B8] hover:text-white border border-transparent'
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
             </div>
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#252D39] bg-[#11151C] hover:border-[#F3F4F0]/50 font-mono text-xs text-[#9AA3AF] hover:text-[#F3F4F0] cursor-pointer"
+              className="liquid-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Clean
@@ -317,24 +324,24 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
         </div>
 
         {/* Interactive Mutation & Fault Control Deck */}
-        <div className="pt-4">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8792A1] flex items-center gap-1.5">
+        <div className="pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B] flex items-center gap-1.5">
               <SlidersHorizontal className="w-3.5 h-3.5" />
               CONTROL DECK (5 LIVE MUTATORS)
             </span>
-            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#9AA3AF] cursor-pointer">
+            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#94A3B8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={runFullMutationSweep}
                 onChange={(e) => setRunFullMutationSweep(e.target.checked)}
-                className="accent-[#22C55E]"
+                className="accent-emerald-400 rounded"
               />
               Run full --mutate sweep
             </label>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <ToggleSwitchCard
               active={mutateMinOut}
               onToggle={() => setMutateMinOut((v) => !v)}
@@ -391,7 +398,7 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
       </section>
 
       {error && (
-        <div className="border border-[#EF4444]/60 bg-[#EF4444]/10 p-4 font-mono text-xs text-[#EF4444]">
+        <div className="rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-mono text-xs text-red-200">
           {error}
         </div>
       )}
@@ -400,69 +407,65 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
       <section
         key={pulseKey}
         aria-live="polite"
-        className={`reticle-box border p-4 sm:p-5 transition-colors ${
+        className={`rounded-[24px] p-5 border transition-all ${
           liveBlindSpotTriggered
-            ? 'border-[#EF4444] bg-[#EF4444]/[0.07] animate-blindspot'
+            ? 'border-red-400/70 bg-red-500/[0.1] animate-blindspot'
             : messageBytesChanged && !previewTextIdentical
-              ? 'border-[#22C55E]/50 bg-[#22C55E]/[0.06]'
-              : 'border-[#252D39] bg-[#0E1116]'
+              ? 'border-emerald-400/45 bg-emerald-500/[0.08]'
+              : 'liquid-glass-studio'
         }`}
       >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             {loading ? (
-              <Loader2 className="w-5 h-5 text-[#9AA3AF] animate-spin shrink-0 mt-0.5" />
+              <Loader2 className="w-5 h-5 text-[#94A3B8] animate-spin shrink-0 mt-0.5" />
             ) : liveBlindSpotTriggered ? (
-              <AlertOctagon className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" />
+              <AlertOctagon className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             ) : messageBytesChanged ? (
-              <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             ) : (
-              <Activity className="w-5 h-5 text-[#9AA3AF] shrink-0 mt-0.5" />
+              <Activity className="w-5 h-5 text-[#94A3B8] shrink-0 mt-0.5" />
             )}
 
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`font-display font-bold text-sm sm:text-base tracking-tight ${
-                    liveBlindSpotTriggered
-                      ? 'text-[#EF4444]'
-                      : messageBytesChanged
-                        ? 'text-[#22C55E]'
-                        : 'text-[#F3F4F0]'
-                  }`}
-                >
-                  {liveBlindSpotTriggered
-                    ? 'BLIND SPOT DETECTED // MESSAGE BYTES CHANGED · WALLET SCREEN FROZEN'
-                    : messageBytesChanged && !previewTextIdentical
-                      ? 'MESSAGE AND PREVIEW CHANGED'
-                      : !messageBytesChanged && !previewTextIdentical && mutated
-                        ? 'DISPLAY DRIFT DETECTED // MESSAGE IDENTICAL · PREVIEW ALTERED'
-                        : 'CLEAN BASELINE // TOGGLE ANY MUTATOR ABOVE TO TEST'}
-                </span>
-              </div>
-              <p className="font-mono text-[11px] text-[#C8CFD8] mt-1">
-                {comparisonDetail}
-              </p>
+              <span
+                className={`font-display font-bold text-base sm:text-lg tracking-[-0.015em] ${
+                  liveBlindSpotTriggered
+                    ? 'text-red-300'
+                    : messageBytesChanged
+                      ? 'text-emerald-300'
+                      : 'text-white'
+                }`}
+              >
+                {liveBlindSpotTriggered
+                  ? 'BLIND SPOT DETECTED · Message Bytes Changed, Wallet Screen Frozen'
+                  : messageBytesChanged && !previewTextIdentical
+                    ? 'Safe: Message and Hardware Preview Both Updated'
+                    : !messageBytesChanged && !previewTextIdentical && mutated
+                      ? 'DISPLAY DRIFT DETECTED · Message Identical, Preview Altered'
+                      : 'Clean Baseline · Toggle Any Mutator Above to Test'}
+              </span>
+              <p className="font-mono text-xs text-[#CBD5E1] mt-1">{comparisonDetail}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 font-mono text-[11px]">
             <span
-              className={`px-2 py-1 border ${
+              className={`px-3 py-1 rounded-full border ${
                 messageBytesChanged
-                  ? 'border-[#22C55E]/50 bg-[#22C55E]/10 text-[#22C55E]'
-                  : 'border-[#252D39] bg-[#090B0E] text-[#9AA3AF]'
+                  ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
+                  : 'border-white/12 bg-black/40 text-[#94A3B8]'
               }`}
             >
               BYTES: {messageBytesChanged ? `${changedByteCount} CHANGED` : 'IDENTICAL'}
             </span>
             <span
-              className={`px-2 py-1 border ${
+              className={`px-3 py-1 rounded-full border ${
                 previewTextIdentical && messageBytesChanged
-                  ? 'border-[#EF4444]/60 bg-[#EF4444]/15 text-[#EF4444]'
+                  ? 'border-red-400/55 bg-red-500/15 text-red-300'
                   : !previewTextIdentical
-                    ? 'border-[#22C55E]/50 bg-[#22C55E]/10 text-[#22C55E]'
-                    : 'border-[#252D39] bg-[#090B0E] text-[#9AA3AF]'
+                    ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
+                    : 'border-white/12 bg-black/40 text-[#94A3B8]'
               }`}
             >
               PREVIEW: {previewTextIdentical ? 'IDENTICAL' : 'CHANGED'}
@@ -472,37 +475,37 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
       </section>
 
       {/* Side-by-Side Live Oscilloscope: BASELINE vs MUTATED */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* BASELINE PANEL */}
-        <div className="border border-[#202630] bg-[#0E1116] flex flex-col">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#202630] bg-[#11151C]">
+        <div className="liquid-glass-studio rounded-[26px] flex flex-col overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#22C55E]" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F3F4F0]">
-                BASELINE TRANSACTION (CONTROL)
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="font-display font-semibold text-sm text-white">
+                Baseline Transaction (Control)
               </span>
             </div>
-            <span className="font-mono text-[10px] text-[#9AA3AF]">
+            <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[#94A3B8]">
               {baseline?.overallStatus ?? '—'}
             </span>
           </div>
 
-          <div className="p-4 space-y-4 flex-1">
+          <div className="p-5 space-y-4 flex-1">
             <WalletMockCard
               preview={baseline?.previewLayer.preview ?? null}
               status={baseline?.previewLayer.status ?? 'UNVERIFIABLE'}
               errorMessage={baseline?.previewLayer.errorMessage}
-              deviceLabel="BASELINE // CLEAR SIGNING SCREEN"
+              deviceLabel="BASELINE · CLEAR SIGNING SCREEN"
               variant="baseline"
               compact
             />
 
             <div>
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#8792A1] mb-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#64748B] mb-2">
                 <span>BASELINE WIRE HEX</span>
                 <span>{baseline?.messageLayer.decoded?.accounts.length ?? 0} ACCOUNTS</span>
               </div>
-              <div className="border border-[#1E2530] bg-[#07090C] p-3 font-mono text-[11px] text-[#9AA3AF] break-all leading-relaxed max-h-32 overflow-y-auto">
+              <div className="rounded-2xl liquid-well p-3.5 font-mono text-[11px] text-[#94A3B8] break-all leading-relaxed max-h-32 overflow-y-auto">
                 {baseHex || 'Loading baseline wire bytes...'}
               </div>
             </div>
@@ -511,36 +514,36 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
 
         {/* MUTATED PANEL */}
         <div
-          className={`border bg-[#0E1116] flex flex-col ${
-            liveBlindSpotTriggered ? 'border-[#EF4444]/75' : 'border-[#202630]'
+          className={`liquid-glass-studio rounded-[26px] flex flex-col overflow-hidden ${
+            liveBlindSpotTriggered ? 'border-red-400/60' : ''
           }`}
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#202630] bg-[#11151C]">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
             <div className="flex items-center gap-2">
               <Zap
-                className={`w-3.5 h-3.5 ${
-                  liveBlindSpotTriggered ? 'text-[#EF4444]' : 'text-[#F59E0B]'
+                className={`w-4 h-4 ${
+                  liveBlindSpotTriggered ? 'text-red-400' : 'text-amber-400'
                 }`}
               />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F3F4F0]">
-                MUTATED / FAULT-INJECTED TRANSACTION
+              <span className="font-display font-semibold text-sm text-white">
+                Mutated / Fault-Injected Transaction
               </span>
             </div>
             <span
-              className={`font-mono text-[10px] uppercase ${
-                mutated ? getStatusPalette(mutated.overallStatus).text : 'text-[#9AA3AF]'
+              className={`font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.04] ${
+                mutated ? getStatusPalette(mutated.overallStatus).text : 'text-[#94A3B8]'
               }`}
             >
               {mutated?.overallStatus ?? '—'}
             </span>
           </div>
 
-          <div className="p-4 space-y-4 flex-1">
+          <div className="p-5 space-y-4 flex-1">
             <WalletMockCard
               preview={mutated?.previewLayer.preview ?? null}
               status={mutated?.previewLayer.status ?? 'UNVERIFIABLE'}
               errorMessage={mutated?.previewLayer.errorMessage}
-              deviceLabel="MUTATED // CLEAR SIGNING SCREEN"
+              deviceLabel="MUTATED · CLEAR SIGNING SCREEN"
               variant="mutated"
               blindSpotAlert={liveBlindSpotTriggered}
               frozenNotice={messageBytesChanged && previewTextIdentical}
@@ -548,18 +551,18 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
             />
 
             <div>
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#8792A1] mb-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#64748B] mb-2">
                 <span className="flex items-center gap-1.5">
                   <ArrowLeftRight className="w-3 h-3" />
                   MUTATED WIRE HEX (DIFF HIGHLIGHTED)
                 </span>
-                <span className={changedByteCount > 0 ? 'text-[#EF4444]' : 'text-[#8792A1]'}>
+                <span className={changedByteCount > 0 ? 'text-red-300' : 'text-[#64748B]'}>
                   {changedByteCount} BYTE(S) DIFFER
                 </span>
               </div>
               <div
                 key={`hex-${pulseKey}`}
-                className="border border-[#1E2530] bg-[#07090C] p-3 font-mono text-[11px] leading-relaxed max-h-32 overflow-y-auto animate-bytes-flash"
+                className="rounded-2xl liquid-well p-3.5 font-mono text-[11px] leading-relaxed max-h-32 overflow-y-auto animate-bytes-flash"
               >
                 {hexTokens.length > 0 ? (
                   <div className="flex flex-wrap gap-x-1 gap-y-0.5">
@@ -568,8 +571,8 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
                         key={tok.index}
                         className={
                           tok.changed
-                            ? 'bg-[#EF4444]/25 text-[#F3F4F0] border-b border-[#EF4444] px-0.5'
-                            : 'text-[#7F8A98]'
+                            ? 'bg-red-500/25 text-white rounded px-1 border-b border-red-400'
+                            : 'text-[#64748B]'
                         }
                       >
                         {tok.byte}
@@ -577,7 +580,7 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
                     ))}
                   </div>
                 ) : (
-                  <span className="text-[#8792A1]">Loading mutated wire bytes...</span>
+                  <span className="text-[#64748B]">Loading mutated wire bytes...</span>
                 )}
               </div>
             </div>
@@ -587,53 +590,53 @@ export function BlindSpotLab({ initialFlow = 'swap.exactIn', initialFaults }: Bl
 
       {/* Automated Sweep Findings from Mutated Config */}
       {mutated && mutated.mutations.executed && mutated.mutations.findings.length > 0 && (
-        <section className="border border-[#202630] bg-[#0E1116] p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#9AA3AF]" />
-              <h3 className="font-display font-bold text-sm text-[#F3F4F0]">
-                Live `--mutate` Sweep Under Active IDL Configuration
+        <section className="liquid-glass-studio rounded-[26px] p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-sky-300" />
+              <h3 className="font-display font-semibold text-base text-white">
+                Live <code className="font-mono text-emerald-300">--mutate</code> Sweep Under Active IDL
               </h3>
             </div>
-            <span className="font-mono text-[10px] text-[#9AA3AF]">
+            <span className="font-mono text-[11px] px-3 py-1 rounded-full liquid-glass-pill text-[#94A3B8]">
               BLIND SPOTS: {mutated.mutations.blindSpotCount}
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-2xl liquid-well">
             <table className="w-full text-left border-collapse font-mono text-xs">
               <thead>
-                <tr className="border-b border-[#202630] text-[10px] uppercase tracking-wider text-[#8792A1]">
-                  <th className="py-2 pr-3">Target Field</th>
-                  <th className="py-2 px-3">Mutation</th>
-                  <th className="py-2 px-3">Msg Delta</th>
-                  <th className="py-2 px-3">Preview Delta</th>
-                  <th className="py-2 pl-3 text-right">Status</th>
+                <tr className="border-b border-white/[0.08] text-[10px] uppercase tracking-wider text-[#64748B] bg-white/[0.02]">
+                  <th className="py-3 px-4">Target Field</th>
+                  <th className="py-3 px-4">Mutation</th>
+                  <th className="py-3 px-4">Msg Delta</th>
+                  <th className="py-3 px-4">Preview Delta</th>
+                  <th className="py-3 px-4 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1A2029]">
+              <tbody className="divide-y divide-white/[0.06]">
                 {mutated.mutations.findings.map((f, idx) => {
                   const st = getStatusPalette(f.status);
                   return (
-                    <tr key={`${f.targetField}-${idx}`} className="hover:bg-[#121720]/70">
-                      <td className="py-2.5 pr-3 text-[#F3F4F0] font-semibold">
-                        {f.targetField}
-                      </td>
-                      <td className="py-2.5 px-3 text-[#9AA3AF]">
-                        {f.mutationDescription}
-                      </td>
-                      <td className="py-2.5 px-3 text-[#D7DCE2]">
+                    <tr key={`${f.targetField}-${idx}`} className="hover:bg-white/[0.025]">
+                      <td className="py-3 px-4 text-white font-semibold">{f.targetField}</td>
+                      <td className="py-3 px-4 text-[#94A3B8]">{f.mutationDescription}</td>
+                      <td className="py-3 px-4 text-[#CBD5E1]">
                         {f.baselineMessageValue} → {f.mutatedMessageValue}
                       </td>
-                      <td className="py-2.5 px-3 text-[#9AA3AF]">
+                      <td className="py-3 px-4 text-[#94A3B8]">
                         {f.baselinePreviewValue ?? '—'} →{' '}
-                        <span className={f.status === 'BLIND_SPOT' ? 'text-[#EF4444]' : 'text-[#22C55E]'}>
+                        <span
+                          className={
+                            f.status === 'BLIND_SPOT' ? 'text-red-300 font-semibold' : 'text-emerald-300'
+                          }
+                        >
                           {f.mutatedPreviewValue ?? 'IDENTICAL / OMITTED'}
                         </span>
                       </td>
-                      <td className="py-2.5 pl-3 text-right">
+                      <td className="py-3 px-4 text-right">
                         <span
-                          className={`inline-block px-2 py-0.5 text-[10px] border ${st.bg} ${st.text} ${st.border}`}
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] border ${st.bg} ${st.text} ${st.border}`}
                         >
                           {f.status}
                         </span>

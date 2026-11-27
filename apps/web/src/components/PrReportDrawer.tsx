@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   Check,
@@ -35,8 +36,11 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
   while (i < lines.length) {
     const line = lines[i];
 
-    // Markdown table detection
-    if (line.trim().startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) {
+    if (
+      line.trim().startsWith('|') &&
+      i + 1 < lines.length &&
+      lines[i + 1].trim().startsWith('|')
+    ) {
       const tableLines: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
         tableLines.push(lines[i]);
@@ -54,20 +58,23 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
       const bodyRows = tableLines.slice(2).map(parseRow);
 
       elements.push(
-        <div key={`tbl-${i}`} className="overflow-x-auto my-3 border border-[#202630]">
+        <div
+          key={`tbl-${i}`}
+          className="overflow-x-auto my-3 rounded-2xl liquid-well"
+        >
           <table className="w-full text-left border-collapse font-mono text-[11px]">
             <thead>
-              <tr className="bg-[#12161E] border-b border-[#202630] text-[#9AA3AF]">
+              <tr className="bg-white/[0.03] border-b border-white/[0.08] text-[#94A3B8]">
                 {headers.map((h, idx) => (
-                  <th key={idx} className="px-2.5 py-2 font-semibold whitespace-nowrap">
+                  <th key={idx} className="px-3 py-2.5 font-semibold whitespace-nowrap">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1A2029]">
+            <tbody className="divide-y divide-white/[0.06]">
               {bodyRows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-[#10141B]">
+                <tr key={rIdx} className="hover:bg-white/[0.025]">
                   {row.map((cell, cIdx) => {
                     const isFail = /FAIL|BLIND_SPOT|❌|🚨/.test(cell);
                     const isPass = /PASS|VISIBLE_CHANGE|✅/.test(cell);
@@ -75,14 +82,14 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
                     return (
                       <td
                         key={cIdx}
-                        className={`px-2.5 py-2 break-words ${
+                        className={`px-3 py-2.5 break-words ${
                           isFail
-                            ? 'text-[#EF4444]'
+                            ? 'text-red-300'
                             : isPass
-                              ? 'text-[#22C55E]'
+                              ? 'text-emerald-300'
                               : isWarn
-                                ? 'text-[#F59E0B]'
-                                : 'text-[#D7DCE2]'
+                                ? 'text-amber-300'
+                                : 'text-[#CBD5E1]'
                         }`}
                       >
                         {cell.replace(/`/g, '')}
@@ -100,7 +107,7 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
 
     if (line.startsWith('### ')) {
       elements.push(
-        <h4 key={i} className="font-display font-bold text-sm text-[#F3F4F0] mt-4 mb-1.5">
+        <h4 key={i} className="font-display font-semibold text-sm text-white mt-4 mb-1.5">
           {line.slice(4)}
         </h4>,
       );
@@ -108,14 +115,14 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
       elements.push(
         <h3
           key={i}
-          className="font-display font-bold text-base text-[#F3F4F0] mt-3 mb-2 pb-1.5 border-b border-[#202630]"
+          className="font-display font-semibold text-base text-white mt-3 mb-2 pb-1.5 border-b border-white/10"
         >
           {line.slice(3)}
         </h3>,
       );
     } else if (line.startsWith('# ')) {
       elements.push(
-        <h2 key={i} className="font-display font-bold text-lg text-[#F3F4F0] mb-2">
+        <h2 key={i} className="font-display font-bold text-lg text-white mb-2">
           {line.slice(2)}
         </h2>,
       );
@@ -123,23 +130,23 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
       elements.push(
         <blockquote
           key={i}
-          className="border-l-2 border-[#22C55E]/60 pl-3 py-1 my-2 font-mono text-xs text-[#C8CFD8] bg-[#11151C]"
+          className="rounded-r-xl border-l-2 border-emerald-400/60 pl-3.5 py-1.5 my-2 font-mono text-xs text-[#CBD5E1] bg-white/[0.03]"
         >
           {line.slice(2)}
         </blockquote>,
       );
     } else if (line.startsWith('- ') || line.startsWith('* ')) {
       elements.push(
-        <div key={i} className="flex items-start gap-2 font-mono text-xs text-[#C8CFD8] my-1">
-          <span className="text-[#8792A1]">•</span>
+        <div key={i} className="flex items-start gap-2 font-mono text-xs text-[#CBD5E1] my-1">
+          <span className="text-[#64748B]">•</span>
           <span className="break-words">{line.slice(2).replace(/\*\*/g, '')}</span>
         </div>,
       );
     } else if (line.trim() === '---') {
-      elements.push(<hr key={i} className="border-[#202630] my-3" />);
+      elements.push(<hr key={i} className="border-white/10 my-3" />);
     } else if (line.trim().length > 0) {
       elements.push(
-        <p key={i} className="font-sans text-xs text-[#C8CFD8] leading-relaxed my-1.5 break-words">
+        <p key={i} className="font-sans text-xs text-[#CBD5E1] leading-relaxed my-1.5 break-words">
           {line.replace(/\*\*/g, '')}
         </p>,
       );
@@ -151,7 +158,7 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
 }
 
 /**
- * Slide-over drawer for inspecting any preset's GitHub PR Markdown from View 1.
+ * Liquid Glass Slide-over drawer for inspecting any preset's GitHub PR Markdown.
  */
 export function PrMarkdownSlideOver({
   entry,
@@ -163,103 +170,107 @@ export function PrMarkdownSlideOver({
   const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<'rendered' | 'raw'>('rendered');
 
-  if (!entry) return null;
-
   const handleCopy = async () => {
+    if (!entry) return;
     await navigator.clipboard.writeText(entry.markdown);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/75 flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-label="GitHub PR Markdown Report"
-    >
-      <div className="w-full max-w-2xl bg-[#0B0E13] border-l border-[#262F3D] h-full flex flex-col">
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#202630] bg-[#0F1319]">
-          <div className="flex items-center gap-2 min-w-0">
-            <GitPullRequest className="w-4 h-4 text-[#22C55E] shrink-0" />
-            <div className="min-w-0">
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8792A1]">
-                GITHUB PR COMMENT ARTIFACT
+    <AnimatePresence>
+      {entry && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="GitHub PR Markdown Report"
+        >
+          <motion.div
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            className="w-full max-w-2xl liquid-glass-nav border-l border-white/15 h-full flex flex-col"
+          >
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10 bg-white/[0.02]">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <GitPullRequest className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B]">
+                    GITHUB PR COMMENT ARTIFACT
+                  </div>
+                  <div className="font-display font-semibold text-sm text-white truncate">
+                    {entry.descriptor.title || entry.label}
+                  </div>
+                </div>
               </div>
-              <div className="font-display font-bold text-sm text-[#F3F4F0] truncate">
-                {entry.descriptor.title || entry.label}
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 font-mono text-xs cursor-pointer hover:bg-emerald-500/25 transition-colors"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Copied' : 'Copy MD'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close drawer"
+                  className="p-2 rounded-full liquid-glass-pill text-[#94A3B8] hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E] font-mono text-xs cursor-pointer hover:bg-[#22C55E]/20"
-            >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'Copied' : 'Copy MD'}
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close drawer"
-              className="p-1.5 border border-[#252D39] text-[#9AA3AF] hover:text-[#F3F4F0] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        <div className="px-5 py-2.5 border-b border-[#202630] bg-[#090B0E] flex items-center justify-between">
-          <span className="font-mono text-[10px] text-[#8792A1]">
-            GENERATED BY @intentdiff/core formatMarkdown()
-          </span>
-          <div className="inline-flex border border-[#252D39]">
-            <button
-              type="button"
-              onClick={() => setMode('rendered')}
-              className={`px-2.5 py-1 font-mono text-[10px] uppercase cursor-pointer ${
-                mode === 'rendered'
-                  ? 'bg-[#1D2430] text-[#F3F4F0]'
-                  : 'text-[#8792A1] hover:text-[#9AA3AF]'
-              }`}
-            >
-              Rendered
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('raw')}
-              className={`px-2.5 py-1 font-mono text-[10px] uppercase cursor-pointer ${
-                mode === 'raw'
-                  ? 'bg-[#1D2430] text-[#F3F4F0]'
-                  : 'text-[#8792A1] hover:text-[#9AA3AF]'
-              }`}
-            >
-              Raw Markdown
-            </button>
-          </div>
-        </div>
-
-        <div className="p-5 overflow-y-auto flex-1">
-          {mode === 'rendered' ? (
-            <div className="border border-[#202630] bg-[#0E1116] p-4">
-              <MarkdownPreviewBlock markdown={entry.markdown} />
+            <div className="px-5 py-3 border-b border-white/[0.08] bg-black/30 flex items-center justify-between">
+              <span className="font-mono text-[10px] text-[#64748B]">
+                GENERATED BY @intentdiff/core formatMarkdown()
+              </span>
+              <div className="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
+                {(['rendered', 'raw'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMode(m)}
+                    className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase cursor-pointer transition-colors ${
+                      mode === m
+                        ? 'bg-white/15 text-white'
+                        : 'text-[#64748B] hover:text-white'
+                    }`}
+                  >
+                    {m === 'rendered' ? 'Rendered' : 'Raw Markdown'}
+                  </button>
+                ))}
+              </div>
             </div>
-          ) : (
-            <pre className="border border-[#202630] bg-[#07090C] p-4 font-mono text-[11px] text-[#D7DCE2] whitespace-pre-wrap break-words leading-relaxed">
-              {entry.markdown}
-            </pre>
-          )}
-        </div>
-      </div>
-    </div>
+
+            <div className="p-5 overflow-y-auto flex-1">
+              {mode === 'rendered' ? (
+                <div className="rounded-2xl liquid-well p-5">
+                  <MarkdownPreviewBlock markdown={entry.markdown} />
+                </div>
+              ) : (
+                <pre className="rounded-2xl liquid-well p-4 font-mono text-[11px] text-[#CBD5E1] whitespace-pre-wrap break-words leading-relaxed">
+                  {entry.markdown}
+                </pre>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
 /**
- * View 4: Custom Codama IDL & Fixture Tester + Live GitHub PR Markdown Studio.
+ * Custom Codama IDL & Fixture Tester + Live GitHub PR Markdown Studio.
  */
 export function PrReportDrawer() {
   const [flow, setFlow] = useState<FlowKind>('swap.exactIn');
@@ -383,7 +394,11 @@ export function PrReportDrawer() {
           (a) => a.name === 'minAmountOut' || a.name === 'amount',
         );
         if (arg) {
-          arg.display = { ...(arg.display ?? {}), kind: 'structFieldDisplayNode', skip: 'always' };
+          arg.display = {
+            ...(arg.display ?? {}),
+            kind: 'structFieldDisplayNode',
+            skip: 'always',
+          };
         }
         if (ix.display?.interpolatedIntent) {
           ix.display.interpolatedIntent = ix.display.interpolatedIntent
@@ -417,81 +432,82 @@ export function PrReportDrawer() {
   const verdictPalette = report ? getStatusPalette(report.overallStatus) : null;
 
   return (
-    <div className="space-y-5 animate-reveal">
+    <div className="space-y-6">
       {/* Studio Header */}
-      <section className="border border-[#202630] bg-[#0E1116] p-4 sm:p-5">
+      <section className="liquid-glass rounded-[28px] p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8792A1]">
-              <FileCode className="w-3.5 h-3.5 text-[#22C55E]" />
-              CUSTOM CODAMA IDL &amp; FIXTURE TESTER // PR MARKDOWN STUDIO
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">
+              <FileCode className="w-3.5 h-3.5" />
+              CUSTOM CODAMA IDL &amp; FIXTURE TESTER · PR MARKDOWN STUDIO
             </div>
-            <h2 className="font-display font-bold text-lg sm:text-xl text-[#F3F4F0]">
-              Verify a Codama IDL and generate a PR report
+            <h2 className="font-display font-bold text-2xl text-white tracking-[-0.02em]">
+              Verify a Codama IDL and Generate a PR Report
             </h2>
-            <p className="text-xs text-[#9AA3AF] max-w-2xl">
-              Load a Swap or Stake Withdraw template, then edit its display metadata or fixture expectations.
+            <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl">
+              Load a Swap or Stake Withdraw template, edit its sRFC 39 display metadata, and preview
+              the exact GitHub Actions PR comment live.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex p-1 rounded-full bg-black/45 border border-white/10 shrink-0 self-start">
             <button
               type="button"
               onClick={() => void loadTemplate('swap.exactIn', true)}
               disabled={loadingTemplate}
-              className={`px-3 py-1.5 border font-mono text-xs cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 flow === 'swap.exactIn'
-                  ? 'border-[#F3F4F0]/60 bg-[#171D26] text-[#F3F4F0]'
-                  : 'border-[#252D39] bg-[#0B0E13] text-[#9AA3AF] hover:text-[#F3F4F0]'
+                  ? 'bg-white/15 text-white border border-white/15'
+                  : 'text-[#94A3B8] hover:text-white border border-transparent'
               }`}
             >
-              Load Swap Template
+              Swap Template
             </button>
             <button
               type="button"
               onClick={() => void loadTemplate('stake.withdraw', true)}
               disabled={loadingTemplate}
-              className={`px-3 py-1.5 border font-mono text-xs cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 flow === 'stake.withdraw'
-                  ? 'border-[#F3F4F0]/60 bg-[#171D26] text-[#F3F4F0]'
-                  : 'border-[#252D39] bg-[#0B0E13] text-[#9AA3AF] hover:text-[#F3F4F0]'
+                  ? 'bg-white/15 text-white border border-white/15'
+                  : 'text-[#94A3B8] hover:text-white border border-transparent'
               }`}
             >
-              Load Stake Template
+              Stake Template
             </button>
           </div>
         </div>
       </section>
 
       {error && (
-        <div className="border border-[#EF4444]/60 bg-[#EF4444]/10 p-3.5 font-mono text-xs text-[#EF4444] flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-mono text-xs text-red-200 flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <span className="break-words">{error}</span>
         </div>
       )}
 
       {/* Two-Column Workbench: Editors Left, GitHub PR Markdown Right */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* LEFT: CUSTOM IDL & FIXTURE EDITORS */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="border border-[#202630] bg-[#0E1116]">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#202630] bg-[#11151C]">
-              <span className="font-mono text-xs font-semibold text-[#F3F4F0] flex items-center gap-1.5">
-                <Code2 className="w-3.5 h-3.5 text-[#9AA3AF]" />
-                CODAMA IDL JSON (sRFC 39 DISPLAY AST)
+        <div className="lg:col-span-6 space-y-5">
+          <div className="liquid-glass-studio rounded-[24px] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.02]">
+              <span className="font-mono text-xs font-semibold text-white flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-sky-300" />
+                CODAMA IDL JSON (sRFC 39 AST)
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => applyQuickIdlPatch('skip-minout')}
-                  className="px-2 py-0.5 border border-[#EF4444]/40 bg-[#EF4444]/10 font-mono text-[10px] text-[#EF4444] hover:bg-[#EF4444]/20 cursor-pointer"
+                  className="px-2.5 py-1 rounded-full border border-red-400/40 bg-red-500/12 font-mono text-[10px] text-red-300 hover:bg-red-500/20 cursor-pointer transition-colors"
                 >
                   + Inject skip:always
                 </button>
                 <button
                   type="button"
                   onClick={() => applyQuickIdlPatch('decimals-8')}
-                  className="px-2 py-0.5 border border-[#F59E0B]/40 bg-[#F59E0B]/10 font-mono text-[10px] text-[#F59E0B] hover:bg-[#F59E0B]/20 cursor-pointer"
+                  className="px-2.5 py-1 rounded-full border border-amber-400/40 bg-amber-500/12 font-mono text-[10px] text-amber-300 hover:bg-amber-500/20 cursor-pointer transition-colors"
                 >
                   + Decimals 9→8
                 </button>
@@ -502,18 +518,18 @@ export function PrReportDrawer() {
               value={idlText}
               onChange={(e) => setIdlText(e.target.value)}
               spellCheck={false}
-              className="w-full h-72 bg-[#07090C] p-3.5 font-mono text-[11px] text-[#D7DCE2] leading-relaxed focus:outline-none resize-y"
+              className="w-full h-72 bg-[#04060A]/80 p-4 font-mono text-[11px] text-[#CBD5E1] leading-relaxed focus:outline-none resize-y"
             />
           </div>
 
-          <div className="border border-[#202630] bg-[#0E1116]">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#202630] bg-[#11151C]">
-              <span className="font-mono text-xs font-semibold text-[#F3F4F0] flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-[#9AA3AF]" />
-                SCENARIO FIXTURE JSON (INPUT + EXPECT)
+          <div className="liquid-glass-studio rounded-[24px] overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.02]">
+              <span className="font-mono text-xs font-semibold text-white flex items-center gap-2">
+                <FileText className="w-4 h-4 text-emerald-300" />
+                SCENARIO FIXTURE JSON
               </span>
-              <span className="font-mono text-[10px] text-[#8792A1]">
-                idlPath IGNORED SERVER-SIDE
+              <span className="font-mono text-[10px] text-[#64748B]">
+                INPUT + EXPECTATIONS
               </span>
             </div>
             <textarea
@@ -521,17 +537,17 @@ export function PrReportDrawer() {
               value={fixtureText}
               onChange={(e) => setFixtureText(e.target.value)}
               spellCheck={false}
-              className="w-full h-56 bg-[#07090C] p-3.5 font-mono text-[11px] text-[#D7DCE2] leading-relaxed focus:outline-none resize-y"
+              className="w-full h-56 bg-[#04060A]/80 p-4 font-mono text-[11px] text-[#CBD5E1] leading-relaxed focus:outline-none resize-y"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#202630] bg-[#0E1116] p-3.5">
-            <label className="inline-flex items-center gap-2 font-mono text-xs text-[#9AA3AF] cursor-pointer">
+          <div className="liquid-glass-studio rounded-[22px] p-4 flex flex-wrap items-center justify-between gap-3">
+            <label className="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={runMutations}
                 onChange={(e) => setRunMutations(e.target.checked)}
-                className="accent-[#22C55E]"
+                className="accent-emerald-400"
               />
               Include `--mutate` blind-spot sweep
             </label>
@@ -539,7 +555,7 @@ export function PrReportDrawer() {
               type="button"
               onClick={() => void handleRunCustom()}
               disabled={running || loadingTemplate}
-              className="inline-flex items-center gap-2 px-4 py-2 border border-[#22C55E] bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#22C55E] font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="liquid-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
               {running ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -552,45 +568,37 @@ export function PrReportDrawer() {
         </div>
 
         {/* RIGHT: GITHUB PR MARKDOWN OUTPUT & COPY */}
-        <div className="lg:col-span-6 border border-[#202630] bg-[#0E1116] flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#202630] bg-[#11151C]">
+        <div className="lg:col-span-6 liquid-glass-studio rounded-[26px] flex flex-col overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
             <div className="flex items-center gap-2">
-              <GitPullRequest className="w-4 h-4 text-[#22C55E]" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F3F4F0]">
-                GITHUB PR COMMENT PREVIEW
+              <GitPullRequest className="w-4 h-4 text-emerald-400" />
+              <span className="font-display font-semibold text-sm text-white">
+                GitHub PR Comment Preview
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="inline-flex border border-[#252D39] bg-[#090B0E]">
-                <button
-                  type="button"
-                  onClick={() => setMarkdownMode('rendered')}
-                  className={`px-2 py-1 font-mono text-[10px] uppercase cursor-pointer ${
-                    markdownMode === 'rendered'
-                      ? 'bg-[#1D2430] text-[#F3F4F0]'
-                      : 'text-[#8792A1]'
-                  }`}
-                >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMarkdownMode('raw')}
-                  className={`px-2 py-1 font-mono text-[10px] uppercase cursor-pointer ${
-                    markdownMode === 'raw'
-                      ? 'bg-[#1D2430] text-[#F3F4F0]'
-                      : 'text-[#8792A1]'
-                  }`}
-                >
-                  Raw MD
-                </button>
+              <div className="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
+                {(['rendered', 'raw'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMarkdownMode(m)}
+                    className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase cursor-pointer transition-colors ${
+                      markdownMode === m
+                        ? 'bg-white/15 text-white'
+                        : 'text-[#64748B] hover:text-white'
+                    }`}
+                  >
+                    {m === 'rendered' ? 'Preview' : 'Raw MD'}
+                  </button>
+                ))}
               </div>
               <button
                 type="button"
                 disabled={!result?.markdown}
                 onClick={() => void handleCopyMarkdown()}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E] font-mono text-[11px] cursor-pointer disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-400/40 bg-emerald-500/12 text-emerald-300 font-mono text-[11px] cursor-pointer disabled:opacity-40 hover:bg-emerald-500/20 transition-colors"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
@@ -599,42 +607,40 @@ export function PrReportDrawer() {
           </div>
 
           {report && verdictPalette && (
-            <div className="px-4 py-3 border-b border-[#202630] bg-[#0B0E13] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-3 border-b border-white/[0.08] bg-black/35 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {report.overallStatus === 'PASS' ? (
-                  <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 ) : (
-                  <ShieldAlert className="w-4 h-4 text-[#EF4444]" />
+                  <ShieldAlert className="w-4 h-4 text-red-400" />
                 )}
-                <span
-                  className={`font-mono text-xs font-semibold ${verdictPalette.text}`}
-                >
+                <span className={`font-mono text-xs font-semibold ${verdictPalette.text}`}>
                   {report.overallStatus} (EXIT {report.exitCode})
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-[#9AA3AF] break-all">
+              <span className="font-mono text-[11px] text-[#94A3B8] break-all">
                 {report.summaryLine}
               </span>
             </div>
           )}
 
-          <div className="p-4 flex-1 overflow-y-auto max-h-[600px]">
+          <div className="p-5 flex-1 overflow-y-auto max-h-[620px]">
             {result?.markdown ? (
               markdownMode === 'rendered' ? (
                 <MarkdownPreviewBlock markdown={result.markdown} />
               ) : (
-                <pre className="bg-[#07090C] border border-[#1E2530] p-3.5 font-mono text-[11px] text-[#D7DCE2] whitespace-pre-wrap break-words leading-relaxed">
+                <pre className="rounded-2xl liquid-well p-4 font-mono text-[11px] text-[#CBD5E1] whitespace-pre-wrap break-words leading-relaxed">
                   {result.markdown}
                 </pre>
               )
             ) : (
-              <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#232B36] bg-[#090B0E]">
-                <GitPullRequest className="w-6 h-6 text-[#8792A1] mb-2" />
-                <div className="font-display font-semibold text-sm text-[#F3F4F0]">
+              <div className="h-full min-h-[260px] rounded-2xl flex flex-col items-center justify-center text-center p-6 border border-dashed border-white/12 bg-black/30">
+                <GitPullRequest className="w-6 h-6 text-[#64748B] mb-2" />
+                <div className="font-display font-semibold text-sm text-white">
                   Ready to Verify Custom IDL &amp; Fixture
                 </div>
-                <p className="font-mono text-[11px] text-[#9AA3AF] mt-1 max-w-sm">
-                  Click &ldquo;Run Live Verification&rdquo; to execute your edited Codama IDL against{' '}
+                <p className="font-mono text-[11px] text-[#94A3B8] mt-1 max-w-sm">
+                  Click &ldquo;Run Live Verification&rdquo; to execute your edited Codama IDL against
                   @intentdiff/core and preview the exact GitHub PR comment Markdown.
                 </p>
               </div>

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -151,40 +152,44 @@ export function IntentDiffStudio({
   };
 
   return (
-    <div className="min-h-screen bg-oscilloscope-grid flex flex-col">
+    <div className="min-h-screen bg-studio-canvas bg-grain flex flex-col relative">
+      {/* Subtle Ambient Orbs */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="animate-orb-slow absolute -top-40 -left-24 w-[460px] h-[460px] rounded-full bg-emerald-500/10 blur-[140px]" />
+        <div className="animate-orb-reverse absolute top-10 -right-24 w-[440px] h-[440px] rounded-full bg-sky-500/10 blur-[140px]" />
+      </div>
+
       {/* Top Floating Liquid Glass Instrument Bar */}
-      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3">
-        <div className="max-w-[1440px] mx-auto liquid-glass-nav rounded-2xl overflow-hidden">
-          <div className="px-3.5 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3.5">
+        <div className="max-w-[1440px] mx-auto liquid-glass-nav rounded-[22px] overflow-hidden">
+          <div className="px-3.5 sm:px-5 h-15 flex items-center justify-between gap-3">
             {/* Brand Emblem + Back to Landing */}
             <div className="flex items-center gap-2.5 min-w-0">
               <Link
                 href="/"
                 title="Back to Landing Page"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full liquid-glass-pill font-mono text-[10px] uppercase tracking-wider text-[#A3B0C2] hover:text-white transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-pill font-sans text-xs font-medium text-[#94A3B8] hover:text-white transition-colors shrink-0"
               >
-                <ArrowLeft className="w-3 h-3" />
+                <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Home</span>
               </Link>
-              <div className="w-7 h-7 rounded-full liquid-glass-pill flex items-center justify-center shrink-0 relative">
-                <div className="w-2 h-2 rounded-full bg-[#22C55E] shadow-[0_0_10px_rgba(34,197,94,0.85)]" />
+              <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center shrink-0">
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-display font-extrabold tracking-tight text-sm sm:text-base text-[#F5F7FA] truncate">
-                    INTENTDIFF
-                  </span>
-                  <span className="hidden xs:inline font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-full border border-emerald-400/35 bg-emerald-400/12 text-emerald-300">
-                    STUDIO
-                  </span>
-                </div>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-display font-bold tracking-[-0.02em] text-base text-white truncate">
+                  IntentDiff
+                </span>
+                <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">
+                  Studio
+                </span>
               </div>
             </div>
 
-            {/* Desktop Liquid Glass Mode Pills */}
+            {/* Desktop Spring-Animated Liquid Glass Mode Pills */}
             <nav
               aria-label="Studio Views"
-              className="hidden lg:flex items-center p-1 rounded-full bg-black/40 border border-white/10"
+              className="hidden lg:flex items-center p-1 rounded-full bg-black/45 border border-white/10"
             >
               {NAV_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -195,14 +200,19 @@ export function IntentDiffStudio({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => handleTabClick(tab.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] transition-all cursor-pointer ${
-                      active
-                        ? 'bg-white/[0.13] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] border border-white/15'
-                        : 'text-[#9BA6B8] hover:text-white border border-transparent'
+                    className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
+                      active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{tab.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="studio-active-tab"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/[0.13] border border-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                      />
+                    )}
+                    <Icon className="w-3.5 h-3.5 relative z-10" />
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
@@ -211,39 +221,43 @@ export function IntentDiffStudio({
             {/* Right Telemetry: Devnet Contract Pill + Refresh */}
             <div className="flex items-center gap-2 shrink-0">
               {devnet && (
-                <div className="hidden md:flex items-center rounded-full liquid-glass-pill px-3 py-1 gap-2 font-mono text-[11px]">
+                <div className="hidden md:flex items-center rounded-full liquid-glass-pill px-3.5 py-1.5 gap-2 font-mono text-[11px]">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      devnet.deployed ? 'bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.9)]' : 'bg-[#F59E0B]'
+                      devnet.deployed
+                        ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
+                        : 'bg-amber-400'
                     }`}
                   />
-                  <span className="text-[#9BA6B8] uppercase text-[10px]">
-                    {devnet.deployed ? devnet.network : 'Local fixture'}
+                  <span className="text-[#94A3B8] uppercase text-[10px]">
+                    {devnet.deployed ? devnet.network : 'Local'}
                   </span>
-                  <span className="text-[#E2E8F0]" title={devnet.programId}>
-                    {truncateAddress(devnet.programId, 5, 4)}
+                  <span className="text-white" title={devnet.programId}>
+                    {truncateAddress(devnet.programId, 4, 4)}
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleCopyProgram()}
                     aria-label="Copy program address"
-                    className="text-[#8792A1] hover:text-white cursor-pointer"
+                    className="text-[#64748B] hover:text-white cursor-pointer transition-colors"
                   >
                     {copiedProgram ? (
-                      <Check className="w-3 h-3 text-[#22C55E]" />
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
                     ) : (
-                      <Copy className="w-3 h-3" />
+                      <Copy className="w-3.5 h-3.5" />
                     )}
                   </button>
-                  {devnet.explorerUrl && <a
-                    href={devnet.explorerUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="View Program on Solana Explorer"
-                    className="text-[#8792A1] hover:text-[#22C55E]"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                  </a>}
+                  {devnet.explorerUrl && (
+                    <a
+                      href={devnet.explorerUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="View Program on Solana Explorer"
+                      className="text-[#64748B] hover:text-emerald-300 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               )}
 
@@ -252,7 +266,7 @@ export function IntentDiffStudio({
                 onClick={() => void fetchPresets()}
                 disabled={loading}
                 aria-label="Re-run live verification engine"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-pill hover:border-white/30 font-mono text-[11px] text-[#CBD5E1] hover:text-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass-pill hover:border-white/30 font-sans text-xs font-medium text-[#CBD5E1] hover:text-white cursor-pointer transition-colors"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                 <span className="hidden sm:inline">Re-run</span>
@@ -273,10 +287,10 @@ export function IntentDiffStudio({
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => handleTabClick(tab.id)}
-                  className={`min-h-11 py-2.5 px-1 text-center font-mono text-[10px] uppercase tracking-wider border-r border-white/10 last:border-r-0 transition-colors cursor-pointer ${
+                  className={`min-h-11 py-2.5 px-1 text-center font-sans text-[11px] font-medium border-r border-white/10 last:border-r-0 transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white/[0.11] text-white border-b-2 border-b-[#22C55E]'
-                      : 'bg-transparent text-[#9BA6B8]'
+                      ? 'bg-white/[0.12] text-white border-b-2 border-b-emerald-400'
+                      : 'bg-transparent text-[#94A3B8]'
                   }`}
                 >
                   <span className="truncate block">{tab.shortLabel}</span>
@@ -288,86 +302,86 @@ export function IntentDiffStudio({
       </header>
 
       {/* Main Content Stage */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
         {error && (
-          <div className="mb-5 border border-[#EF4444]/60 bg-[#EF4444]/10 p-4 font-mono text-xs text-[#EF4444] flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+          <div className="mb-6 rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-mono text-xs text-red-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
               <span>{error}</span>
             </div>
             <button
               type="button"
               onClick={() => void fetchPresets()}
-              className="px-2.5 py-1 border border-[#EF4444]/60 hover:bg-[#EF4444]/20 cursor-pointer shrink-0"
+              className="px-3.5 py-1.5 rounded-full border border-red-400/50 bg-red-500/15 hover:bg-red-500/25 cursor-pointer shrink-0 text-red-200"
             >
               Retry
             </button>
           </div>
         )}
 
-        {activeTab === 'inspector' &&
-          (loading && presets.length === 0 ? (
-            <div className="border border-[#202630] bg-[#0E1116] p-12 flex flex-col items-center justify-center gap-3">
-              <Loader2 className="w-6 h-6 text-[#22C55E] animate-spin" />
-              <div className="font-mono text-xs text-[#9AA3AF]">
-                Compiling unsigned Solana messages &amp; running Codama Clear Signing engine...
-              </div>
+        {loading && presets.length === 0 ? (
+          <div className="liquid-glass-studio rounded-3xl p-16 flex flex-col items-center justify-center gap-3 text-center">
+            <Loader2 className="w-6 h-6 text-emerald-400 animate-spin" />
+            <div className="font-display font-semibold text-base text-white">
+              Running Live Codama Verification Engine…
             </div>
-          ) : (
-            <SigningDiffView
-              presets={presets}
-              selectedPresetId={selectedPresetId}
-              onSelectPreset={setSelectedPresetId}
-              onOpenPrMarkdown={setDrawerEntry}
-              onJumpToMutationLab={handleJumpToLab}
-            />
-          ))}
+            <div className="font-mono text-xs text-[#94A3B8]">
+              Executing @solana/kit message decoders + {engineLabel} across all 5 presets
+            </div>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {activeTab === 'inspector' && (
+                <SigningDiffView
+                  presets={presets}
+                  selectedPresetId={selectedPresetId}
+                  onSelectPreset={setSelectedPresetId}
+                  onOpenPrMarkdown={(entry) => setDrawerEntry(entry)}
+                  onJumpToMutationLab={handleJumpToLab}
+                />
+              )}
 
-        {activeTab === 'lab' && (
-          <BlindSpotLab
-            initialFlow={labInitialFlow}
-            initialFaults={labInitialFaults}
-          />
+              {activeTab === 'lab' && (
+                <BlindSpotLab
+                  key={`${labInitialFlow}-${JSON.stringify(labInitialFaults ?? {})}`}
+                  initialFlow={labInitialFlow}
+                  initialFaults={labInitialFaults}
+                />
+              )}
+
+              {activeTab === 'srfc41' && <FlowCollapseView />}
+
+              {activeTab === 'live' && <LiveChainView devnet={devnet} />}
+
+              {activeTab === 'custom' && <PrReportDrawer />}
+            </motion.div>
+          </AnimatePresence>
         )}
-
-        {activeTab === 'srfc41' && <FlowCollapseView />}
-
-        {activeTab === 'live' && <LiveChainView devnet={devnet} />}
-
-        {activeTab === 'custom' && <PrReportDrawer />}
       </main>
 
-      {/* Honest Scope Disclosure & Telemetry Footer */}
-      <footer className="border-t border-[#202630] bg-[#0B0E12] mt-8">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono text-[11px] text-[#8792A1]">
-          <div className="flex items-start gap-2 max-w-3xl">
-            <ShieldCheck className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
-            <p className="leading-relaxed">
-              IntentDiff verifies unsigned Solana messages and Codama previews for pull requests.
-              The confirmation screen is a mock. The flow demo illustrates the sRFC 41 proposal.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0 text-[10px]">
-            <span className="px-2 py-0.5 border border-[#202630] bg-[#090B0E] text-[#9AA3AF]">
-              ENGINE: {engineLabel}
+      {/* Subtle Glass Footer */}
+      <footer className="relative z-10 border-t border-white/[0.08] bg-black/40 backdrop-blur-xl">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-[#64748B]">
+          <div className="flex items-center gap-2 text-[#94A3B8]">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>
+              Live engine: <span className="text-white">{engineLabel}</span>
             </span>
-            {devnet?.explorerUrl && (
-              <a
-                href={devnet.explorerUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="md:hidden inline-flex items-center gap-1 px-2 py-0.5 border border-[#202630] bg-[#090B0E] text-[#9AA3AF] hover:text-[#22C55E]"
-              >
-                {devnet.network}: {truncateAddress(devnet.programId, 5, 4)}
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
+          </div>
+          <div className="text-[10px] text-[#64748B]">
+            Hardware previews are interactive simulations powered by live Codama output.
           </div>
         </div>
       </footer>
 
-      {/* Slide-over PR Markdown Inspector from View 1 */}
+      {/* Slide-Over GitHub PR Markdown Viewer */}
       <PrMarkdownSlideOver entry={drawerEntry} onClose={() => setDrawerEntry(null)} />
     </div>
   );
