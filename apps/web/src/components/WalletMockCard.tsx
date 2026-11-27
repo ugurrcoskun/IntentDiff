@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type { CheckStatus, PreviewSummary } from '@/lib/types';
-import { getStatusPalette, truncateAddress } from '@/lib/format';
+import { truncateAddress } from '@/lib/format';
 
 interface WalletMockCardProps {
   preview: PreviewSummary | null;
@@ -36,62 +36,67 @@ export function WalletMockCard({
   compact = false,
 }: WalletMockCardProps) {
   const [decision, setDecision] = useState<'idle' | 'signed' | 'rejected'>('idle');
-  const palette = getStatusPalette(blindSpotAlert ? 'FAIL' : status);
 
   const borderTone = blindSpotAlert
-    ? 'border-[#FF453A]/70 animate-blindspot'
+    ? 'border-red-300 ring-2 ring-red-500/20'
     : variant === 'mutated' && status === 'PASS'
-      ? 'border-[#30D158]/45'
-      : 'border-white/16';
+      ? 'border-emerald-300'
+      : 'border-black/[0.09]';
 
-  const statusLedColor = blindSpotAlert
-    ? 'bg-[#FF453A] shadow-[0_0_10px_rgba(255,69,58,0.85)]'
+  const statusDotColor = blindSpotAlert
+    ? 'bg-[#FF453A]'
     : status === 'PASS'
-      ? 'bg-[#30D158] shadow-[0_0_10px_rgba(48,209,88,0.85)]'
+      ? 'bg-[#30D158]'
       : status === 'UNVERIFIABLE'
-        ? 'bg-[#FF9F0A] shadow-[0_0_10px_rgba(255,159,10,0.85)]'
-        : 'bg-[#FF453A] shadow-[0_0_10px_rgba(255,69,58,0.85)]';
+        ? 'bg-[#FF9F0A]'
+        : 'bg-[#FF453A]';
+
+  const statusTextColor = blindSpotAlert
+    ? 'text-[#FF6961]'
+    : status === 'PASS'
+      ? 'text-[#30D158]'
+      : status === 'UNVERIFIABLE'
+        ? 'text-[#FFB340]'
+        : 'text-[#FF6961]';
 
   return (
     <div
-      className={`relative liquid-glass rounded-[32px] border ${borderTone} transition-all duration-300 flex flex-col justify-between overflow-hidden`}
+      className={`relative apple-glass-light rounded-[30px] border ${borderTone} transition-all duration-300 flex flex-col justify-between overflow-hidden`}
     >
-      {/* Apple Dynamic Island Style Top Header */}
-      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.025]">
+      {/* Apple iOS Light Header with Dark Dynamic Island Status Pill */}
+      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-black/[0.06] bg-white/60">
         <div className="flex items-center gap-2 min-w-0">
-          <Lock className="w-3.5 h-3.5 text-[#A1A1A6] shrink-0" />
-          <span className="font-sans text-xs font-medium text-[#D1D1D6] truncate">
+          <Lock className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+          <span className="font-sans text-xs font-medium text-[#3F3F46] truncate">
             {deviceLabel}
           </span>
         </div>
 
-        {/* Dynamic Island Status Pill */}
         <div className="flex items-center gap-2 shrink-0">
           {frozenNotice && (
-            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF453A]/15 text-[#FF453A] border border-[#FF453A]/45">
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 font-semibold">
               Frozen
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-white/12 font-mono text-[11px] uppercase">
-            <span className={`w-2 h-2 rounded-full ${statusLedColor}`} />
-            <span className={palette.text}>{blindSpotAlert ? 'Blind Spot' : status}</span>
+          {/* Iconic Dark Dynamic Island Status Pill */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A0A0D] font-mono text-[10px] uppercase tracking-wider shadow-xs">
+            <span className={`w-1.5 h-1.5 rounded-full ${statusDotColor}`} />
+            <span className={statusTextColor}>{blindSpotAlert ? 'Blind Spot' : status}</span>
           </span>
         </div>
       </div>
 
-      {/* Recessed OLED Clear Signing Viewport */}
-      <div
-        className={`relative hardware-scanlines bg-[#060609]/92 ${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4`}
-      >
+      {/* Crisp iOS Wallet Viewport */}
+      <div className={`${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4 bg-white/40`}>
         {preview ? (
           <>
-            <div className="space-y-1.5">
-              <div className="font-sans text-xs font-medium text-[#A1A1A6]">
+            <div className="space-y-1">
+              <div className="font-sans text-xs font-medium text-[#71717A]">
                 {preview.intent ?? 'Transaction Intent'}
               </div>
               <p
-                className={`font-display font-semibold tracking-[-0.02em] text-white leading-snug break-words ${
-                  compact ? 'text-[17px]' : 'text-[19px]'
+                className={`font-serif text-[#0A0A0D] leading-snug break-words ${
+                  compact ? 'text-[22px]' : 'text-[26px]'
                 }`}
               >
                 {preview.interpolatedIntent ??
@@ -100,8 +105,8 @@ export function WalletMockCard({
               </p>
             </div>
 
-            {/* iOS Grouped Inset Fields */}
-            <div className="rounded-2xl liquid-well divide-y divide-white/[0.07] overflow-hidden">
+            {/* Apple iOS Light Grouped Inset Rows */}
+            <div className="rounded-2xl apple-well-light divide-y divide-black/[0.06] overflow-hidden">
               {preview.fields.length > 0 ? (
                 preview.fields.map((field, idx) => {
                   const looksLikeAddress =
@@ -111,12 +116,12 @@ export function WalletMockCard({
                       key={`${field.label}-${idx}`}
                       className="flex items-baseline justify-between gap-3 px-4 py-3 text-xs"
                     >
-                      <span className="font-sans text-xs font-medium text-[#A1A1A6] shrink-0">
+                      <span className="font-sans text-xs font-medium text-[#52525B] shrink-0">
                         {field.label}
                       </span>
                       <span
                         title={field.value}
-                        className="font-mono text-[13px] font-medium text-white text-right break-all"
+                        className="font-mono text-[13px] font-semibold text-[#0A0A0D] text-right break-all"
                       >
                         {looksLikeAddress
                           ? truncateAddress(field.value, 8, 6)
@@ -126,7 +131,7 @@ export function WalletMockCard({
                   );
                 })
               ) : (
-                <div className="px-4 py-3 font-sans text-xs text-[#FF9F0A]">
+                <div className="px-4 py-3 font-sans text-xs text-amber-700">
                   No display fields emitted by Codama AST.
                 </div>
               )}
@@ -134,39 +139,38 @@ export function WalletMockCard({
 
             {/* Collapsible Raw Codama Output */}
             {preview.renderedText && (
-              <details className="rounded-xl border border-white/[0.08] bg-white/[0.02] group">
-                <summary className="px-3.5 py-2.5 font-sans text-xs font-medium text-[#A1A1A6] hover:text-white cursor-pointer list-none flex items-center justify-between">
+              <details className="rounded-xl border border-black/[0.07] bg-white/70 group">
+                <summary className="px-3.5 py-2.5 font-sans text-xs font-medium text-[#52525B] hover:text-[#0A0A0D] cursor-pointer list-none flex items-center justify-between">
                   <span>Raw Codama Output</span>
-                  <span className="text-[11px] text-[#6E6E73] group-open:hidden">Show</span>
-                  <span className="text-[11px] text-[#6E6E73] hidden group-open:inline">Hide</span>
+                  <span className="text-[11px] text-[#71717A] group-open:hidden">Show</span>
+                  <span className="text-[11px] text-[#71717A] hidden group-open:inline">Hide</span>
                 </summary>
-                <div className="px-3.5 pb-3 pt-1.5 border-t border-white/[0.06] font-mono text-xs text-[#D1D1D6] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
+                <div className="px-3.5 pb-3 pt-1.5 border-t border-black/[0.06] font-mono text-xs text-[#27272A] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
                   {preview.renderedText}
                 </div>
               </details>
             )}
           </>
         ) : (
-          <div className="rounded-2xl flex flex-col items-start gap-2.5 py-5 px-4 border border-[#FF9F0A]/40 bg-[#FF9F0A]/[0.08]">
-            <div className="flex items-center gap-2 text-[#FF9F0A]">
+          <div className="rounded-2xl flex flex-col items-start gap-2.5 py-5 px-4 border border-amber-200 bg-amber-50">
+            <div className="flex items-center gap-2 text-amber-700">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span className="font-sans text-xs font-semibold uppercase tracking-wider">
                 Clear Signing Blocked
               </span>
             </div>
-            <p className="font-sans text-xs text-[#E5E5EA] leading-relaxed break-words">
+            <p className="font-sans text-xs text-amber-900 leading-relaxed break-words">
               {errorMessage ??
                 'No verified preview could be generated for this transaction message.'}
             </p>
           </div>
         )}
 
-        {/* Blind Spot / Warning Callout */}
         {blindSpotAlert && (
-          <div className="rounded-2xl flex items-start gap-2.5 px-4 py-3 bg-[#FF453A]/14 border border-[#FF453A]/45 text-[#FFD0CD]">
-            <AlertOctagon className="w-4 h-4 text-[#FF453A] shrink-0 mt-0.5" />
+          <div className="rounded-2xl flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-200 text-red-900">
+            <AlertOctagon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <div className="font-sans text-xs leading-relaxed">
-              <strong className="block font-semibold text-[#FF453A] mb-0.5">
+              <strong className="block font-semibold text-red-700 mb-0.5">
                 WYSIWYS Violation
               </strong>
               User sees an identical prompt while critical signed bytes changed underneath.
@@ -175,16 +179,16 @@ export function WalletMockCard({
         )}
       </div>
 
-      {/* Apple Tactile Liquid Glass Confirmation Bar */}
-      <div className="px-5 py-3.5 border-t border-white/[0.08] bg-black/50">
+      {/* Apple iOS Light Confirmation Bar */}
+      <div className="px-5 py-3.5 border-t border-black/[0.06] bg-white/70">
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => setDecision(decision === 'rejected' ? 'idle' : 'rejected')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl font-sans text-xs font-semibold border transition-all cursor-pointer ${
               decision === 'rejected'
-                ? 'border-[#FF453A]/60 bg-[#FF453A]/20 text-[#FF453A]'
-                : 'border-white/14 bg-white/[0.07] text-[#E5E5EA] hover:text-white hover:bg-white/[0.12]'
+                ? 'border-red-300 bg-red-50 text-red-700'
+                : 'border-black/[0.09] bg-black/[0.04] text-[#27272A] hover:bg-black/[0.08]'
             }`}
           >
             <X className="w-4 h-4" />
@@ -193,12 +197,12 @@ export function WalletMockCard({
           <button
             type="button"
             onClick={() => setDecision(decision === 'signed' ? 'idle' : 'signed')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full font-sans text-xs font-semibold border transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl font-sans text-xs font-semibold border transition-all cursor-pointer ${
               decision === 'signed'
                 ? blindSpotAlert || status !== 'PASS'
-                  ? 'border-[#FF453A] bg-[#FF453A]/22 text-[#FF453A]'
-                  : 'border-[#30D158] bg-[#30D158]/20 text-[#30D158]'
-                : 'bg-white text-black border-white hover:bg-white/90'
+                  ? 'border-red-600 bg-red-600 text-white'
+                  : 'border-emerald-600 bg-emerald-600 text-white'
+                : 'bg-[#0A0A0D] text-white border-[#0A0A0D] hover:bg-[#1E1E24]'
             }`}
           >
             <Check className="w-4 h-4" />
@@ -217,10 +221,10 @@ export function WalletMockCard({
               <div
                 className={`rounded-xl px-3.5 py-2.5 font-sans text-xs border flex items-center gap-2 ${
                   decision === 'rejected'
-                    ? 'border-white/14 bg-white/[0.05] text-[#D1D1D6]'
+                    ? 'border-black/10 bg-black/[0.04] text-[#3F3F46]'
                     : blindSpotAlert || status !== 'PASS'
-                      ? 'border-[#FF453A]/50 bg-[#FF453A]/14 text-[#FFD0CD]'
-                      : 'border-[#30D158]/40 bg-[#30D158]/14 text-[#B8F5C8]'
+                      ? 'border-red-200 bg-red-50 text-red-800'
+                      : 'border-emerald-200 bg-emerald-50 text-emerald-900'
                 }`}
               >
                 {decision === 'rejected' ? (
@@ -230,14 +234,12 @@ export function WalletMockCard({
                   </>
                 ) : blindSpotAlert || status !== 'PASS' ? (
                   <>
-                    <ShieldAlert className="w-4 h-4 shrink-0" />
-                    <span>
-                      DANGER: User would have signed a compromised transaction!
-                    </span>
+                    <ShieldAlert className="w-4 h-4 shrink-0 text-red-600" />
+                    <span>DANGER: User would have signed a compromised transaction!</span>
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
                     <span>Verified Clear Signing mock approved (simulation only).</span>
                   </>
                 )}

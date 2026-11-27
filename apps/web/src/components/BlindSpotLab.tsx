@@ -45,31 +45,31 @@ function IosToggleRow({
       type="button"
       onClick={onToggle}
       aria-pressed={active}
-      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
+      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-black/[0.025] transition-colors cursor-pointer"
     >
       <div className="min-w-0">
-        <div className="font-sans text-[14px] font-medium text-white leading-snug">
+        <div className="font-sans text-[14px] font-semibold text-[#0A0A0D] leading-snug">
           {title}
         </div>
-        <div className="font-sans text-xs text-[#A1A1A6] mt-0.5 leading-snug">
+        <div className="font-sans text-xs text-[#52525B] mt-0.5 leading-snug">
           {subtitle}
         </div>
       </div>
 
-      {/* Authentic Apple iOS Sliding Switch */}
+      {/* Authentic Apple iOS Light Sliding Switch */}
       <div
         className={`w-12 h-7 rounded-full shrink-0 p-[2px] flex items-center transition-colors ${
           active
             ? tone === 'amber'
-              ? 'bg-[#FF9F0A] justify-end'
-              : 'bg-[#FF453A] justify-end'
-            : 'bg-white/[0.16] justify-start'
+              ? 'bg-[#F59E0B] justify-end'
+              : 'bg-[#DC2626] justify-end'
+            : 'bg-black/[0.15] justify-start'
         }`}
       >
         <motion.div
           layout
           transition={{ type: 'spring', stiffness: 520, damping: 32 }}
-          className="w-6 h-6 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="w-6 h-6 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.25)]"
         />
       </div>
     </button>
@@ -216,20 +216,20 @@ export function BlindSpotLab({
   const changedByteCount = hexTokens.filter((t) => t.changed).length;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Clean Apple Header */}
+    <div className="space-y-6">
+      {/* Editorial Serif Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-white">
-            Mutation Lab
+          <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
+            Mutation <em className="italic font-normal">Lab</em>
           </h1>
-          <p className="text-[15px] text-[#A1A1A6] mt-1">
+          <p className="text-[15px] text-[#52525B] mt-1.5">
             Flip any switch to mutate the real Solana message and see if the wallet screen hides it.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="inline-flex p-1 rounded-xl bg-[#121216] border border-white/[0.08]">
+          <div className="inline-flex p-1 rounded-xl bg-black/[0.045] border border-black/[0.06]">
             {(['swap.exactIn', 'stake.withdraw'] as FlowKind[]).map((f) => (
               <button
                 key={f}
@@ -237,8 +237,8 @@ export function BlindSpotLab({
                 onClick={() => setFlow(f)}
                 className={`px-3.5 py-1.5 rounded-lg font-mono text-xs cursor-pointer transition-colors ${
                   flow === f
-                    ? 'bg-white/14 text-white'
-                    : 'text-[#A1A1A6] hover:text-white'
+                    ? 'bg-white text-[#0A0A0D] shadow-xs font-semibold'
+                    : 'text-[#52525B] hover:text-[#0A0A0D]'
                 }`}
               >
                 {f}
@@ -248,7 +248,7 @@ export function BlindSpotLab({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#121216] border border-white/[0.08] hover:border-white/20 font-sans text-xs font-medium text-[#D1D1D6] hover:text-white cursor-pointer transition-colors"
+            className="apple-btn-light inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-semibold cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -257,7 +257,7 @@ export function BlindSpotLab({
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-[#FF453A]/45 bg-[#FF453A]/10 p-4 font-sans text-sm text-[#FFD0CD]">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 font-sans text-sm text-red-800">
           {error}
         </div>
       )}
@@ -268,56 +268,51 @@ export function BlindSpotLab({
         aria-live="polite"
         className={`rounded-[24px] px-5 py-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
           liveBlindSpotTriggered
-            ? 'border-[#FF453A]/60 bg-[#FF453A]/[0.1]'
+            ? 'border-red-200 bg-red-50'
             : messageBytesChanged && !previewTextIdentical
-              ? 'border-[#30D158]/45 bg-[#30D158]/[0.08]'
-              : 'border-white/[0.09] bg-[#121216]'
+              ? 'border-emerald-200 bg-emerald-50'
+              : 'apple-glass-light'
         }`}
       >
         <div className="flex items-center gap-3">
           {loading ? (
-            <Loader2 className="w-5 h-5 text-[#A1A1A6] animate-spin shrink-0" />
+            <Loader2 className="w-5 h-5 text-[#52525B] animate-spin shrink-0" />
           ) : liveBlindSpotTriggered ? (
-            <AlertOctagon className="w-5 h-5 text-[#FF453A] shrink-0" />
+            <AlertOctagon className="w-5 h-5 text-red-600 shrink-0" />
           ) : messageBytesChanged ? (
-            <CheckCircle2 className="w-5 h-5 text-[#30D158] shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           ) : (
-            <Activity className="w-5 h-5 text-[#A1A1A6] shrink-0" />
+            <Activity className="w-5 h-5 text-[#52525B] shrink-0" />
           )}
 
-          <div>
-            <div
-              className={`font-display font-semibold text-base ${
-                liveBlindSpotTriggered
-                  ? 'text-[#FF453A]'
-                  : messageBytesChanged
-                    ? 'text-[#30D158]'
-                    : 'text-white'
-              }`}
-            >
-              {liveBlindSpotTriggered
-                ? 'Blind spot triggered — bytes changed while wallet screen stayed frozen'
-                : messageBytesChanged && !previewTextIdentical
-                  ? 'Safe — both the signed message and wallet screen updated'
-                  : !messageBytesChanged && !previewTextIdentical && mutated
-                    ? 'Display drift — message stayed identical while screen changed'
-                    : 'Clean baseline — flip a switch below to test'}
-            </div>
+          <div
+            className={`font-sans font-semibold text-sm sm:text-base ${
+              liveBlindSpotTriggered
+                ? 'text-red-800'
+                : messageBytesChanged
+                  ? 'text-emerald-900'
+                  : 'text-[#0A0A0D]'
+            }`}
+          >
+            {liveBlindSpotTriggered
+              ? 'Blind spot triggered — bytes changed while wallet screen stayed frozen'
+              : messageBytesChanged && !previewTextIdentical
+                ? 'Safe — both the signed message and wallet screen updated'
+                : !messageBytesChanged && !previewTextIdentical && mutated
+                  ? 'Display drift — message stayed identical while screen changed'
+                  : 'Clean baseline — flip a switch below to test'}
           </div>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-xs shrink-0">
-          <span className="px-3 py-1 rounded-full bg-black/45 border border-white/10 text-[#D1D1D6]">
-            {messageBytesChanged ? `${changedByteCount} bytes changed` : '0 bytes changed'}
-          </span>
-        </div>
+        <span className="px-3 py-1 rounded-full bg-white/80 border border-black/[0.08] font-mono text-xs text-[#3F3F46] shrink-0 self-start sm:self-auto">
+          {messageBytesChanged ? `${changedByteCount} bytes changed` : '0 bytes changed'}
+        </span>
       </section>
 
-      {/* Main macOS Settings Grid: Left iOS Toggle List, Right Mutated vs Baseline Screens */}
+      {/* Main macOS Light Settings Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Authentic iOS Grouped Settings Switch List */}
-        <div className="lg:col-span-5 rounded-[26px] bg-[#121216] border border-white/[0.09] overflow-hidden divide-y divide-white/[0.06]">
-          <div className="px-5 py-3.5 bg-white/[0.02] font-sans text-xs font-medium text-[#A1A1A6]">
+        <div className="lg:col-span-5 apple-glass-light rounded-[26px] overflow-hidden divide-y divide-black/[0.06]">
+          <div className="px-5 py-3.5 bg-black/[0.02] font-sans text-xs font-semibold text-[#52525B]">
             Fault &amp; Mutation Controls
           </div>
           <IosToggleRow
@@ -354,10 +349,9 @@ export function BlindSpotLab({
           />
         </div>
 
-        {/* Right: Clean Side-by-Side Apple Wallet Comparison */}
         <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-2.5">
-            <div className="px-1 font-sans text-xs font-medium text-[#A1A1A6]">
+          <div className="space-y-2">
+            <div className="px-1 font-sans text-xs font-semibold text-[#52525B]">
               Baseline (Expected)
             </div>
             <WalletMockCard
@@ -370,8 +364,8 @@ export function BlindSpotLab({
             />
           </div>
 
-          <div className="space-y-2.5">
-            <div className="px-1 font-sans text-xs font-medium text-[#A1A1A6]">
+          <div className="space-y-2">
+            <div className="px-1 font-sans text-xs font-semibold text-[#52525B]">
               Mutated Output
             </div>
             <WalletMockCard
@@ -389,23 +383,23 @@ export function BlindSpotLab({
       </div>
 
       {/* Collapsible Wire HEX Diff */}
-      <details className="rounded-[24px] bg-[#111115] border border-white/[0.08] overflow-hidden group">
-        <summary className="px-6 py-4 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-white/[0.025]">
-          <span className="inline-flex items-center gap-2.5 font-sans text-sm font-medium text-white">
-            <ArrowLeftRight className="w-4 h-4 text-[#A1A1A6]" />
+      <details className="apple-glass-light rounded-[24px] overflow-hidden group">
+        <summary className="px-6 py-4 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-black/[0.02]">
+          <span className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold text-[#0A0A0D]">
+            <ArrowLeftRight className="w-4 h-4 text-[#52525B]" />
             Inspect Byte-Level Wire HEX Diff ({changedByteCount} changed)
           </span>
-          <span className="font-sans text-xs text-[#A1A1A6] group-open:hidden">Show</span>
-          <span className="font-sans text-xs text-[#A1A1A6] hidden group-open:inline">Hide</span>
+          <span className="font-sans text-xs text-[#52525B] group-open:hidden">Show</span>
+          <span className="font-sans text-xs text-[#52525B] hidden group-open:inline">Hide</span>
         </summary>
 
-        <div className="p-5 pt-3 grid grid-cols-1 lg:grid-cols-2 gap-4 border-t border-white/[0.06]">
-          <div className="rounded-2xl bg-[#09090C] border border-white/[0.07] p-4 font-mono text-xs text-[#A1A1A6] break-all leading-relaxed max-h-36 overflow-y-auto">
+        <div className="p-5 pt-3 grid grid-cols-1 lg:grid-cols-2 gap-4 border-t border-black/[0.06]">
+          <div className="rounded-2xl bg-white border border-black/[0.07] p-4 font-mono text-xs text-[#52525B] break-all leading-relaxed max-h-36 overflow-y-auto">
             {baseHex || 'Loading baseline wire bytes...'}
           </div>
           <div
             key={`hex-${pulseKey}`}
-            className="rounded-2xl bg-[#09090C] border border-white/[0.07] p-4 font-mono text-xs leading-relaxed max-h-36 overflow-y-auto animate-bytes-flash"
+            className="rounded-2xl bg-white border border-black/[0.07] p-4 font-mono text-xs leading-relaxed max-h-36 overflow-y-auto"
           >
             <div className="flex flex-wrap gap-x-1 gap-y-0.5">
               {hexTokens.map((tok) => (
@@ -413,8 +407,8 @@ export function BlindSpotLab({
                   key={tok.index}
                   className={
                     tok.changed
-                      ? 'bg-[#FF453A]/25 text-white rounded px-1 border-b border-[#FF453A]'
-                      : 'text-[#8E8E93]'
+                      ? 'bg-red-100 text-red-700 font-semibold rounded px-1 border-b border-red-400'
+                      : 'text-[#71717A]'
                   }
                 >
                   {tok.byte}
