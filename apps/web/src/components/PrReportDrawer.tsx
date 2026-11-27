@@ -489,36 +489,43 @@ export function PrReportDrawer() {
         </div>
       )}
 
-      {/* Two-Column Clean IDE Workbench */}
+      {/* Two-Column Clean macOS Window IDE Workbench */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* LEFT: TABBED JSON EDITOR */}
-        <div className="lg:col-span-6 liquid-glass-studio rounded-[28px] flex flex-col overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.02]">
-            <div className="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
-              <button
-                type="button"
-                onClick={() => setEditorTab('idl')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
-                  editorTab === 'idl'
-                    ? 'bg-white/15 text-white'
-                    : 'text-[#A1A1A6] hover:text-white'
-                }`}
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                Codama IDL
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditorTab('fixture')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
-                  editorTab === 'fixture'
-                    ? 'bg-white/15 text-white'
-                    : 'text-[#A1A1A6] hover:text-white'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Fixture JSON
-              </button>
+        {/* LEFT: MACOS WINDOW TABBED JSON EDITOR */}
+        <div className="lg:col-span-6 liquid-glass-studio rounded-[26px] flex flex-col overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.025]">
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+              </div>
+              <div className="inline-flex p-0.5 rounded-xl bg-black/50 border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setEditorTab('idl')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-sans text-xs font-medium cursor-pointer transition-colors ${
+                    editorTab === 'idl'
+                      ? 'bg-white/15 text-white'
+                      : 'text-[#A1A1A6] hover:text-white'
+                  }`}
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  Codama IDL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditorTab('fixture')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-sans text-xs font-medium cursor-pointer transition-colors ${
+                    editorTab === 'fixture'
+                      ? 'bg-white/15 text-white'
+                      : 'text-[#A1A1A6] hover:text-white'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  Fixture
+                </button>
+              </div>
             </div>
 
             <div className="flex items-center gap-2">

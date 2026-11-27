@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   Binary,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Code2,
   FileText,
@@ -48,54 +49,48 @@ function StatusIcon({
   status: CheckStatus;
   className?: string;
 }) {
-  if (status === 'PASS') return <CheckCircle2 className={`${className} text-emerald-400`} />;
-  if (status === 'FAIL') return <XCircle className={`${className} text-red-400`} />;
-  return <AlertTriangle className={`${className} text-amber-400`} />;
+  if (status === 'PASS') return <CheckCircle2 className={`${className} text-[#30D158]`} />;
+  if (status === 'FAIL') return <XCircle className={`${className} text-[#FF453A]`} />;
+  return <AlertTriangle className={`${className} text-[#FF9F0A]`} />;
 }
 
 function ComparisonRow({ item }: { item: FieldComparison }) {
-  const palette = getStatusPalette(item.status);
   return (
-    <div className="px-4 py-3.5 border-b border-white/[0.06] last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/[0.02] transition-colors">
+    <div className="px-5 py-3.5 border-b border-white/[0.06] last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div className="min-w-0">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <StatusIcon status={item.status} className="w-4 h-4 shrink-0" />
           <span className="font-sans text-sm font-medium text-white truncate">
             {item.label}
           </span>
         </div>
         {item.reason && (
-          <p className="mt-1 font-sans text-xs text-[#A1A1A6] pl-6 leading-relaxed">
+          <p className="mt-1 font-sans text-xs text-[#A1A1A6] pl-6.5 leading-relaxed">
             {item.reason}
           </p>
         )}
       </div>
 
-      <div className="flex items-center gap-2.5 font-mono text-xs pl-6 sm:pl-0 shrink-0">
-        <span className="text-[#A1A1A6] truncate max-w-[160px]" title={item.expected}>
-          {item.expected.length > 22 ? truncateAddress(item.expected, 7, 5) : item.expected}
+      <div className="flex items-center gap-2.5 font-mono text-xs pl-6.5 sm:pl-0 shrink-0">
+        <span className="text-[#8E8E93] truncate max-w-[150px]" title={item.expected}>
+          {item.expected.length > 20 ? truncateAddress(item.expected, 7, 5) : item.expected}
         </span>
-        <span className="text-[#475569]">→</span>
+        <span className="text-[#48484A]">→</span>
         <span
-          title={item.actual ?? 'OMITTED'}
-          className={`font-medium truncate max-w-[180px] ${
+          title={item.actual ?? 'Omitted'}
+          className={`font-medium truncate max-w-[170px] ${
             item.status === 'PASS'
-              ? 'text-emerald-300'
+              ? 'text-[#30D158]'
               : item.status === 'FAIL'
-                ? 'text-red-300'
-                : 'text-amber-300'
+                ? 'text-[#FF453A]'
+                : 'text-[#FF9F0A]'
           }`}
         >
           {item.actual
-            ? item.actual.length > 22
+            ? item.actual.length > 20
               ? truncateAddress(item.actual, 7, 5)
               : item.actual
-            : 'OMITTED'}
-        </span>
-        <span
-          className={`hidden md:inline-block font-mono text-[11px] uppercase px-2.5 py-0.5 rounded-full border ${palette.bg} ${palette.text} ${palette.border}`}
-        >
-          {item.status}
+            : 'Omitted'}
         </span>
       </div>
     </div>
@@ -109,14 +104,14 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
     <div
       className={`rounded-2xl p-4.5 border transition-colors ${
         isBlindSpot
-          ? 'border-red-400/50 bg-red-500/[0.08]'
-          : 'border-white/[0.08] bg-black/35'
+          ? 'border-[#FF453A]/45 bg-[#FF453A]/[0.08]'
+          : 'border-white/[0.08] bg-[#121216]'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2 min-w-0">
-          <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${palette.dot}`} />
-          <span className="font-mono text-sm font-semibold text-white">
+          <span className={`w-2 h-2 rounded-full shrink-0 ${palette.dot}`} />
+          <span className="font-sans text-sm font-semibold text-white">
             {finding.targetField}
           </span>
           <span className="font-sans text-xs text-[#A1A1A6] truncate">
@@ -124,36 +119,10 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
           </span>
         </div>
         <span
-          className={`font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${palette.bg} ${palette.text} ${palette.border}`}
+          className={`font-mono text-[11px] uppercase px-2.5 py-0.5 rounded-full border ${palette.bg} ${palette.text} ${palette.border}`}
         >
-          {finding.status}
+          {finding.status === 'BLIND_SPOT' ? 'Blind Spot' : 'Visible'}
         </span>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs mb-3">
-        <div className="rounded-xl liquid-well px-3.5 py-2.5">
-          <span className="text-[11px] uppercase text-[#A1A1A6] block mb-0.5">
-            Tx Bytes
-          </span>
-          <span className="text-[#D1D1D6] break-all">
-            {finding.baselineMessageValue} →{' '}
-            <strong className="text-white">{finding.mutatedMessageValue}</strong>
-          </span>
-        </div>
-        <div className="rounded-xl liquid-well px-3.5 py-2.5">
-          <span className="text-[11px] uppercase text-[#A1A1A6] block mb-0.5">
-            Hardware Preview
-          </span>
-          <span
-            className={
-              isBlindSpot
-                ? 'text-red-300 font-semibold break-all'
-                : 'text-emerald-300 break-all'
-            }
-          >
-            {finding.mutatedPreviewValue ?? 'FROZEN / OMITTED'}
-          </span>
-        </div>
       </div>
 
       <p className="font-sans text-xs text-[#D1D1D6] leading-relaxed">
@@ -170,6 +139,7 @@ export function SigningDiffView({
   onOpenPrMarkdown,
   onJumpToMutationLab,
 }: SigningDiffViewProps) {
+  const [showTechnical, setShowTechnical] = useState(false);
   const [detailTab, setDetailTab] = useState<DetailTab>('mutations');
   const [rawEncoding, setRawEncoding] = useState<'hex' | 'base64'>('hex');
 
@@ -202,21 +172,20 @@ export function SigningDiffView({
     detailTab === 'mutations' && !hasMutations ? 'assertions' : detailTab;
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
-      {/* Compact Preset Pill Selector */}
-      <section aria-label="Preset Verification Scenarios" className="space-y-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-white">
-              Signing Inspector
-            </h1>
-            <p className="text-sm text-[#A1A1A6] mt-1">
-              Select a scenario to compare User Intent against the live Codama hardware preview.
-            </p>
-          </div>
+    <div className="space-y-6 max-w-5xl mx-auto">
+      {/* Apple Clean Header + Segmented Scenario Picker */}
+      <section aria-label="Preset Verification Scenarios" className="space-y-4">
+        <div>
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-white">
+            Signing Inspector
+          </h1>
+          <p className="text-[15px] text-[#A1A1A6] mt-1">
+            Pick a scenario to verify that the wallet screen matches what the user intends to sign.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+        {/* Apple Segmented Control Strip */}
+        <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#121216] border border-white/[0.08]">
           {presets.map((entry) => {
             const isSelected = entry.id === activeEntry.id;
             const statusStyle = getStatusPalette(entry.report.overallStatus);
@@ -226,10 +195,10 @@ export function SigningDiffView({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelectPreset(entry.id)}
-                className={`relative shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border font-sans text-[13px] font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-sans text-[13px] font-medium transition-all cursor-pointer ${
                   isSelected
-                    ? 'liquid-glass border-white/30 text-white shadow-[0_8px_24px_-10px_rgba(16,185,129,0.35)]'
-                    : 'bg-white/[0.03] border-white/[0.09] text-[#D1D1D6] hover:text-white hover:border-white/22'
+                    ? 'bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : 'text-[#A1A1A6] hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full shrink-0 ${statusStyle.dot}`} />
@@ -240,18 +209,20 @@ export function SigningDiffView({
         </div>
       </section>
 
-      {/* Main Focused 2-Column Stage: Left Verdict & Summary, Right 3D Hardware Mock */}
+      {/* Main Calm 2-Column Apple Stage */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-5">
-          <div className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5 relative overflow-hidden">
+        {/* LEFT: Clean Verdict & Apple Grouped Inset Summary */}
+        <div className="lg:col-span-7">
+          <div className="liquid-glass rounded-[30px] p-6 sm:p-7 space-y-6 relative overflow-hidden">
             <BorderBeam
               tone={report.overallStatus === 'FAIL' ? 'danger' : 'titanium'}
               duration={report.overallStatus === 'FAIL' ? 7 : 12}
             />
-            {/* Status Header */}
+
+            {/* Simple Verdict Pill */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span
-                className={`inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full border ${overallPalette.bg} ${overallPalette.text} ${overallPalette.border}`}
+                className={`inline-flex items-center gap-2 font-sans text-xs font-semibold px-3.5 py-1.5 rounded-full border ${overallPalette.bg} ${overallPalette.text} ${overallPalette.border}`}
               >
                 {report.overallStatus === 'PASS' ? (
                   <ShieldCheck className="w-4 h-4" />
@@ -260,29 +231,35 @@ export function SigningDiffView({
                 ) : (
                   <AlertTriangle className="w-4 h-4" />
                 )}
-                {report.overallStatus} · EXIT {report.exitCode}
+                {report.overallStatus === 'PASS'
+                  ? 'Verified · Exit 0'
+                  : report.overallStatus === 'FAIL'
+                    ? 'Blocked · Exit 1'
+                    : 'Guarded · Exit 1'}
               </span>
 
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                <span className={`px-2.5 py-1 rounded-full border ${msgPalette.bg} ${msgPalette.text} ${msgPalette.border}`}>
-                  MSG: {report.messageLayer.status}
+              {/* Minimal 3-Dot Layer Summary */}
+              <div className="flex items-center gap-3 font-sans text-xs text-[#A1A1A6]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className={`w-2 h-2 rounded-full ${msgPalette.dot}`} />
+                  Message
                 </span>
-                <span className={`px-2.5 py-1 rounded-full border ${prevPalette.bg} ${prevPalette.text} ${prevPalette.border}`}>
-                  SCREEN: {report.previewLayer.status}
+                <span className="inline-flex items-center gap-1.5">
+                  <span className={`w-2 h-2 rounded-full ${prevPalette.dot}`} />
+                  Screen
                 </span>
                 {report.mutations.executed && (
-                  <span className={`px-2.5 py-1 rounded-full border ${mutPalette.bg} ${mutPalette.text} ${mutPalette.border}`}>
-                    {report.mutations.blindSpotCount > 0
-                      ? `${report.mutations.blindSpotCount} BLIND`
-                      : 'MUTATE OK'}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className={`w-2 h-2 rounded-full ${mutPalette.dot}`} />
+                    Mutations
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Plain-English Diagnosis */}
+            {/* Friendly Human Verdict */}
             <div className="space-y-2">
-              <h2 className="font-display font-bold text-2xl text-white tracking-[-0.02em]">
+              <h2 className="font-display font-semibold text-2xl sm:text-[26px] text-white tracking-[-0.025em] leading-snug">
                 {diagnosis.headline}
               </h2>
               <p className="text-[15px] text-[#D1D1D6] leading-relaxed">
@@ -291,10 +268,10 @@ export function SigningDiffView({
             </div>
 
             {report.messageLayer.errorCode && (
-              <div className="rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.08] flex items-start gap-3 font-sans text-xs text-amber-100">
-                <AlertOctagon className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="rounded-2xl p-4 border border-[#FF9F0A]/35 bg-[#FF9F0A]/[0.09] flex items-start gap-3 font-sans text-xs text-[#FFE5B4]">
+                <AlertOctagon className="w-4 h-4 text-[#FF9F0A] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block font-mono text-[11px] uppercase tracking-wider text-amber-300 mb-0.5">
+                  <strong className="block font-mono text-[11px] text-[#FF9F0A] mb-0.5">
                     {report.messageLayer.errorCode}
                   </strong>
                   <span>{report.messageLayer.errorMessage}</span>
@@ -302,29 +279,27 @@ export function SigningDiffView({
               </div>
             )}
 
-            {/* Clean Intent Parameters Card */}
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
-                User Intent Parameters
-              </div>
-              <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] overflow-hidden">
-                {intentEntries.map(([key, value]) => (
-                  <div
-                    key={key}
-                    className="flex items-baseline justify-between gap-4 px-4 py-3 text-sm"
+            {/* Apple iOS Grouped Inset List for User Intent */}
+            <div className="rounded-2xl bg-[#0D0D11]/90 border border-white/[0.08] divide-y divide-white/[0.06] overflow-hidden">
+              {intentEntries.map(([key, value]) => (
+                <div
+                  key={key}
+                  className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm"
+                >
+                  <span className="font-sans text-[13px] text-[#A1A1A6] shrink-0">
+                    {key}
+                  </span>
+                  <span
+                    title={value}
+                    className="font-mono text-[13px] text-white font-medium text-right break-all"
                   >
-                    <span className="font-sans text-xs font-medium text-[#A1A1A6] shrink-0">
-                      {key}
-                    </span>
-                    <span title={value} className="font-mono text-[13px] text-white font-medium text-right break-all">
-                      {value.length > 32 ? truncateAddress(value, 10, 8) : value}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                    {value.length > 30 ? truncateAddress(value, 9, 7) : value}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            {/* Primary Action Pills */}
+            {/* Clean Apple Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
@@ -338,23 +313,23 @@ export function SigningDiffView({
               <button
                 type="button"
                 onClick={() => onOpenPrMarkdown(activeEntry)}
-                className="liquid-btn-secondary inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-sm font-sans font-medium cursor-pointer"
+                className="liquid-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-sans font-medium cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-[#A1A1A6]" />
-                View PR Markdown
+                PR Report
               </button>
             </div>
           </div>
         </div>
 
-        {/* RIGHT: Focal 3D Tilt Hardware Wallet Preview */}
+        {/* RIGHT: Focal 3D Apple Secure Enclave Card */}
         <div className="lg:col-span-5 group/tilt">
           <TiltGlassCard
             intensity={5}
             glareColor={
               report.mutations.blindSpotCount > 0 || report.overallStatus === 'FAIL'
-                ? 'rgba(239, 68, 68, 0.14)'
-                : 'rgba(52, 211, 153, 0.14)'
+                ? 'rgba(255, 69, 58, 0.14)'
+                : 'rgba(255, 255, 255, 0.14)'
             }
           >
             <WalletMockCard
@@ -367,203 +342,197 @@ export function SigningDiffView({
         </div>
       </section>
 
-      {/* Progressive Disclosure: Tabbed Technical Deep-Dive */}
-      <section className="liquid-glass-studio rounded-[28px] overflow-hidden">
-        <div className="px-5 py-4 border-b border-white/[0.08] bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-full bg-black/45 border border-white/10">
-            {hasMutations && (
-              <button
-                type="button"
-                onClick={() => setDetailTab('mutations')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
-                  activeDetailTab === 'mutations'
-                    ? 'bg-white/15 text-white'
-                    : 'text-[#A1A1A6] hover:text-white'
-                }`}
-              >
-                <FlaskConical className="w-3.5 h-3.5" />
-                Mutation Sweep ({report.mutations.findings.length})
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setDetailTab('assertions')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
-                activeDetailTab === 'assertions'
-                  ? 'bg-white/15 text-white'
-                  : 'text-[#A1A1A6] hover:text-white'
-              }`}
-            >
-              <ListChecks className="w-3.5 h-3.5" />
-              Field Assertions (
-              {report.messageLayer.comparisons.length + report.previewLayer.comparisons.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setDetailTab('wire')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
-                activeDetailTab === 'wire'
-                  ? 'bg-white/15 text-white'
-                  : 'text-[#A1A1A6] hover:text-white'
-              }`}
-            >
-              <Binary className="w-3.5 h-3.5" />
-              Wire Bytes &amp; Accounts
-            </button>
-          </div>
-
-          {decoded && (
-            <span className="font-mono text-xs text-[#A1A1A6] hidden sm:inline">
-              {decoded.instructionName} · {decoded.accounts.length} accounts · {decoded.version}
+      {/* Collapsible macOS Technical Details Accordion (Starts Closed for Calm UI!) */}
+      <section className="rounded-[26px] bg-[#111115]/90 border border-white/[0.09] overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowTechnical((v) => !v)}
+          aria-expanded={showTechnical}
+          className="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-3">
+            <Binary className="w-4 h-4 text-[#A1A1A6]" />
+            <span className="font-sans text-sm font-medium text-white">
+              Technical Inspection Details
             </span>
-          )}
-        </div>
+            <span className="hidden sm:inline font-mono text-xs text-[#8E8E93]">
+              {hasMutations ? `${report.mutations.findings.length} mutations · ` : ''}
+              {report.messageLayer.comparisons.length + report.previewLayer.comparisons.length} assertions
+              {decoded ? ` · ${decoded.accounts.length} accounts` : ''}
+            </span>
+          </div>
+          <ChevronDown
+            className={`w-4 h-4 text-[#A1A1A6] transition-transform duration-200 ${
+              showTechnical ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeDetailTab}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18 }}
-            className="p-5 sm:p-6"
-          >
-            {activeDetailTab === 'mutations' && hasMutations && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {report.mutations.findings.map((finding, idx) => (
-                  <MutationFindingCard
-                    key={`${finding.targetField}-${idx}`}
-                    finding={finding}
-                  />
-                ))}
-              </div>
-            )}
-
-            {activeDetailTab === 'assertions' && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
-                    01 · Intent → Message Checks
-                  </div>
-                  <div className="rounded-2xl liquid-well overflow-hidden">
-                    {report.messageLayer.comparisons.length > 0 ? (
-                      report.messageLayer.comparisons.map((cmp, idx) => (
-                        <ComparisonRow key={`msg-${cmp.field}-${idx}`} item={cmp} />
-                      ))
-                    ) : (
-                      <div className="p-4 font-sans text-xs text-amber-300">
-                        {report.messageLayer.errorMessage ?? 'Skipped due to safety guard.'}
-                      </div>
-                    )}
-                  </div>
+        <AnimatePresence initial={false}>
+          {showTechnical && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden border-t border-white/[0.07]"
+            >
+              <div className="p-5 sm:p-6 space-y-5">
+                <div className="inline-flex p-1 rounded-xl bg-black/50 border border-white/[0.08]">
+                  {hasMutations && (
+                    <button
+                      type="button"
+                      onClick={() => setDetailTab('mutations')}
+                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg font-sans text-xs font-medium cursor-pointer transition-colors ${
+                        activeDetailTab === 'mutations'
+                          ? 'bg-white/14 text-white'
+                          : 'text-[#A1A1A6] hover:text-white'
+                      }`}
+                    >
+                      <FlaskConical className="w-3.5 h-3.5" />
+                      Mutations ({report.mutations.findings.length})
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setDetailTab('assertions')}
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg font-sans text-xs font-medium cursor-pointer transition-colors ${
+                      activeDetailTab === 'assertions'
+                        ? 'bg-white/14 text-white'
+                        : 'text-[#A1A1A6] hover:text-white'
+                    }`}
+                  >
+                    <ListChecks className="w-3.5 h-3.5" />
+                    Assertions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDetailTab('wire')}
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg font-sans text-xs font-medium cursor-pointer transition-colors ${
+                      activeDetailTab === 'wire'
+                        ? 'bg-white/14 text-white'
+                        : 'text-[#A1A1A6] hover:text-white'
+                    }`}
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    Wire Bytes &amp; Accounts
+                  </button>
                 </div>
 
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
-                    02 · Message → Preview Checks
+                {activeDetailTab === 'mutations' && hasMutations && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {report.mutations.findings.map((finding, idx) => (
+                      <MutationFindingCard
+                        key={`${finding.targetField}-${idx}`}
+                        finding={finding}
+                      />
+                    ))}
                   </div>
-                  <div className="rounded-2xl liquid-well overflow-hidden">
-                    {report.previewLayer.comparisons.length > 0 ? (
-                      report.previewLayer.comparisons.map((cmp, idx) => (
-                        <ComparisonRow key={`prev-${cmp.field}-${idx}`} item={cmp} />
-                      ))
-                    ) : (
-                      <div className="p-4 font-sans text-xs text-amber-300">
-                        {report.previewLayer.errorMessage ?? 'Preview assertions unavailable.'}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
+                )}
 
-            {activeDetailTab === 'wire' &&
-              (decoded ? (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  <div className="lg:col-span-6 space-y-4">
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
-                        Decoded Arguments
+                {activeDetailTab === 'assertions' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div className="rounded-2xl bg-[#0B0B0E] border border-white/[0.07] overflow-hidden">
+                      <div className="px-5 py-3 border-b border-white/[0.06] font-sans text-xs font-medium text-[#A1A1A6]">
+                        Intent → Message Checks
                       </div>
-                      <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] font-mono text-xs overflow-hidden">
-                        {Object.entries(decoded.args).map(([k, v]) => (
-                          <div key={k} className="flex items-center justify-between gap-2 px-4 py-3">
-                            <span className="text-[#A1A1A6]">{k}</span>
-                            <span className="text-white break-all text-right">{v}</span>
-                          </div>
-                        ))}
-                      </div>
+                      {report.messageLayer.comparisons.length > 0 ? (
+                        report.messageLayer.comparisons.map((cmp, idx) => (
+                          <ComparisonRow key={`msg-${cmp.field}-${idx}`} item={cmp} />
+                        ))
+                      ) : (
+                        <div className="p-4 font-sans text-xs text-[#FF9F0A]">
+                          {report.messageLayer.errorMessage ?? 'Skipped due to safety guard.'}
+                        </div>
+                      )}
                     </div>
 
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] flex items-center gap-1.5">
-                          <Code2 className="w-4 h-4" />
-                          Compiled Wire Payload
-                        </span>
-                        <div className="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
-                          {(['hex', 'base64'] as const).map((enc) => (
-                            <button
-                              key={enc}
-                              type="button"
-                              onClick={() => setRawEncoding(enc)}
-                              className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase cursor-pointer transition-colors ${
-                                rawEncoding === enc
-                                  ? 'bg-white/15 text-white'
-                                  : 'text-[#A1A1A6] hover:text-white'
-                              }`}
-                            >
-                              {enc}
-                            </button>
+                    <div className="rounded-2xl bg-[#0B0B0E] border border-white/[0.07] overflow-hidden">
+                      <div className="px-5 py-3 border-b border-white/[0.06] font-sans text-xs font-medium text-[#A1A1A6]">
+                        Message → Preview Checks
+                      </div>
+                      {report.previewLayer.comparisons.length > 0 ? (
+                        report.previewLayer.comparisons.map((cmp, idx) => (
+                          <ComparisonRow key={`prev-${cmp.field}-${idx}`} item={cmp} />
+                        ))
+                      ) : (
+                        <div className="p-4 font-sans text-xs text-[#FF9F0A]">
+                          {report.previewLayer.errorMessage ?? 'Preview assertions unavailable.'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {activeDetailTab === 'wire' &&
+                  (decoded ? (
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                      <div className="lg:col-span-6 space-y-4">
+                        <div className="rounded-2xl bg-[#0B0B0E] border border-white/[0.07] divide-y divide-white/[0.06] font-mono text-xs overflow-hidden">
+                          {Object.entries(decoded.args).map(([k, v]) => (
+                            <div key={k} className="flex items-center justify-between gap-2 px-4 py-3">
+                              <span className="text-[#A1A1A6]">{k}</span>
+                              <span className="text-white break-all text-right">{v}</span>
+                            </div>
                           ))}
                         </div>
-                      </div>
-                      <div className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#D1D1D6] break-all leading-relaxed max-h-40 overflow-y-auto">
-                        {rawEncoding === 'hex'
-                          ? base64ToHex(decoded.rawMessageBase64) || decoded.rawMessageHexPreview
-                          : decoded.rawMessageBase64}
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="lg:col-span-6">
-                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
-                      Account Keys &amp; Roles ({decoded.accounts.length})
-                    </div>
-                    <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] overflow-hidden max-h-80 overflow-y-auto">
-                      {decoded.accounts.map((acc, idx) => {
-                        const isSigner = acc.role.toLowerCase().includes('signer');
-                        return (
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="font-sans text-xs font-medium text-[#A1A1A6]">
+                              Compiled Wire Payload
+                            </span>
+                            <div className="inline-flex p-0.5 rounded-lg bg-black/50 border border-white/10">
+                              {(['hex', 'base64'] as const).map((enc) => (
+                                <button
+                                  key={enc}
+                                  type="button"
+                                  onClick={() => setRawEncoding(enc)}
+                                  className={`px-2.5 py-0.5 rounded-md font-mono text-[11px] uppercase cursor-pointer ${
+                                    rawEncoding === enc
+                                      ? 'bg-white/15 text-white'
+                                      : 'text-[#8E8E93] hover:text-white'
+                                  }`}
+                                >
+                                  {enc}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="rounded-2xl bg-[#0B0B0E] border border-white/[0.07] p-4 font-mono text-xs text-[#D1D1D6] break-all leading-relaxed max-h-36 overflow-y-auto">
+                            {rawEncoding === 'hex'
+                              ? base64ToHex(decoded.rawMessageBase64) || decoded.rawMessageHexPreview
+                              : decoded.rawMessageBase64}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-6 rounded-2xl bg-[#0B0B0E] border border-white/[0.07] divide-y divide-white/[0.06] overflow-hidden max-h-72 overflow-y-auto">
+                        {decoded.accounts.map((acc, idx) => (
                           <div key={`${acc.name}-${idx}`} className="px-4 py-3 font-mono text-xs">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-white font-medium truncate">
                                 [{idx}] {acc.name}
                               </span>
-                              <span
-                                className={`text-[10px] uppercase px-2.5 py-0.5 rounded-full border shrink-0 ${
-                                  isSigner
-                                    ? 'border-amber-400/40 bg-amber-500/12 text-amber-300'
-                                    : 'border-white/10 bg-white/[0.04] text-[#A1A1A6]'
-                                }`}
-                              >
+                              <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-white/[0.06] text-[#A1A1A6] shrink-0">
                                 {acc.role}
                               </span>
                             </div>
-                            <div className="text-[11px] text-[#A1A1A6] mt-1 break-all">
+                            <div className="text-[11px] text-[#8E8E93] mt-1 break-all">
                               {acc.address}
                             </div>
                           </div>
-                        );
-                      })}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="rounded-2xl liquid-well p-5 font-sans text-sm text-[#A1A1A6]">
-                  Wire message could not be decoded into safe structured fields.
-                </div>
-              ))}
-          </motion.div>
+                  ) : (
+                    <div className="rounded-2xl bg-[#0B0B0E] border border-white/[0.07] p-5 font-sans text-sm text-[#A1A1A6]">
+                      Wire message could not be decoded into safe structured fields.
+                    </div>
+                  ))}
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
       </section>
     </div>
