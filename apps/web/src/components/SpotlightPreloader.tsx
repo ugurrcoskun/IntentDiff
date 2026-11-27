@@ -18,19 +18,18 @@ export function SpotlightPreloader({
   forceOpen = false,
   onFinish,
 }: SpotlightPreloaderProps) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [percent, setPercent] = useState(1);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced && !forceOpen) return;
-
-    const alreadySeen = window.sessionStorage.getItem('intentdiff_intro_seen') === '1';
-    if (!alreadySeen || forceOpen) {
-      setVisible(true);
-      setPercent(1);
+    if (prefersReduced && !forceOpen) {
+      setVisible(false);
+      return;
     }
+    setVisible(true);
+    setPercent(1);
   }, [forceOpen]);
 
   useEffect(() => {
@@ -51,7 +50,6 @@ export function SpotlightPreloader({
       if (t < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        window.sessionStorage.setItem('intentdiff_intro_seen', '1');
         window.setTimeout(() => {
           setVisible(false);
           onFinish?.();
@@ -64,9 +62,6 @@ export function SpotlightPreloader({
   }, [visible, onFinish]);
 
   const handleSkip = () => {
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem('intentdiff_intro_seen', '1');
-    }
     setVisible(false);
     onFinish?.();
   };
