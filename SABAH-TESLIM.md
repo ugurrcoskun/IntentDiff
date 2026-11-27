@@ -58,15 +58,14 @@ vercel --prod
 
 Canlı URL’de ana sayfa ve `/api/presets` açıldıktan sonra README ve teslim formuna canlı URL ile GitHub adresini ekle.
 
-### 3. Devnet
+### 3. Devnet (Tamamlandı ✅)
 
-Bu makineye Rust `1.100.0` ve Solana CLI `4.4.1` (`cargo-build-sbf`) kuruldu ve yerel Devnet cüzdanı oluşturuldu:
+Anchor `intentdiff_swap` programı Rust `1.100.0` + Solana CLI `4.4.1` (`cargo-build-sbf`) ile derlenip Solana Devnet'e deploy edildi ve canlı `swap_exact_in` işlemiyle doğrulandı:
 
-- **Devnet Cüzdanı:** `3WVkLEKmsNgzXJu5z2i7NVD7FZ42CMCX3N5YwtsMHQgJ`
-- **Program Adresi:** `A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7`
-
-1. `https://faucet.solana.com` üzerinden `3WVkLEKmsNgzXJu5z2i7NVD7FZ42CMCX3N5YwtsMHQgJ` adresine **2 Devnet SOL** gönder (public CLI airdrop rate-limit verdiği için web faucet 10 saniyede fonlar).
-2. Proje kökünden tek komutu çalıştır — `.so` ikilisini Devnet’e deploy eder, `solana program show` ile doğrular ve yeni adresi `artifacts/devnet-deployment.json`, `fixtures/swap.idl.json` ve `fixtures/swap-usdc-sol.json` dosyalarına otomatik işler:
+- **Devnet Program ID:** [`A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet)
+- **Deploy İmzası:** `47ZUpPcNh8dtT56WBMJiH3j2f9ThePummJ1H8jXWCWwM5BRcjApHyL4vjRxTpndjcLipwhhmzxCTvSyb3758SjSY`
+- **Canlı `swap_exact_in` İmzası:** `4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6` (`CLEAR_SIGNED`)
+- İleride yeniden deploy gerekirse:
 
 ```bash
 npx --no-install tsx scripts/deploy-devnet.ts --deploy && npm run verify:signing

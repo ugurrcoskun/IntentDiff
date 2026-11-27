@@ -4,7 +4,7 @@
 
 Built for Dev3pack · TypeScript · Solana Kit · Codama · Next.js · MIT
 
-**Live Studio:** [intentdiff-studio.vercel.app](https://intentdiff-studio.vercel.app) · **Devnet Program:** [`A1s6up…xsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet) · **Live Swap Proof:** [`4tiJr5…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet)
+**Live App:** [intentdiff-studio.vercel.app](https://intentdiff-studio.vercel.app) · **Studio:** [intentdiff-studio.vercel.app/studio](https://intentdiff-studio.vercel.app/studio) · **Devnet Program:** [`A1s6up…xsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet) · **Live Swap Proof:** [`4tiJr5…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet)
 
 ![Signing Inspector with live intent, unsigned message, and Codama preview](artifacts/screenshots/signing-inspector.png)
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev:web
 ```
 
-Open [localhost:3000](http://127.0.0.1:3000). Start with the healthy swap and switch to **Builder drift**. The input still asks for at least **0.62 SOL**, the message carries **0.60 SOL**, and Codama accurately renders that lower amount. The message comparison fails and the preview comparison passes.
+Open [localhost:3000](http://127.0.0.1:3000) for the landing page, then click **Launch App** (or visit [`/studio`](http://127.0.0.1:3000/studio)). Start with the healthy swap and switch to **Builder drift**. The input still asks for at least **0.62 SOL**, the message carries **0.60 SOL**, and Codama accurately renders that lower amount. The message comparison fails and the preview comparison passes.
 
 | Studio view | What you can inspect |
 | --- | --- |
