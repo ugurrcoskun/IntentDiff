@@ -4,6 +4,8 @@
 
 Built for Dev3pack · TypeScript · Solana Kit · Codama · Next.js · MIT
 
+**Live Studio:** [intentdiff-studio.vercel.app](https://intentdiff-studio.vercel.app) · **Devnet Program:** [`A1s6up…xsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet) · **Live Swap Proof:** [`4tiJr5…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet)
+
 ![Signing Inspector with live intent, unsigned message, and Codama preview](artifacts/screenshots/signing-inspector.png)
 
 [Mutation Lab](artifacts/screenshots/mutation-lab.png) · [Mobile Inspector](artifacts/screenshots/mobile-inspector.png)
@@ -91,7 +93,13 @@ The built-in flows cover Exact-In Swap and the supported Solana Stake Withdraw a
 
 IntentDiff verifies unsigned messages and Codama previews during development. The hardware wallet panel is a mock. Device display, wallet integrations, on-chain execution, and security attestations are outside the verification scope.
 
-The Anchor demo checks slippage and emits a quote event. Its checked-in address is used by the local fixtures. The Studio runs without a wallet or Devnet RPC. The submission handoff includes GitHub, Vercel, optional Devnet deployment, and the 2:45 demo script. [Anchor source](programs/intentdiff-swap) · [Deployment manifest](artifacts/devnet-deployment.json) · [Submission handoff](SABAH-TESLIM.md)
+The Anchor quote/slippage program is **deployed and verified on Solana Devnet**:
+
+- **Devnet Program ID:** [`A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet)
+- **Deploy Signature:** [`47ZUpP…SjSY`](https://explorer.solana.com/tx/47ZUpPcNh8dtT56WBMJiH3j2f9ThePummJ1H8jXWCWwM5BRcjApHyL4vjRxTpndjcLipwhhmzxCTvSyb3758SjSY?cluster=devnet)
+- **Live Devnet `swap_exact_in` (`100 USDC → min 0.62 SOL`):** [`4tiJr5…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet) — verified `CLEAR_SIGNED` live via `npx tsx packages/core/src/cli.ts --tx 4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6 --cluster devnet`.
+
+The Studio runs locally without a wallet and also supports live JSON-RPC inspection on Devnet/Mainnet. [Anchor source](programs/intentdiff-swap) · [Deployment manifest](artifacts/devnet-deployment.json) · [Submission handoff](SABAH-TESLIM.md)
 
 ## License
 

@@ -25,7 +25,7 @@ export const ASSOCIATED_TOKEN_PROGRAM =
 export const TOKEN_PROGRAM =
   'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 export const INTENTDIFF_SWAP_PROGRAM =
-  '447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn';
+  'A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7';
 
 const DEFAULT_UNPLANNED_TARGET =
   'HWNak36NDrCwmJWm3zaDPsyHk4hyc5SXrw43Ekc3s2Ev';

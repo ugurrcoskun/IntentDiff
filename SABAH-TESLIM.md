@@ -6,8 +6,12 @@
 - Beş canlı preset, **beş etkileşimli Studio görünümü** (*Signing Inspector, Mutation Lab, sRFC 41 Flow, Live Chain Inspector, IDL & PR Studio*), GitHub PR Markdown raporu ve aynı depodaki PR’lara rapor yazan CI iş akışı.
 - **Canlı Zincir İşlem Denetçisi (`POST /api/inspect-tx` + CLI `--tx`):** Herhangi bir gerçek Devnet veya Mainnet işlem imzasını Solana RPC’den çekip wire baytlarını çözer. Gerçek finalize edilmiş Devnet Stake işleminde (`3gKCgRVBhiLhFJjJsDiFSpYE4sEdX1FZbqzdPHTcAG3p8GDYsWEzpq5WdZuWMF5nRGYWEbgbEvZRyLJZgf6KQGPW`) `IX #0` için Codama Clear Signing (`Deactivate`) üretip `IX #1`’de gerçek dünya **Legacy Clock Sysvar** düzenini canlı olarak `GUARDED_LAYOUT` ile yakaladığı doğrulandı.
 - Yerel beş talimatlı sRFC 41 örneği. Normal akış tek niyete iniyor. Yerel approve ve transfer risk fixture’ları ayrı uyarılar üretiyor.
-- Anchor quote ve slippage programı (3/3 Rust birim testi geçti), Rust `1.100.0` + Solana CLI `4.4.1` + `cargo-build-sbf` bu makineye kuruldu ve Devnet deploy script’i (`scripts/deploy-devnet.ts`) hem `anchor` hem `cargo-build-sbf` ile çalışacak şekilde güncellendi. Devnet airdrop rate-limit’ine takıldığı için cüzdana (`3WVkLEKmsNgzXJu5z2i7NVD7FZ42CMCX3N5YwtsMHQgJ`) `faucet.solana.com` üzerinden 2 Devnet SOL attığın an tek komutla Devnet’e deploy edilir.
-- GitHub ve Vercel yayını, dört açık demo PR’ı ve video kaydı yayın adımında tamamlanacak.
+- **Canlı Vercel Yayını (Doğrulandı — 6/6 uç HTTP 200):** [https://intentdiff-studio.vercel.app](https://intentdiff-studio.vercel.app)
+- **Canlı Solana Devnet Kontratı & İşlem Kanıtı:**
+  - **Program ID:** [`A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet)
+  - **Deploy İşlemi:** [`47ZUpPcN…SjSY`](https://explorer.solana.com/tx/47ZUpPcNh8dtT56WBMJiH3j2f9ThePummJ1H8jXWCWwM5BRcjApHyL4vjRxTpndjcLipwhhmzxCTvSyb3758SjSY?cluster=devnet)
+  - **Canlı `swap_exact_in` (`100 USDC → min 0.62 SOL`) İşlemi:** [`4tiJr5Fn…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet) — canlı Vercel `/api/inspect-tx` ve CLI `--tx` ile **`CLEAR_SIGNED`** doğrulandı!
+- Kalan yalnızca 2 adım: boş GitHub reposuna `git push` (+ 4 demo PR) ve 2:45 ekran kaydı.
 
 [Masaüstü](artifacts/screenshots/signing-inspector.png) · [Mobil](artifacts/screenshots/mobile-inspector.png) · [Kör nokta laboratuvarı](artifacts/screenshots/mutation-lab.png)
 
@@ -26,7 +30,8 @@
 | API doğrulaması | Swap ve Stake özel template’leri geçti. Geçersiz gövde `400`, büyük gövde `413`. Normal akış `SAFE_COLLAPSE`, approve ve transfer fixture’ları `RISK_DETECTED`. |
 | Tarayıcı | 1440 px ve 390 px. Beş preset, mutasyon uyarısı, akış riski, özel IDL doğrulaması ve Markdown kopyalama çalıştı. Mobilde dört görünüm sayfa genişliğine sığdı. |
 | Demo PR yamaları | Geçici kopyada dört yama ayrı ayrı uygulandı. Gate çıkışları `0`, `1`, `1`, `1`. |
-| Devnet yardımcı komutu | CLI test doubles ile deploy sonucu, manifest, IDL ve fixture adresi eşitlemesi kontrol edildi. Canlı işlem gönderilmedi. |
+| Canlı Vercel | `https://intentdiff-studio.vercel.app` üzerinde `/`, `/api/presets`, `/api/analyze`, `/api/srfc41`, `/api/inspect-tx` (canlı Swap `CLEAR_SIGNED` + canlı Stake `GUARDED_WARNING`) tamamı geçti. |
+| Canlı Devnet | `A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7` deploy edildi ve `solana program show` + canlı `swap_exact_in` işlemi (`4tiJr5…puT6`) ile doğrulandı. |
 
 ## Yayın sırası
 

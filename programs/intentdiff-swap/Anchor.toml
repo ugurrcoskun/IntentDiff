@@ -6,10 +6,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-intentdiff_swap = "447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn"
+intentdiff_swap = "A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7"
 
 [programs.devnet]
-intentdiff_swap = "447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn"
+intentdiff_swap = "A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7"
 
 [registry]
 url = "https://api.apr.dev"

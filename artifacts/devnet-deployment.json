@@ -1,12 +1,12 @@
 {
-  "programId": "447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn",
+  "programId": "A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7",
   "programName": "intentdiff_swap",
   "cluster": "devnet",
-  "status": "undeployed",
-  "deployed": false,
-  "deploySignature": null,
-  "sampleSwapSignature": null,
-  "explorerUrl": null,
+  "status": "deployed",
+  "deployed": true,
+  "deploySignature": "47ZUpPcNh8dtT56WBMJiH3j2f9ThePummJ1H8jXWCWwM5BRcjApHyL4vjRxTpndjcLipwhhmzxCTvSyb3758SjSY",
+  "sampleSwapSignature": "4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6",
+  "explorerUrl": "https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet",
   "swapInstruction": {
     "name": "swapExactIn",
     "discriminator": [
@@ -61,13 +61,13 @@
     }
   ],
   "honestyDisclosure": {
-    "isLiveOnChain": false,
+    "isLiveOnChain": true,
     "quoteOnly": true,
-    "claimStatus": "Reference Anchor source is available. The fixture address is local and the program has no Devnet deployment record.",
-    "toolchainLimitation": "Host machine does not include heavy Rust/Solana/Anchor toolchain (rustc, solana, anchor CLI are not pre-installed).",
-    "purpose": "Anchor source and Codama sRFC 39 IDL provide deterministic contract definitions for clear-signing verification, intent-to-preview diffing, and CI gate checks without depending on live Devnet faucet availability or external network volatility."
+    "claimStatus": "Devnet deployment verified with solana program show."
   },
   "oneClickDeployment": {
     "cliCommand": "npx --no-install tsx scripts/deploy-devnet.ts --deploy"
-  }
+  },
+  "sampleSwapExplorerUrl": "https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet",
+  "poolPda": "63XTbwX3FBZePagBaq2BwDp9DwB5tAi7V5C4SsXiU4su"
 }

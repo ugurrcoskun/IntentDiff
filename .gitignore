@@ -13,3 +13,4 @@ apps/web/next-env.d.ts
 .DS_Store
 programs/intentdiff-swap/target/
 programs/intentdiff-swap/.anchor/
+.vercel
