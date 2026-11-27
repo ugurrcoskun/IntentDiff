@@ -137,27 +137,35 @@ export function IntentDiffStudio({
     setTimeout(() => setCopiedProgram(false), 1600);
   };
 
+  const syncTabUrl = (tabId: StudioTab) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (tabId === 'inspector') {
+      url.searchParams.delete('tab');
+    } else {
+      url.searchParams.set('tab', tabId);
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
   const handleTabClick = (tabId: StudioTab) => {
     if (tabId === 'lab') {
       setLabInitialFlow('swap.exactIn');
       setLabInitialFaults(undefined);
     }
     setActiveTab(tabId);
+    syncTabUrl(tabId);
   };
 
   const handleJumpToLab = (entry: PresetRunEntry) => {
     setLabInitialFlow(entry.report.flow);
     setLabInitialFaults(entry.descriptor.faults);
     setActiveTab('lab');
+    syncTabUrl('lab');
   };
 
   return (
     <div className="min-h-screen bg-studio-canvas bg-grain flex flex-col relative">
-      {/* Subtle Ambient Orbs */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="animate-orb-slow absolute -top-40 -left-24 w-[460px] h-[460px] rounded-full bg-emerald-500/10 blur-[140px]" />
-        <div className="animate-orb-reverse absolute top-10 -right-24 w-[440px] h-[440px] rounded-full bg-sky-500/10 blur-[140px]" />
-      </div>
 
       {/* Compact Scrollable Liquid Glass Instrument Bar */}
       <header className="relative z-30 px-4 sm:px-6 pt-4">
@@ -359,15 +367,15 @@ export function IntentDiffStudio({
       </main>
 
       {/* Subtle Glass Footer */}
-      <footer className="relative z-10 border-t border-white/[0.08] bg-black/40 backdrop-blur-xl">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-[#64748B]">
-          <div className="flex items-center gap-2 text-[#94A3B8]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+      <footer className="relative z-10 border-t border-white/[0.08] bg-black/50 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-xs text-[#6E6E73]">
+          <div className="flex items-center gap-2 text-[#A1A1A6]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#30D158] shrink-0" />
             <span>
               Live engine: <span className="text-white">{engineLabel}</span>
             </span>
           </div>
-          <div className="text-[10px] text-[#64748B]">
+          <div className="text-[11px] text-[#6E6E73]">
             Hardware previews are interactive simulations powered by live Codama output.
           </div>
         </div>

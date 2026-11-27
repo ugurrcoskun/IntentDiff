@@ -43,22 +43,12 @@ body {
   overflow-x: clip;
 }
 
-/* Apple macOS Tahoe / iPhone Titanium Midnight Wallpaper Backdrop */
-.bg-liquid-canvas {
-  background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 80% 52% at 50% -12%, rgba(96, 165, 250, 0.18), transparent 62%),
-    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(167, 139, 250, 0.12), transparent 58%),
-    radial-gradient(ellipse 55% 40% at 12% 18%, rgba(48, 209, 88, 0.08), transparent 58%),
-    radial-gradient(ellipse 70% 45% at 50% 105%, rgba(56, 189, 248, 0.09), transparent 65%);
-}
-
-/* macOS Studio Refined Dark Titanium Canvas */
+/* Apple macOS Tahoe Dark Titanium Studio Canvas */
 .bg-studio-canvas {
   background-color: #050507;
   background-image:
-    radial-gradient(ellipse 70% 40% at 20% -5%, rgba(96, 165, 250, 0.11), transparent 58%),
-    radial-gradient(ellipse 60% 38% at 85% 0%, rgba(167, 139, 250, 0.09), transparent 55%);
+    radial-gradient(ellipse 68% 36% at 22% -6%, rgba(147, 197, 253, 0.09), transparent 58%),
+    radial-gradient(ellipse 56% 34% at 82% -2%, rgba(196, 181, 253, 0.075), transparent 54%);
 }
 
 /* Subtle Optical Film Grain */
@@ -68,7 +58,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.02;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -78,7 +68,7 @@ body {
   background: linear-gradient(
     148deg,
     rgba(255, 255, 255, 0.095) 0%,
-    rgba(255, 255, 255, 0.038) 45%,
+    rgba(255, 255, 255, 0.036) 46%,
     rgba(255, 255, 255, 0.055) 100%
   );
   backdrop-filter: blur(32px) saturate(210%);
@@ -111,21 +101,21 @@ body {
   position: relative;
   background: linear-gradient(
     165deg,
-    rgba(28, 28, 32, 0.78) 0%,
-    rgba(16, 16, 20, 0.86) 100%
+    rgba(26, 26, 30, 0.78) 0%,
+    rgba(15, 15, 18, 0.88) 100%
   );
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.17),
     0 22px 54px -24px rgba(0, 0, 0, 0.88);
 }
 
 /* Recessed iOS Grouped Inset Well */
 .liquid-well {
-  background: rgba(10, 10, 13, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 8, 11, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.075);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
@@ -133,7 +123,7 @@ body {
 .liquid-glass-nav {
   background: linear-gradient(
     180deg,
-    rgba(36, 36, 42, 0.64) 0%,
+    rgba(36, 36, 42, 0.62) 0%,
     rgba(18, 18, 22, 0.78) 100%
   );
   backdrop-filter: blur(36px) saturate(220%);
@@ -161,22 +151,22 @@ body {
   );
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 8px 24px -12px rgba(0, 0, 0, 0.68);
 }
 
-/* Apple Signature Pure White Titanium Primary Pill CTA (Zero AI neon gradient slop) */
+/* Apple Pure White Titanium Primary Pill CTA */
 .liquid-btn-primary {
   position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, #FFFFFF 0%, #EAEAEF 100%);
   color: #050507;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 12px 32px -10px rgba(255, 255, 255, 0.35),
+    0 12px 32px -10px rgba(255, 255, 255, 0.34),
     0 2px 8px rgba(0, 0, 0, 0.4);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease;
 }
@@ -203,10 +193,10 @@ body {
   );
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.19);
   color: #F5F5F7;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 10px 28px -12px rgba(0, 0, 0, 0.72);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background 0.22s ease;
 }
@@ -246,21 +236,18 @@ body {
   color: transparent;
 }
 
-/* iPhone Natural Titanium Hardware Frame */
-.iphone-titanium-frame {
-  background: linear-gradient(
-    145deg,
-    #3A3A40 0%,
-    #1C1C20 22%,
-    #2C2C32 50%,
-    #141418 80%,
-    #323238 100%
-  );
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.15),
-    0 40px 90px -24px rgba(0, 0, 0, 0.95),
-    0 0 0 1px rgba(255, 255, 255, 0.14);
+/* 21st.dev Border Beam Animated Specular Perimeter Trace */
+@keyframes border-beam-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-rotate var(--beam-duration, 9s) linear infinite;
 }
 
 /* Subtle OLED scanlines */
@@ -272,24 +259,6 @@ body {
     transparent 1px,
     transparent 3px
   );
-}
-
-/* Ambient drifting optical glow */
-@keyframes float-orb {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(20px, -18px, 0) scale(1.06);
-  }
-}
-
-.animate-orb-slow {
-  animation: float-orb 14s ease-in-out infinite;
-}
-
-.animate-orb-reverse {
-  animation: float-orb 17s ease-in-out infinite reverse;
 }
 
 /* High-impact blind-spot pulse */
@@ -315,7 +284,7 @@ body {
     background-color: rgba(48, 209, 88, 0.16);
   }
   100% {
-    background-color: rgba(10, 10, 13, 0.72);
+    background-color: rgba(8, 8, 11, 0.74);
   }
 }
 

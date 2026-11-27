@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -107,7 +107,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
     >
       <div className="px-5 py-4 border-b border-white/[0.08] bg-white/[0.02] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/12 bg-black/40 text-[#CBD5E1]">
+          <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/12 bg-black/40 text-[#D1D1D6]">
             IX #{String(ix.index + 1).padStart(2, '0')}
           </span>
           <span className="font-display font-semibold text-lg text-white truncate">
@@ -115,7 +115,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
           </span>
           <span
             title={ix.programAddress}
-            className="font-mono text-xs text-[#94A3B8] hidden sm:inline"
+            className="font-mono text-xs text-[#A1A1A6] hidden sm:inline"
           >
             {truncateAddress(ix.programAddress, 8, 6)}
           </span>
@@ -155,7 +155,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
           )}
 
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.12em] text-[#94A3B8] mb-2">
+            <div className="font-mono text-xs uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
               Accounts ({ix.accountCount})
             </div>
             <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] max-h-64 overflow-y-auto">
@@ -166,7 +166,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
                     className="px-4 py-2.5 flex items-center justify-between gap-2 font-mono text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[#94A3B8] shrink-0">[{acc.index}]</span>
+                      <span className="text-[#A1A1A6] shrink-0">[{acc.index}]</span>
                       <span title={acc.address} className="text-white truncate">
                         {acc.address}
                       </span>
@@ -175,7 +175,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
                       className={`text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border shrink-0 ${
                         acc.role.includes('SIGNER')
                           ? 'border-amber-400/45 bg-amber-500/12 text-amber-300'
-                          : 'border-white/10 bg-white/[0.04] text-[#94A3B8]'
+                          : 'border-white/10 bg-white/[0.04] text-[#A1A1A6]'
                       }`}
                     >
                       {acc.role}
@@ -183,7 +183,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
                   </div>
                 ))
               ) : (
-                <div className="px-4 py-3 font-sans text-xs text-[#94A3B8]">
+                <div className="px-4 py-3 font-sans text-xs text-[#A1A1A6]">
                   No accounts referenced by this instruction.
                 </div>
               )}
@@ -191,7 +191,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
           </div>
 
           <details className="rounded-2xl liquid-well group overflow-hidden">
-            <summary className="px-4 py-3 flex items-center justify-between font-mono text-xs text-[#94A3B8] hover:text-white cursor-pointer list-none">
+            <summary className="px-4 py-3 flex items-center justify-between font-mono text-xs text-[#A1A1A6] hover:text-white cursor-pointer list-none">
               <span className="inline-flex items-center gap-2">
                 <Binary className="w-3.5 h-3.5" />
                 Instruction Data Hex ({ix.dataLength} bytes)
@@ -199,7 +199,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
               <span className="text-[11px] group-open:hidden">Show</span>
               <span className="text-[11px] hidden group-open:inline">Hide</span>
             </summary>
-            <div className="px-4 pb-3.5 pt-2 border-t border-white/[0.06] font-mono text-xs text-[#CBD5E1] break-all">
+            <div className="px-4 pb-3.5 pt-2 border-t border-white/[0.06] font-mono text-xs text-[#D1D1D6] break-all">
               {ix.dataHex || '(empty)'}
             </div>
           </details>
@@ -243,8 +243,9 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<LiveChainInspectionReport | null>(null);
+  const didAutoInspectRef = useRef(false);
 
-  const inspect = async (sig: string, targetCluster: SolanaCluster) => {
+  const inspect = useCallback(async (sig: string, targetCluster: SolanaCluster) => {
     setLoading(true);
     setError(null);
     try {
@@ -266,7 +267,16 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  const defaultSig = samples[0]?.signature ?? '';
+  const defaultCluster: SolanaCluster = samples[0]?.cluster ?? 'devnet';
+
+  useEffect(() => {
+    if (didAutoInspectRef.current || !defaultSig) return;
+    didAutoInspectRef.current = true;
+    void inspect(defaultSig, defaultCluster);
+  }, [inspect, defaultSig, defaultCluster]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -289,7 +299,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em]">
               Inspect Any Live Devnet or Mainnet Transaction
             </h1>
-            <p className="text-sm text-[#CBD5E1] max-w-2xl">
+            <p className="text-sm text-[#D1D1D6] max-w-2xl">
               Fetches raw wire bytes via Solana RPC, decodes legacy/v0 messages with{' '}
               <code className="font-mono text-white">@solana/kit</code>, guards unsafe layouts, and
               renders live Codama Clear Signing previews.
@@ -305,7 +315,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                 className={`px-4 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                   cluster === c
                     ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-                    : 'text-[#94A3B8] hover:text-white border border-transparent'
+                    : 'text-[#A1A1A6] hover:text-white border border-transparent'
                 }`}
               >
                 {c === 'mainnet-beta' ? 'Mainnet' : 'Devnet'}
@@ -316,14 +326,14 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
 
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#94A3B8] absolute left-4.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#A1A1A6] absolute left-4.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={signature}
               onChange={(e) => setSignature(e.target.value)}
               placeholder="Paste Base58 Solana transaction signature..."
               aria-label="Solana transaction signature"
-              className="w-full pl-12 pr-4 py-3.5 rounded-full bg-black/55 border border-white/15 focus:border-emerald-400/60 focus:outline-none font-mono text-[13px] text-white placeholder:text-[#64748B] transition-colors"
+              className="w-full pl-12 pr-4 py-3.5 rounded-full bg-black/55 border border-white/15 focus:border-emerald-400/60 focus:outline-none font-mono text-[13px] text-white placeholder:text-[#6E6E73] transition-colors"
             />
           </div>
           <button
@@ -367,8 +377,8 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                   {s.badge}
                 </span>
               </div>
-              <p className="font-sans text-xs text-[#94A3B8] leading-relaxed">{s.note}</p>
-              <div className="flex items-center justify-between font-mono text-xs text-[#64748B] pt-1">
+              <p className="font-sans text-xs text-[#A1A1A6] leading-relaxed">{s.note}</p>
+              <div className="flex items-center justify-between font-mono text-xs text-[#6E6E73] pt-1">
                 <span>{truncateAddress(s.signature, 10, 8)}</span>
                 <span className="inline-flex items-center gap-1 text-emerald-300">
                   Run Live Audit <ArrowRight className="w-3.5 h-3.5" />
@@ -402,11 +412,11 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                   )}
                   {style.label}
                 </span>
-                <span className="font-mono text-xs text-[#CBD5E1] uppercase">
+                <span className="font-mono text-xs text-[#D1D1D6] uppercase">
                   {report.cluster} · {report.messageVersion.toUpperCase()} · {report.txStatus}
                 </span>
                 {report.slot !== null && (
-                  <span className="font-mono text-xs text-[#94A3B8]">
+                  <span className="font-mono text-xs text-[#A1A1A6]">
                     SLOT {report.slot.toLocaleString()}
                   </span>
                 )}
@@ -423,37 +433,37 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
               </a>
             </div>
 
-            <p className="font-sans text-sm text-[#E2E8F0] leading-relaxed">
+            <p className="font-sans text-sm text-[#E5E5EA] leading-relaxed">
               {report.summaryLine}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1 font-mono">
               <div className="rounded-2xl liquid-well px-4 py-3">
-                <div className="text-[11px] uppercase text-[#94A3B8]">Instructions</div>
+                <div className="text-[11px] uppercase text-[#A1A1A6]">Instructions</div>
                 <div className="text-lg font-bold text-white mt-0.5">
                   {report.instructionCount}
                 </div>
               </div>
               <div className="rounded-2xl liquid-well px-4 py-3">
-                <div className="text-[11px] uppercase text-[#94A3B8]">Clear Signed</div>
+                <div className="text-[11px] uppercase text-[#A1A1A6]">Clear Signed</div>
                 <div className="text-lg font-bold text-emerald-300 mt-0.5">
                   {report.clearSignedCount}
                 </div>
               </div>
               <div className="rounded-2xl liquid-well px-4 py-3">
-                <div className="text-[11px] uppercase text-[#94A3B8]">Blind Exposure</div>
+                <div className="text-[11px] uppercase text-[#A1A1A6]">Blind Exposure</div>
                 <div className="text-lg font-bold text-amber-300 mt-0.5">
                   {report.blindSigningCount}
                 </div>
               </div>
               <div className="rounded-2xl liquid-well px-4 py-3">
-                <div className="text-[11px] uppercase text-[#94A3B8]">Guarded Alerts</div>
+                <div className="text-[11px] uppercase text-[#A1A1A6]">Guarded Alerts</div>
                 <div className="text-lg font-bold text-red-300 mt-0.5">
                   {report.guardedCount}
                 </div>
               </div>
               <div className="rounded-2xl liquid-well px-4 py-3 col-span-2 sm:col-span-1">
-                <div className="text-[11px] uppercase text-[#94A3B8]">Signers / ALTs</div>
+                <div className="text-[11px] uppercase text-[#A1A1A6]">Signers / ALTs</div>
                 <div className="text-lg font-bold text-white mt-0.5">
                   {report.signerCount} / {report.addressTableLookupCount}
                 </div>

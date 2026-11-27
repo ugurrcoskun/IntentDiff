@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { PresetsApiResponse } from '@/lib/types';
 import { truncateAddress } from '@/lib/format';
-import { Reveal, TiltGlassCard } from './LiquidMotion';
+import { BorderBeam, Reveal, TiltGlassCard } from './LiquidMotion';
 import { SilkShaderBackground } from './SilkShaderBackground';
 
 interface LandingPageProps {
@@ -200,6 +200,7 @@ export function LandingPage({ initialData }: LandingPageProps) {
                   !isHealthy ? 'border-[#FF453A]/55 animate-blindspot' : ''
                 }`}
               >
+                <BorderBeam tone={isHealthy ? 'titanium' : 'danger'} duration={isHealthy ? 11 : 6} />
                 {/* Card Top Bar: Status + Animated Segmented Pill Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
                   <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D1D1D6]">
@@ -564,8 +565,9 @@ export function LandingPage({ initialData }: LandingPageProps) {
               </p>
             </div>
 
-            {/* Authentic macOS Tahoe Window Chrome */}
-            <div className="liquid-glass rounded-[28px] overflow-hidden">
+            {/* Authentic macOS Tahoe Window Chrome with 21st.dev BorderBeam */}
+            <div className="liquid-glass rounded-[28px] overflow-hidden relative">
+              <BorderBeam tone="titanium" duration={14} />
               {/* macOS Window Titlebar */}
               <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/10 bg-white/[0.03]">
                 <div className="flex items-center gap-2 z-10">

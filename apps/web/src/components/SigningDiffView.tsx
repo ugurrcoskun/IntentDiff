@@ -28,7 +28,7 @@ import {
   getStatusPalette,
   truncateAddress,
 } from '@/lib/format';
-import { TiltGlassCard } from './LiquidMotion';
+import { BorderBeam, TiltGlassCard } from './LiquidMotion';
 import { WalletMockCard } from './WalletMockCard';
 
 interface SigningDiffViewProps {
@@ -65,14 +65,14 @@ function ComparisonRow({ item }: { item: FieldComparison }) {
           </span>
         </div>
         {item.reason && (
-          <p className="mt-1 font-sans text-xs text-[#94A3B8] pl-6 leading-relaxed">
+          <p className="mt-1 font-sans text-xs text-[#A1A1A6] pl-6 leading-relaxed">
             {item.reason}
           </p>
         )}
       </div>
 
       <div className="flex items-center gap-2.5 font-mono text-xs pl-6 sm:pl-0 shrink-0">
-        <span className="text-[#94A3B8] truncate max-w-[160px]" title={item.expected}>
+        <span className="text-[#A1A1A6] truncate max-w-[160px]" title={item.expected}>
           {item.expected.length > 22 ? truncateAddress(item.expected, 7, 5) : item.expected}
         </span>
         <span className="text-[#475569]">→</span>
@@ -119,7 +119,7 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
           <span className="font-mono text-sm font-semibold text-white">
             {finding.targetField}
           </span>
-          <span className="font-sans text-xs text-[#94A3B8] truncate">
+          <span className="font-sans text-xs text-[#A1A1A6] truncate">
             · {finding.mutationDescription}
           </span>
         </div>
@@ -132,16 +132,16 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs mb-3">
         <div className="rounded-xl liquid-well px-3.5 py-2.5">
-          <span className="text-[11px] uppercase text-[#94A3B8] block mb-0.5">
+          <span className="text-[11px] uppercase text-[#A1A1A6] block mb-0.5">
             Tx Bytes
           </span>
-          <span className="text-[#CBD5E1] break-all">
+          <span className="text-[#D1D1D6] break-all">
             {finding.baselineMessageValue} →{' '}
             <strong className="text-white">{finding.mutatedMessageValue}</strong>
           </span>
         </div>
         <div className="rounded-xl liquid-well px-3.5 py-2.5">
-          <span className="text-[11px] uppercase text-[#94A3B8] block mb-0.5">
+          <span className="text-[11px] uppercase text-[#A1A1A6] block mb-0.5">
             Hardware Preview
           </span>
           <span
@@ -156,7 +156,7 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
         </div>
       </div>
 
-      <p className="font-sans text-xs text-[#CBD5E1] leading-relaxed">
+      <p className="font-sans text-xs text-[#D1D1D6] leading-relaxed">
         {finding.explanation}
       </p>
     </div>
@@ -178,7 +178,7 @@ export function SigningDiffView({
 
   if (!activeEntry) {
     return (
-      <div className="liquid-glass-studio rounded-3xl p-10 text-center font-sans text-sm text-[#94A3B8]">
+      <div className="liquid-glass-studio rounded-3xl p-10 text-center font-sans text-sm text-[#A1A1A6]">
         No live presets loaded from @intentdiff/core.
       </div>
     );
@@ -210,7 +210,7 @@ export function SigningDiffView({
             <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-white">
               Signing Inspector
             </h1>
-            <p className="text-sm text-[#94A3B8] mt-1">
+            <p className="text-sm text-[#A1A1A6] mt-1">
               Select a scenario to compare User Intent against the live Codama hardware preview.
             </p>
           </div>
@@ -229,7 +229,7 @@ export function SigningDiffView({
                 className={`relative shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border font-sans text-[13px] font-medium transition-all cursor-pointer ${
                   isSelected
                     ? 'liquid-glass border-white/30 text-white shadow-[0_8px_24px_-10px_rgba(16,185,129,0.35)]'
-                    : 'bg-white/[0.03] border-white/[0.09] text-[#CBD5E1] hover:text-white hover:border-white/22'
+                    : 'bg-white/[0.03] border-white/[0.09] text-[#D1D1D6] hover:text-white hover:border-white/22'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full shrink-0 ${statusStyle.dot}`} />
@@ -243,7 +243,11 @@ export function SigningDiffView({
       {/* Main Focused 2-Column Stage: Left Verdict & Summary, Right 3D Hardware Mock */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-5">
-          <div className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5">
+          <div className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5 relative overflow-hidden">
+            <BorderBeam
+              tone={report.overallStatus === 'FAIL' ? 'danger' : 'titanium'}
+              duration={report.overallStatus === 'FAIL' ? 7 : 12}
+            />
             {/* Status Header */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span
@@ -281,7 +285,7 @@ export function SigningDiffView({
               <h2 className="font-display font-bold text-2xl text-white tracking-[-0.02em]">
                 {diagnosis.headline}
               </h2>
-              <p className="text-[15px] text-[#CBD5E1] leading-relaxed">
+              <p className="text-[15px] text-[#D1D1D6] leading-relaxed">
                 {report.messageLayer.errorMessage ?? diagnosis.detail}
               </p>
             </div>
@@ -300,7 +304,7 @@ export function SigningDiffView({
 
             {/* Clean Intent Parameters Card */}
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2.5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
                 User Intent Parameters
               </div>
               <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] overflow-hidden">
@@ -309,7 +313,7 @@ export function SigningDiffView({
                     key={key}
                     className="flex items-baseline justify-between gap-4 px-4 py-3 text-sm"
                   >
-                    <span className="font-sans text-xs font-medium text-[#94A3B8] shrink-0">
+                    <span className="font-sans text-xs font-medium text-[#A1A1A6] shrink-0">
                       {key}
                     </span>
                     <span title={value} className="font-mono text-[13px] text-white font-medium text-right break-all">
@@ -336,7 +340,7 @@ export function SigningDiffView({
                 onClick={() => onOpenPrMarkdown(activeEntry)}
                 className="liquid-btn-secondary inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-sm font-sans font-medium cursor-pointer"
               >
-                <FileText className="w-4 h-4 text-[#94A3B8]" />
+                <FileText className="w-4 h-4 text-[#A1A1A6]" />
                 View PR Markdown
               </button>
             </div>
@@ -374,7 +378,7 @@ export function SigningDiffView({
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                   activeDetailTab === 'mutations'
                     ? 'bg-white/15 text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[#A1A1A6] hover:text-white'
                 }`}
               >
                 <FlaskConical className="w-3.5 h-3.5" />
@@ -387,7 +391,7 @@ export function SigningDiffView({
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 activeDetailTab === 'assertions'
                   ? 'bg-white/15 text-white'
-                  : 'text-[#94A3B8] hover:text-white'
+                  : 'text-[#A1A1A6] hover:text-white'
               }`}
             >
               <ListChecks className="w-3.5 h-3.5" />
@@ -400,7 +404,7 @@ export function SigningDiffView({
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 activeDetailTab === 'wire'
                   ? 'bg-white/15 text-white'
-                  : 'text-[#94A3B8] hover:text-white'
+                  : 'text-[#A1A1A6] hover:text-white'
               }`}
             >
               <Binary className="w-3.5 h-3.5" />
@@ -409,7 +413,7 @@ export function SigningDiffView({
           </div>
 
           {decoded && (
-            <span className="font-mono text-xs text-[#94A3B8] hidden sm:inline">
+            <span className="font-mono text-xs text-[#A1A1A6] hidden sm:inline">
               {decoded.instructionName} · {decoded.accounts.length} accounts · {decoded.version}
             </span>
           )}
@@ -438,7 +442,7 @@ export function SigningDiffView({
             {activeDetailTab === 'assertions' && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2.5">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
                     01 · Intent → Message Checks
                   </div>
                   <div className="rounded-2xl liquid-well overflow-hidden">
@@ -455,7 +459,7 @@ export function SigningDiffView({
                 </div>
 
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2.5">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
                     02 · Message → Preview Checks
                   </div>
                   <div className="rounded-2xl liquid-well overflow-hidden">
@@ -478,13 +482,13 @@ export function SigningDiffView({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                   <div className="lg:col-span-6 space-y-4">
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
                         Decoded Arguments
                       </div>
                       <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] font-mono text-xs overflow-hidden">
                         {Object.entries(decoded.args).map(([k, v]) => (
                           <div key={k} className="flex items-center justify-between gap-2 px-4 py-3">
-                            <span className="text-[#94A3B8]">{k}</span>
+                            <span className="text-[#A1A1A6]">{k}</span>
                             <span className="text-white break-all text-right">{v}</span>
                           </div>
                         ))}
@@ -493,7 +497,7 @@ export function SigningDiffView({
 
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] flex items-center gap-1.5">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] flex items-center gap-1.5">
                           <Code2 className="w-4 h-4" />
                           Compiled Wire Payload
                         </span>
@@ -506,7 +510,7 @@ export function SigningDiffView({
                               className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase cursor-pointer transition-colors ${
                                 rawEncoding === enc
                                   ? 'bg-white/15 text-white'
-                                  : 'text-[#94A3B8] hover:text-white'
+                                  : 'text-[#A1A1A6] hover:text-white'
                               }`}
                             >
                               {enc}
@@ -514,7 +518,7 @@ export function SigningDiffView({
                           ))}
                         </div>
                       </div>
-                      <div className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#CBD5E1] break-all leading-relaxed max-h-40 overflow-y-auto">
+                      <div className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#D1D1D6] break-all leading-relaxed max-h-40 overflow-y-auto">
                         {rawEncoding === 'hex'
                           ? base64ToHex(decoded.rawMessageBase64) || decoded.rawMessageHexPreview
                           : decoded.rawMessageBase64}
@@ -523,7 +527,7 @@ export function SigningDiffView({
                   </div>
 
                   <div className="lg:col-span-6">
-                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
                       Account Keys &amp; Roles ({decoded.accounts.length})
                     </div>
                     <div className="rounded-2xl liquid-well divide-y divide-white/[0.06] overflow-hidden max-h-80 overflow-y-auto">
@@ -539,13 +543,13 @@ export function SigningDiffView({
                                 className={`text-[10px] uppercase px-2.5 py-0.5 rounded-full border shrink-0 ${
                                   isSigner
                                     ? 'border-amber-400/40 bg-amber-500/12 text-amber-300'
-                                    : 'border-white/10 bg-white/[0.04] text-[#94A3B8]'
+                                    : 'border-white/10 bg-white/[0.04] text-[#A1A1A6]'
                                 }`}
                               >
                                 {acc.role}
                               </span>
                             </div>
-                            <div className="text-[11px] text-[#94A3B8] mt-1 break-all">
+                            <div className="text-[11px] text-[#A1A1A6] mt-1 break-all">
                               {acc.address}
                             </div>
                           </div>
@@ -555,7 +559,7 @@ export function SigningDiffView({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl liquid-well p-5 font-sans text-sm text-[#94A3B8]">
+                <div className="rounded-2xl liquid-well p-5 font-sans text-sm text-[#A1A1A6]">
                   Wire message could not be decoded into safe structured fields.
                 </div>
               ))}

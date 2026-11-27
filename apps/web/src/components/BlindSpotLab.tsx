@@ -71,7 +71,7 @@ function ToggleSwitchCard({
     >
       <div className="min-w-0">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A3B8]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A1A6]">
             {category}
           </span>
           {active && (
@@ -85,7 +85,7 @@ function ToggleSwitchCard({
         <div className="font-display text-[15px] font-semibold text-white leading-snug">
           {title}
         </div>
-        <div className="font-sans text-xs text-[#CBD5E1] mt-1 leading-snug">
+        <div className="font-sans text-xs text-[#D1D1D6] mt-1 leading-snug">
           {subtitle}
         </div>
       </div>
@@ -108,7 +108,7 @@ function ToggleSwitchCard({
               ? dangerTone === 'amber'
                 ? 'bg-amber-300'
                 : 'bg-red-300'
-              : 'bg-[#94A3B8]'
+              : 'bg-[#A1A1A6]'
           }`}
         />
       </div>
@@ -288,7 +288,7 @@ export function BlindSpotLab({
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em]">
               Mutate Transaction Bytes &amp; Inject IDL Faults
             </h1>
-            <p className="text-sm text-[#CBD5E1] max-w-2xl">
+            <p className="text-sm text-[#D1D1D6] max-w-2xl">
               Toggle any fault below to recompile with{' '}
               <code className="font-mono text-white">@solana/kit</code> and compare the live
               hardware screens side-by-side.
@@ -305,7 +305,7 @@ export function BlindSpotLab({
                   className={`px-4 py-1.5 rounded-full font-mono text-xs cursor-pointer transition-colors ${
                     flow === f
                       ? 'bg-white/15 text-white border border-white/15'
-                      : 'text-[#94A3B8] hover:text-white border border-transparent'
+                      : 'text-[#A1A1A6] hover:text-white border border-transparent'
                   }`}
                 >
                   {f}
@@ -326,11 +326,11 @@ export function BlindSpotLab({
         {/* Interactive Mutation & Fault Control Deck */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#94A3B8] flex items-center gap-2">
+            <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#A1A1A6] flex items-center gap-2">
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Control Deck · 5 Live Mutators
             </span>
-            <label className="inline-flex items-center gap-2 font-sans text-xs text-[#CBD5E1] cursor-pointer">
+            <label className="inline-flex items-center gap-2 font-sans text-xs text-[#D1D1D6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={runFullMutationSweep}
@@ -418,13 +418,13 @@ export function BlindSpotLab({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             {loading ? (
-              <Loader2 className="w-5 h-5 text-[#94A3B8] animate-spin shrink-0 mt-0.5" />
+              <Loader2 className="w-5 h-5 text-[#A1A1A6] animate-spin shrink-0 mt-0.5" />
             ) : liveBlindSpotTriggered ? (
               <AlertOctagon className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             ) : messageBytesChanged ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             ) : (
-              <Activity className="w-5 h-5 text-[#94A3B8] shrink-0 mt-0.5" />
+              <Activity className="w-5 h-5 text-[#A1A1A6] shrink-0 mt-0.5" />
             )}
 
             <div>
@@ -445,7 +445,7 @@ export function BlindSpotLab({
                       ? 'Display Drift Detected · Message Identical, Screen Altered'
                       : 'Clean Baseline · Toggle Any Mutator Above'}
               </span>
-              <p className="font-sans text-sm text-[#CBD5E1] mt-1">{comparisonDetail}</p>
+              <p className="font-sans text-sm text-[#D1D1D6] mt-1">{comparisonDetail}</p>
             </div>
           </div>
 
@@ -454,7 +454,7 @@ export function BlindSpotLab({
               className={`px-3 py-1 rounded-full border ${
                 messageBytesChanged
                   ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
-                  : 'border-white/12 bg-black/40 text-[#94A3B8]'
+                  : 'border-white/12 bg-black/40 text-[#A1A1A6]'
               }`}
             >
               BYTES: {messageBytesChanged ? `${changedByteCount} CHANGED` : 'IDENTICAL'}
@@ -465,7 +465,7 @@ export function BlindSpotLab({
                   ? 'border-red-400/55 bg-red-500/15 text-red-300'
                   : !previewTextIdentical
                     ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
-                    : 'border-white/12 bg-black/40 text-[#94A3B8]'
+                    : 'border-white/12 bg-black/40 text-[#A1A1A6]'
               }`}
             >
               SCREEN: {previewTextIdentical ? 'IDENTICAL' : 'CHANGED'}
@@ -484,7 +484,7 @@ export function BlindSpotLab({
                 Baseline (Control)
               </span>
             </div>
-            <span className="font-mono text-xs px-3 py-0.5 rounded-full liquid-glass-pill text-[#CBD5E1]">
+            <span className="font-mono text-xs px-3 py-0.5 rounded-full liquid-glass-pill text-[#D1D1D6]">
               {baseline?.overallStatus ?? '—'}
             </span>
           </div>
@@ -512,7 +512,7 @@ export function BlindSpotLab({
             </div>
             <span
               className={`font-mono text-xs uppercase px-3 py-0.5 rounded-full liquid-glass-pill ${
-                mutated ? getStatusPalette(mutated.overallStatus).text : 'text-[#CBD5E1]'
+                mutated ? getStatusPalette(mutated.overallStatus).text : 'text-[#D1D1D6]'
               }`}
             >
               {mutated?.overallStatus ?? '—'}
@@ -541,27 +541,27 @@ export function BlindSpotLab({
               className={`font-mono text-xs px-2.5 py-0.5 rounded-full border ${
                 changedByteCount > 0
                   ? 'border-red-400/45 bg-red-500/12 text-red-300'
-                  : 'border-white/12 bg-white/[0.04] text-[#94A3B8]'
+                  : 'border-white/12 bg-white/[0.04] text-[#A1A1A6]'
               }`}
             >
               {changedByteCount} byte(s) differ
             </span>
           </span>
-          <span className="font-mono text-xs text-[#94A3B8] group-open:hidden">Expand</span>
-          <span className="font-mono text-xs text-[#94A3B8] hidden group-open:inline">Collapse</span>
+          <span className="font-mono text-xs text-[#A1A1A6] group-open:hidden">Expand</span>
+          <span className="font-mono text-xs text-[#A1A1A6] hidden group-open:inline">Collapse</span>
         </summary>
 
         <div className="p-5 pt-2 grid grid-cols-1 lg:grid-cols-2 gap-4 border-t border-white/[0.08]">
           <div>
-            <div className="font-mono text-xs uppercase text-[#94A3B8] mb-2">
+            <div className="font-mono text-xs uppercase text-[#A1A1A6] mb-2">
               Baseline Wire Hex
             </div>
-            <div className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#94A3B8] break-all leading-relaxed max-h-40 overflow-y-auto">
+            <div className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#A1A1A6] break-all leading-relaxed max-h-40 overflow-y-auto">
               {baseHex || 'Loading baseline wire bytes...'}
             </div>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase text-[#94A3B8] mb-2">
+            <div className="font-mono text-xs uppercase text-[#A1A1A6] mb-2">
               Mutated Wire Hex (Changed Bytes Highlighted)
             </div>
             <div
@@ -576,7 +576,7 @@ export function BlindSpotLab({
                       className={
                         tok.changed
                           ? 'bg-red-500/25 text-white rounded px-1 border-b border-red-400'
-                          : 'text-[#94A3B8]'
+                          : 'text-[#A1A1A6]'
                       }
                     >
                       {tok.byte}
@@ -584,7 +584,7 @@ export function BlindSpotLab({
                   ))}
                 </div>
               ) : (
-                <span className="text-[#94A3B8]">Loading mutated wire bytes...</span>
+                <span className="text-[#A1A1A6]">Loading mutated wire bytes...</span>
               )}
             </div>
           </div>
@@ -601,7 +601,7 @@ export function BlindSpotLab({
                 Live <code className="font-mono text-emerald-300">--mutate</code> Sweep Results
               </h3>
             </div>
-            <span className="font-mono text-xs px-3 py-1 rounded-full liquid-glass-pill text-[#CBD5E1]">
+            <span className="font-mono text-xs px-3 py-1 rounded-full liquid-glass-pill text-[#D1D1D6]">
               BLIND SPOTS: {mutated.mutations.blindSpotCount}
             </span>
           </div>
@@ -609,7 +609,7 @@ export function BlindSpotLab({
           <div className="overflow-x-auto rounded-2xl liquid-well">
             <table className="w-full text-left border-collapse font-mono text-xs">
               <thead>
-                <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-[#94A3B8] bg-white/[0.02]">
+                <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-[#A1A1A6] bg-white/[0.02]">
                   <th className="py-3.5 px-4">Target Field</th>
                   <th className="py-3.5 px-4">Mutation</th>
                   <th className="py-3.5 px-4">Msg Delta</th>
@@ -623,11 +623,11 @@ export function BlindSpotLab({
                   return (
                     <tr key={`${f.targetField}-${idx}`} className="hover:bg-white/[0.025]">
                       <td className="py-3.5 px-4 text-white font-semibold">{f.targetField}</td>
-                      <td className="py-3.5 px-4 text-[#CBD5E1] font-sans">{f.mutationDescription}</td>
-                      <td className="py-3.5 px-4 text-[#CBD5E1]">
+                      <td className="py-3.5 px-4 text-[#D1D1D6] font-sans">{f.mutationDescription}</td>
+                      <td className="py-3.5 px-4 text-[#D1D1D6]">
                         {f.baselineMessageValue} → {f.mutatedMessageValue}
                       </td>
-                      <td className="py-3.5 px-4 text-[#94A3B8]">
+                      <td className="py-3.5 px-4 text-[#A1A1A6]">
                         {f.baselinePreviewValue ?? '—'} →{' '}
                         <span
                           className={

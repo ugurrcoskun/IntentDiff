@@ -64,7 +64,7 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
         >
           <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
-              <tr className="bg-white/[0.03] border-b border-white/[0.08] text-[#94A3B8]">
+              <tr className="bg-white/[0.03] border-b border-white/[0.08] text-[#A1A1A6]">
                 {headers.map((h, idx) => (
                   <th key={idx} className="px-3.5 py-2.5 font-semibold whitespace-nowrap">
                     {h}
@@ -89,7 +89,7 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
                               ? 'text-emerald-300'
                               : isWarn
                                 ? 'text-amber-300'
-                                : 'text-[#CBD5E1]'
+                                : 'text-[#D1D1D6]'
                         }`}
                       >
                         {cell.replace(/`/g, '')}
@@ -130,15 +130,15 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
       elements.push(
         <blockquote
           key={i}
-          className="rounded-r-xl border-l-2 border-emerald-400/60 pl-4 py-2 my-2.5 font-sans text-sm text-[#E2E8F0] bg-white/[0.03]"
+          className="rounded-r-xl border-l-2 border-emerald-400/60 pl-4 py-2 my-2.5 font-sans text-sm text-[#E5E5EA] bg-white/[0.03]"
         >
           {line.slice(2)}
         </blockquote>,
       );
     } else if (line.startsWith('- ') || line.startsWith('* ')) {
       elements.push(
-        <div key={i} className="flex items-start gap-2 font-sans text-sm text-[#CBD5E1] my-1.5">
-          <span className="text-[#94A3B8]">•</span>
+        <div key={i} className="flex items-start gap-2 font-sans text-sm text-[#D1D1D6] my-1.5">
+          <span className="text-[#A1A1A6]">•</span>
           <span className="break-words">{line.slice(2).replace(/\*\*/g, '')}</span>
         </div>,
       );
@@ -146,7 +146,7 @@ export function MarkdownPreviewBlock({ markdown }: { markdown: string }) {
       elements.push(<hr key={i} className="border-white/10 my-3.5" />);
     } else if (line.trim().length > 0) {
       elements.push(
-        <p key={i} className="font-sans text-sm text-[#CBD5E1] leading-relaxed my-2 break-words">
+        <p key={i} className="font-sans text-sm text-[#D1D1D6] leading-relaxed my-2 break-words">
           {line.replace(/\*\*/g, '')}
         </p>,
       );
@@ -200,7 +200,7 @@ export function PrMarkdownSlideOver({
               <div className="flex items-center gap-2.5 min-w-0">
                 <GitPullRequest className="w-4 h-4 text-emerald-400 shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6]">
                     GitHub PR Comment Artifact
                   </div>
                   <div className="font-display font-semibold text-base text-white truncate">
@@ -222,7 +222,7 @@ export function PrMarkdownSlideOver({
                   type="button"
                   onClick={onClose}
                   aria-label="Close drawer"
-                  className="p-2 rounded-full liquid-glass-pill text-[#CBD5E1] hover:text-white cursor-pointer"
+                  className="p-2 rounded-full liquid-glass-pill text-[#D1D1D6] hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -230,7 +230,7 @@ export function PrMarkdownSlideOver({
             </div>
 
             <div className="px-6 py-3 border-b border-white/[0.08] bg-black/30 flex items-center justify-between">
-              <span className="font-mono text-xs text-[#94A3B8]">
+              <span className="font-mono text-xs text-[#A1A1A6]">
                 @intentdiff/core formatMarkdown()
               </span>
               <div className="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
@@ -242,7 +242,7 @@ export function PrMarkdownSlideOver({
                     className={`px-3.5 py-1 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                       mode === m
                         ? 'bg-white/15 text-white'
-                        : 'text-[#94A3B8] hover:text-white'
+                        : 'text-[#A1A1A6] hover:text-white'
                     }`}
                   >
                     {m === 'rendered' ? 'Rendered' : 'Raw Markdown'}
@@ -257,7 +257,7 @@ export function PrMarkdownSlideOver({
                   <MarkdownPreviewBlock markdown={entry.markdown} />
                 </div>
               ) : (
-                <pre className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#CBD5E1] whitespace-pre-wrap break-words leading-relaxed">
+                <pre className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#D1D1D6] whitespace-pre-wrap break-words leading-relaxed">
                   {entry.markdown}
                 </pre>
               )}
@@ -447,7 +447,7 @@ export function PrReportDrawer() {
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em]">
               Edit Codama IDL &amp; Preview GitHub PR Report
             </h1>
-            <p className="text-sm text-[#CBD5E1] max-w-2xl">
+            <p className="text-sm text-[#D1D1D6] max-w-2xl">
               Load a Swap or Stake template, inject an IDL bug with one click, and run live
               verification to see the exact GitHub PR comment generated by CI.
             </p>
@@ -461,7 +461,7 @@ export function PrReportDrawer() {
               className={`px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 flow === 'swap.exactIn'
                   ? 'bg-white/15 text-white border border-white/15'
-                  : 'text-[#94A3B8] hover:text-white border border-transparent'
+                  : 'text-[#A1A1A6] hover:text-white border border-transparent'
               }`}
             >
               Swap Template
@@ -473,7 +473,7 @@ export function PrReportDrawer() {
               className={`px-4 py-2 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                 flow === 'stake.withdraw'
                   ? 'bg-white/15 text-white border border-white/15'
-                  : 'text-[#94A3B8] hover:text-white border border-transparent'
+                  : 'text-[#A1A1A6] hover:text-white border border-transparent'
               }`}
             >
               Stake Template
@@ -501,7 +501,7 @@ export function PrReportDrawer() {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                   editorTab === 'idl'
                     ? 'bg-white/15 text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[#A1A1A6] hover:text-white'
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
@@ -513,7 +513,7 @@ export function PrReportDrawer() {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                   editorTab === 'fixture'
                     ? 'bg-white/15 text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[#A1A1A6] hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -546,11 +546,11 @@ export function PrReportDrawer() {
               editorTab === 'idl' ? setIdlText(e.target.value) : setFixtureText(e.target.value)
             }
             spellCheck={false}
-            className="w-full flex-1 min-h-[440px] bg-[#04060A]/85 p-5 font-mono text-[13px] text-[#E2E8F0] leading-relaxed focus:outline-none resize-none"
+            className="w-full flex-1 min-h-[440px] bg-[#04060A]/85 p-5 font-mono text-[13px] text-[#E5E5EA] leading-relaxed focus:outline-none resize-none"
           />
 
           <div className="px-5 py-4 border-t border-white/[0.08] bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 font-sans text-xs text-[#CBD5E1] cursor-pointer">
+            <label className="inline-flex items-center gap-2 font-sans text-xs text-[#D1D1D6] cursor-pointer">
               <input
                 type="checkbox"
                 checked={runMutations}
@@ -595,7 +595,7 @@ export function PrReportDrawer() {
                     className={`px-3 py-1 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                       markdownMode === m
                         ? 'bg-white/15 text-white'
-                        : 'text-[#94A3B8] hover:text-white'
+                        : 'text-[#A1A1A6] hover:text-white'
                     }`}
                   >
                     {m === 'rendered' ? 'Preview' : 'Raw MD'}
@@ -626,7 +626,7 @@ export function PrReportDrawer() {
                   {report.overallStatus} (EXIT {report.exitCode})
                 </span>
               </div>
-              <span className="font-sans text-xs text-[#CBD5E1] break-all">
+              <span className="font-sans text-xs text-[#D1D1D6] break-all">
                 {report.summaryLine}
               </span>
             </div>
@@ -637,17 +637,17 @@ export function PrReportDrawer() {
               markdownMode === 'rendered' ? (
                 <MarkdownPreviewBlock markdown={result.markdown} />
               ) : (
-                <pre className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#CBD5E1] whitespace-pre-wrap break-words leading-relaxed">
+                <pre className="rounded-2xl liquid-well p-4 font-mono text-xs text-[#D1D1D6] whitespace-pre-wrap break-words leading-relaxed">
                   {result.markdown}
                 </pre>
               )
             ) : (
               <div className="h-full min-h-[280px] rounded-2xl flex flex-col items-center justify-center text-center p-6 border border-dashed border-white/12 bg-black/30">
-                <GitPullRequest className="w-6 h-6 text-[#94A3B8] mb-2.5" />
+                <GitPullRequest className="w-6 h-6 text-[#A1A1A6] mb-2.5" />
                 <div className="font-display font-semibold text-base text-white">
                   Ready to Verify Custom IDL &amp; Fixture
                 </div>
-                <p className="font-sans text-xs text-[#94A3B8] mt-1.5 max-w-sm leading-relaxed">
+                <p className="font-sans text-xs text-[#A1A1A6] mt-1.5 max-w-sm leading-relaxed">
                   Click &ldquo;Run Live Verification&rdquo; to execute your edited Codama IDL against
                   @intentdiff/core and preview the exact GitHub PR comment Markdown.
                 </p>

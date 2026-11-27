@@ -5,36 +5,38 @@ export function truncateAddress(value: string, head = 6, tail = 5): string {
   return `${value.slice(0, head)}…${value.slice(-tail)}`;
 }
 
-export function getStatusPalette(status: CheckStatus | MutationStatus | 'SAFE_COLLAPSE' | 'RISK_DETECTED') {
+export function getStatusPalette(
+  status: CheckStatus | MutationStatus | 'SAFE_COLLAPSE' | 'RISK_DETECTED',
+) {
   switch (status) {
     case 'PASS':
     case 'VISIBLE_CHANGE':
     case 'SAFE_COLLAPSE':
       return {
-        text: 'text-[#22C55E]',
-        bg: 'bg-[#22C55E]/[0.09]',
-        border: 'border-[#22C55E]/40',
-        dot: 'bg-[#22C55E]',
-        hex: '#22C55E',
+        text: 'text-[#30D158]',
+        bg: 'bg-[#30D158]/[0.11]',
+        border: 'border-[#30D158]/35',
+        dot: 'bg-[#30D158]',
+        hex: '#30D158',
       };
     case 'FAIL':
     case 'BLIND_SPOT':
     case 'RISK_DETECTED':
       return {
-        text: 'text-[#EF4444]',
-        bg: 'bg-[#EF4444]/[0.09]',
-        border: 'border-[#EF4444]/45',
-        dot: 'bg-[#EF4444]',
-        hex: '#EF4444',
+        text: 'text-[#FF453A]',
+        bg: 'bg-[#FF453A]/[0.11]',
+        border: 'border-[#FF453A]/45',
+        dot: 'bg-[#FF453A]',
+        hex: '#FF453A',
       };
     case 'UNVERIFIABLE':
     default:
       return {
-        text: 'text-[#F59E0B]',
-        bg: 'bg-[#F59E0B]/[0.09]',
-        border: 'border-[#F59E0B]/45',
-        dot: 'bg-[#F59E0B]',
-        hex: '#F59E0B',
+        text: 'text-[#FF9F0A]',
+        bg: 'bg-[#FF9F0A]/[0.11]',
+        border: 'border-[#FF9F0A]/40',
+        dot: 'bg-[#FF9F0A]',
+        hex: '#FF9F0A',
       };
   }
 }
@@ -93,55 +95,56 @@ export function getLayerDiagnosis(
 ): { headline: string; detail: string; tone: CheckStatus } {
   if (messageStatus === 'UNVERIFIABLE') {
     return {
-      headline: 'UNVERIFIABLE MESSAGE LAYOUT',
+      headline: 'Unverifiable message layout guarded',
       detail:
-        'The compiled Solana message layout failed safety guards (e.g., legacy Clock sysvar account ordering or unsupported ALT). Refusing silent mislabeling.',
+        'The compiled Solana message layout triggered safety guards (such as legacy Clock sysvar account ordering or an unresolved ALT). Refusing silent mislabeling.',
       tone: 'UNVERIFIABLE',
     };
   }
   if (blindSpotCount > 0) {
     return {
-      headline: 'BLIND SPOT IN CLEAR SIGNING',
-      detail: 'A critical message field changed while the corresponding preview stayed the same.',
+      headline: 'Blind spot detected in Clear Signing',
+      detail:
+        'A critical signed message field changed while the hardware preview stayed identical.',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'FAIL' && previewStatus === 'PASS') {
     return {
-      headline: 'WALLET IS HONEST · PRODUCT BUILT WRONG TX',
+      headline: 'Wallet is honest — transaction builder drifted',
       detail:
-        'Message layer diverged from user intent, while Clear Signing accurately reflected the wrong message bytes. Fix the dApp transaction builder.',
+        'The unsigned message diverged from user intent, while Clear Signing accurately displayed the wrong bytes. Fix the dApp transaction builder.',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'PASS' && previewStatus === 'FAIL') {
     return {
-      headline: 'MESSAGE IS VALID · IDL DISPLAY DRIFT',
+      headline: 'Message valid — IDL display drifted',
       detail:
-        'Compiled Solana message matches user intent, but Codama display metadata rendered misleading values (e.g., decimal scaling or omitted field).',
+        'The compiled Solana message matches user intent, but Codama display metadata rendered misleading values (such as wrong decimals or an omitted field).',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'FAIL' && previewStatus === 'FAIL') {
     return {
-      headline: 'COMPOUND MESSAGE & PREVIEW MISMATCH',
+      headline: 'Message and preview both diverged',
       detail:
-        'Both the unsigned Solana message and Clear Signing display diverged from expected user intent.',
+        'Both the unsigned Solana message and Clear Signing display disagreed with expected user intent.',
       tone: 'FAIL',
     };
   }
   if (previewStatus === 'UNVERIFIABLE') {
     return {
-      headline: 'PREVIEW LAYER UNVERIFIABLE',
+      headline: 'Preview layer unverifiable',
       detail:
-        'Codama dynamic instruction renderer could not derive a deterministic preview for this instruction.',
+        'Codama dynamic instruction renderer could not derive a deterministic Clear Signing preview.',
       tone: 'UNVERIFIABLE',
     };
   }
   return {
-    headline: 'INTENT · MESSAGE · PREVIEW ALIGNED',
+    headline: 'Intent, message, and preview aligned',
     detail:
-      'Unsigned Solana message matches expected atomic parameters and Clear Signing preview faithfully surfaces every critical field.',
+      'Unsigned Solana message matches expected atomic parameters and the Clear Signing screen faithfully surfaces every critical field.',
     tone: 'PASS',
   };
 }

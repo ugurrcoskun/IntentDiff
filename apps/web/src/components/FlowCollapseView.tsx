@@ -30,7 +30,7 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
     ? 'border-red-400/50 bg-red-500/15 text-red-200'
     : isValue
       ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200'
-      : 'border-white/10 bg-white/[0.04] text-[#94A3B8]';
+      : 'border-white/10 bg-white/[0.04] text-[#A1A1A6]';
 
   const tagLabel = isRisk
     ? 'HIDDEN RISK'
@@ -42,7 +42,7 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
     <div className={`rounded-2xl border p-4 transition-all ${borderClass}`}>
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono text-xs text-[#94A3B8]">
+          <span className="font-mono text-xs text-[#A1A1A6]">
             #{String(step.index + 1).padStart(2, '0')}
           </span>
           <span className="font-mono text-[13px] font-semibold text-white truncate">
@@ -56,11 +56,11 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
         </span>
       </div>
 
-      <p className="font-sans text-[13px] text-[#CBD5E1] leading-relaxed break-words">
+      <p className="font-sans text-[13px] text-[#D1D1D6] leading-relaxed break-words">
         {step.summary}
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#94A3B8]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#A1A1A6]">
         <span title={step.programAddress}>
           {truncateAddress(step.programAddress, 8, 6)}
         </span>
@@ -145,7 +145,7 @@ export function FlowCollapseView() {
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em]">
               5-to-1 Instruction Collapse &amp; Leakage Audit
             </h1>
-            <p className="text-sm text-[#CBD5E1] max-w-2xl">
+            <p className="text-sm text-[#D1D1D6] max-w-2xl">
               Strips ComputeBudget &amp; ATA scaffolding to collapse a 5-instruction Solana transaction into
               1 auditable net intent — halting immediately if an unplanned approval or drain appears.
             </p>
@@ -162,7 +162,7 @@ export function FlowCollapseView() {
                     className={`px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                       riskKind === kind
                         ? 'bg-red-500/20 text-red-200 border border-red-400/40'
-                        : 'text-[#94A3B8] hover:text-white border border-transparent'
+                        : 'text-[#A1A1A6] hover:text-white border border-transparent'
                     }`}
                   >
                     {kind === 'approve' ? 'Unplanned Approve' : 'Unplanned Transfer'}
@@ -207,12 +207,12 @@ export function FlowCollapseView() {
                 Raw Instruction Stack ({report?.rawInstructionCount ?? 5})
               </span>
             </div>
-            <span className="font-mono text-xs text-[#94A3B8]">INPUT TX</span>
+            <span className="font-mono text-xs text-[#A1A1A6]">INPUT TX</span>
           </div>
 
           <div className="p-4 space-y-3 flex-1">
             {loading && !report ? (
-              <div className="flex items-center justify-center py-12 font-sans text-sm text-[#94A3B8] gap-2">
+              <div className="flex items-center justify-center py-12 font-sans text-sm text-[#A1A1A6] gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
                 Evaluating live sRFC 41 pipeline…
               </div>
@@ -225,7 +225,7 @@ export function FlowCollapseView() {
         {/* STAGE 2: REDUCTION PIPELINE CONDUIT */}
         <div className="lg:col-span-2 flex flex-col justify-center">
           <div className="liquid-glass-studio rounded-[26px] p-4 space-y-2.5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] text-center mb-1">
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] text-center mb-1">
               Reducer Pipeline
             </div>
 
@@ -244,10 +244,10 @@ export function FlowCollapseView() {
                 className={`rounded-xl border px-3 py-2.5 font-sans text-xs font-medium flex items-center justify-between gap-2 ${
                   stage.danger
                     ? 'border-red-400/60 bg-red-500/15 text-red-200'
-                    : 'border-white/[0.08] bg-black/40 text-[#E2E8F0]'
+                    : 'border-white/[0.08] bg-black/40 text-[#E5E5EA]'
                 }`}
               >
-                <span className="font-mono text-[11px] text-[#94A3B8]">{stage.code}</span>
+                <span className="font-mono text-[11px] text-[#A1A1A6]">{stage.code}</span>
                 <span className="truncate">{stage.label}</span>
               </div>
             ))}
@@ -276,7 +276,7 @@ export function FlowCollapseView() {
                 />
               </svg>
             </div>
-            <div className="flex lg:hidden items-center justify-center text-[#94A3B8]">
+            <div className="flex lg:hidden items-center justify-center text-[#A1A1A6]">
               <ArrowRight className="w-5 h-5 rotate-90" />
             </div>
           </div>
@@ -313,7 +313,7 @@ export function FlowCollapseView() {
                 <div className="space-y-5">
                   {/* Single Human-Readable Collapsed Intent */}
                   <div className="rounded-2xl liquid-well p-5">
-                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2">
                       Net User-Visible Intent
                     </div>
                     <p className="font-display font-semibold text-xl text-white leading-snug [overflow-wrap:anywhere]">
@@ -323,7 +323,7 @@ export function FlowCollapseView() {
 
                   {/* Net Value Flows */}
                   <div>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2.5">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1A6] mb-2.5">
                       Net Asset Deltas
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -336,7 +336,7 @@ export function FlowCollapseView() {
                               : 'border-white/12 bg-black/40'
                           }`}
                         >
-                          <div className="text-[11px] uppercase tracking-wider text-[#94A3B8]">
+                          <div className="text-[11px] uppercase tracking-wider text-[#A1A1A6]">
                             {nf.direction === 'in' ? 'Receive (Min)' : 'Spend (Exact)'}
                           </div>
                           <div
@@ -379,7 +379,7 @@ export function FlowCollapseView() {
                   )}
                 </div>
 
-                <div className="pt-3.5 border-t border-white/[0.08] flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+                <div className="pt-3.5 border-t border-white/[0.08] flex items-center justify-between font-mono text-xs text-[#A1A1A6]">
                   <span className="flex items-center gap-1.5">
                     <Terminal className="w-3.5 h-3.5" />
                     {report.scenarioName}
@@ -388,7 +388,7 @@ export function FlowCollapseView() {
                 </div>
               </>
             ) : (
-              <div className="py-10 font-sans text-sm text-[#94A3B8] text-center">
+              <div className="py-10 font-sans text-sm text-[#A1A1A6] text-center">
                 Awaiting live sRFC 41 flow report…
               </div>
             )}
