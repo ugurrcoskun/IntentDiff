@@ -21,15 +21,15 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
   const isValue = step.category === 'value_flow';
 
   const borderClass = isRisk
-    ? 'border-red-400/65 bg-red-500/[0.1] animate-blindspot'
+    ? 'border-red-400/65 bg-red-500/[0.11] animate-blindspot'
     : isValue
-      ? 'border-emerald-400/40 bg-emerald-500/[0.06]'
+      ? 'border-emerald-400/40 bg-emerald-500/[0.07]'
       : 'border-white/[0.08] bg-black/35 opacity-85';
 
   const tagClass = isRisk
-    ? 'border-red-400/50 bg-red-500/15 text-red-300'
+    ? 'border-red-400/50 bg-red-500/15 text-red-200'
     : isValue
-      ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
+      ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200'
       : 'border-white/10 bg-white/[0.04] text-[#94A3B8]';
 
   const tagLabel = isRisk
@@ -39,34 +39,34 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
       : 'SCAFFOLDING';
 
   return (
-    <div className={`rounded-2xl border p-3.5 transition-all ${borderClass}`}>
-      <div className="flex items-center justify-between gap-2 mb-1.5">
+    <div className={`rounded-2xl border p-4 transition-all ${borderClass}`}>
+      <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono text-[10px] text-[#64748B]">
-            IX #{String(step.index + 1).padStart(2, '0')}
+          <span className="font-mono text-xs text-[#94A3B8]">
+            #{String(step.index + 1).padStart(2, '0')}
           </span>
-          <span className="font-mono text-xs font-semibold text-white truncate">
+          <span className="font-mono text-[13px] font-semibold text-white truncate">
             {step.programName}::{step.instructionName}
           </span>
         </div>
         <span
-          className={`font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0 ${tagClass}`}
+          className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border shrink-0 ${tagClass}`}
         >
           {tagLabel}
         </span>
       </div>
 
-      <p className="font-mono text-[11px] text-[#CBD5E1] leading-snug break-words">
+      <p className="font-sans text-[13px] text-[#CBD5E1] leading-relaxed break-words">
         {step.summary}
       </p>
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#64748B]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#94A3B8]">
         <span title={step.programAddress}>
           {truncateAddress(step.programAddress, 8, 6)}
         </span>
         {step.valueDelta && (
           <span
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ${
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border ${
               step.valueDelta.direction === 'in'
                 ? 'border-emerald-400/35 text-emerald-300 bg-emerald-500/10'
                 : step.valueDelta.direction === 'authority'
@@ -75,9 +75,9 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
             }`}
           >
             {step.valueDelta.direction === 'in' ? (
-              <ArrowDownRight className="w-3 h-3" />
+              <ArrowDownRight className="w-3.5 h-3.5" />
             ) : (
-              <ArrowUpRight className="w-3 h-3" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             )}
             {step.valueDelta.amountText}
           </span>
@@ -85,8 +85,8 @@ function StepCard({ step }: { step: Srfc41InstructionStep }) {
       </div>
 
       {step.flaggedRisk && (
-        <div className="mt-2.5 rounded-xl px-3 py-2 border border-red-400/45 bg-red-500/15 font-mono text-[10px] text-red-200 flex items-start gap-2">
-          <AlertOctagon className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
+        <div className="mt-3 rounded-xl px-3.5 py-2.5 border border-red-400/45 bg-red-500/15 font-sans text-xs text-red-100 flex items-start gap-2">
+          <AlertOctagon className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <span>{step.flaggedRisk}</span>
         </div>
       )}
@@ -133,21 +133,21 @@ export function FlowCollapseView() {
   const isRiskDetected = report?.status === 'RISK_DETECTED';
 
   return (
-    <div className="space-y-6">
-      {/* Header & Inert Local Risk Fixture Toggle */}
-      <section className="liquid-glass rounded-[28px] p-5 sm:p-6">
+    <div className="space-y-6 max-w-6xl mx-auto">
+      {/* Header & Risk Fixture Toggle */}
+      <section className="liquid-glass rounded-[28px] p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-400">
-              <GitMerge className="w-3.5 h-3.5" />
-              sRFC 41 META-INTENTS · MULTI-INSTRUCTION VALUE-FLOW REDUCER
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-sky-400">
+              <GitMerge className="w-4 h-4" />
+              sRFC 41 Meta-Intents · Value-Flow Reducer
             </div>
-            <h2 className="font-display font-bold text-2xl text-white tracking-[-0.02em]">
-              5-to-1 Instruction Collapse &amp; Hidden Leakage Audit
-            </h2>
-            <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em]">
+              5-to-1 Instruction Collapse &amp; Leakage Audit
+            </h1>
+            <p className="text-sm text-[#CBD5E1] max-w-2xl">
               Strips ComputeBudget &amp; ATA scaffolding to collapse a 5-instruction Solana transaction into
-              1 auditable net intent — halting immediately if an unplanned approval or drain is detected.
+              1 auditable net intent — halting immediately if an unplanned approval or drain appears.
             </p>
           </div>
 
@@ -159,7 +159,7 @@ export function FlowCollapseView() {
                     key={kind}
                     type="button"
                     onClick={() => setRiskKind(kind)}
-                    className={`px-3 py-1 rounded-full font-mono text-[11px] cursor-pointer transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-full font-sans text-xs font-medium cursor-pointer transition-colors ${
                       riskKind === kind
                         ? 'bg-red-500/20 text-red-200 border border-red-400/40'
                         : 'text-[#94A3B8] hover:text-white border border-transparent'
@@ -175,7 +175,7 @@ export function FlowCollapseView() {
               type="button"
               onClick={() => setMalicious((v) => !v)}
               aria-pressed={malicious}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border font-sans text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border font-sans text-sm font-semibold transition-all cursor-pointer ${
                 malicious
                   ? 'border-red-400 bg-red-500/20 text-red-200'
                   : 'liquid-btn-secondary hover:border-red-400/50 hover:text-red-300'
@@ -184,14 +184,14 @@ export function FlowCollapseView() {
               <ShieldAlert className="w-4 h-4" />
               {malicious
                 ? 'Risk Fixture Active (Clear)'
-                : 'Inject Local Risk Fixture'}
+                : 'Inject Hidden Risk Fixture'}
             </button>
           </div>
         </div>
       </section>
 
       {error && (
-        <div className="rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-mono text-xs text-red-200">
+        <div className="rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-sans text-sm text-red-200">
           {error}
         </div>
       )}
@@ -199,20 +199,20 @@ export function FlowCollapseView() {
       {/* Main 3-Stage Architectural Flow Diagram */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* STAGE 1: RAW SOLANA INSTRUCTION STACK */}
-        <div className="lg:col-span-5 liquid-glass-studio rounded-[26px] flex flex-col overflow-hidden">
+        <div className="lg:col-span-5 liquid-glass-studio rounded-[28px] flex flex-col overflow-hidden">
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sky-300" />
-              <span className="font-display font-semibold text-sm text-white">
+              <span className="font-display font-semibold text-base text-white">
                 Raw Instruction Stack ({report?.rawInstructionCount ?? 5})
               </span>
             </div>
-            <span className="font-mono text-[10px] text-[#64748B]">INPUT TX</span>
+            <span className="font-mono text-xs text-[#94A3B8]">INPUT TX</span>
           </div>
 
-          <div className="p-4 space-y-2.5 flex-1">
+          <div className="p-4 space-y-3 flex-1">
             {loading && !report ? (
-              <div className="flex items-center justify-center py-12 font-mono text-xs text-[#94A3B8] gap-2">
+              <div className="flex items-center justify-center py-12 font-sans text-sm text-[#94A3B8] gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
                 Evaluating live sRFC 41 pipeline…
               </div>
@@ -222,17 +222,17 @@ export function FlowCollapseView() {
           </div>
         </div>
 
-        {/* STAGE 2: TRANSPARENT REDUCTION PIPELINE CONDUIT */}
+        {/* STAGE 2: REDUCTION PIPELINE CONDUIT */}
         <div className="lg:col-span-2 flex flex-col justify-center">
-          <div className="liquid-glass-studio rounded-[24px] p-4 space-y-2.5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B] text-center mb-1">
-              REDUCER PIPELINE
+          <div className="liquid-glass-studio rounded-[26px] p-4 space-y-2.5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] text-center mb-1">
+              Reducer Pipeline
             </div>
 
             {[
               { code: '01', label: 'Classify IXs' },
               { code: '02', label: 'Strip Scaffolding' },
-              { code: '03', label: 'Merge Value Flows' },
+              { code: '03', label: 'Merge Flows' },
               {
                 code: '04',
                 label: isRiskDetected ? 'RISK HALT' : 'Leakage Audit',
@@ -241,19 +241,19 @@ export function FlowCollapseView() {
             ].map((stage) => (
               <div
                 key={stage.code}
-                className={`rounded-xl border px-3 py-2 font-mono text-[11px] flex items-center justify-between gap-2 ${
+                className={`rounded-xl border px-3 py-2.5 font-sans text-xs font-medium flex items-center justify-between gap-2 ${
                   stage.danger
                     ? 'border-red-400/60 bg-red-500/15 text-red-200'
-                    : 'border-white/[0.08] bg-black/40 text-[#CBD5E1]'
+                    : 'border-white/[0.08] bg-black/40 text-[#E2E8F0]'
                 }`}
               >
-                <span className="text-[10px] text-[#64748B]">{stage.code}</span>
+                <span className="font-mono text-[11px] text-[#94A3B8]">{stage.code}</span>
                 <span className="truncate">{stage.label}</span>
               </div>
             ))}
 
             {/* Animated Signal Conduit SVG */}
-            <div className="hidden lg:flex items-center justify-center pt-1">
+            <div className="hidden lg:flex items-center justify-center pt-1.5">
               <svg
                 width="100%"
                 height="24"
@@ -267,7 +267,7 @@ export function FlowCollapseView() {
                   x2="110"
                   y2="12"
                   stroke={isRiskDetected ? '#F87171' : '#34D399'}
-                  strokeWidth="1.75"
+                  strokeWidth="2"
                   className="animate-conduit"
                 />
                 <polygon
@@ -276,15 +276,15 @@ export function FlowCollapseView() {
                 />
               </svg>
             </div>
-            <div className="flex lg:hidden items-center justify-center text-[#64748B]">
-              <ArrowRight className="w-4 h-4 rotate-90" />
+            <div className="flex lg:hidden items-center justify-center text-[#94A3B8]">
+              <ArrowRight className="w-5 h-5 rotate-90" />
             </div>
           </div>
         </div>
 
         {/* STAGE 3: COLLAPSED NET USER INTENT & RISK AUDIT */}
         <div
-          className={`lg:col-span-5 liquid-glass rounded-[26px] flex flex-col overflow-hidden ${
+          className={`lg:col-span-5 liquid-glass rounded-[28px] flex flex-col overflow-hidden ${
             isRiskDetected ? 'border-red-400/65' : 'border-emerald-400/35'
           }`}
         >
@@ -295,52 +295,52 @@ export function FlowCollapseView() {
               ) : (
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
               )}
-              <span className="font-display font-semibold text-sm text-white">
-                Collapsed Net Intent ({report?.rawInstructionCount ?? 5} →{' '}
+              <span className="font-display font-semibold text-base text-white">
+                Collapsed Intent ({report?.rawInstructionCount ?? 5} →{' '}
                 {report?.collapsedIntentCount ?? 1})
               </span>
             </div>
             <span
-              className={`font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full border ${statusPalette.bg} ${statusPalette.text} ${statusPalette.border}`}
+              className={`font-mono text-[11px] uppercase px-2.5 py-0.5 rounded-full border ${statusPalette.bg} ${statusPalette.text} ${statusPalette.border}`}
             >
               {report?.status ?? 'LOADING'}
             </span>
           </div>
 
-          <div className="p-5 space-y-5 flex-1 flex flex-col justify-between">
+          <div className="p-5 sm:p-6 space-y-5 flex-1 flex flex-col justify-between">
             {report ? (
               <>
-                <div className="space-y-4">
+                <div className="space-y-5">
                   {/* Single Human-Readable Collapsed Intent */}
-                  <div className="rounded-2xl liquid-well p-4.5">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B] mb-1.5">
-                      NET USER-VISIBLE INTENT
+                  <div className="rounded-2xl liquid-well p-5">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2">
+                      Net User-Visible Intent
                     </div>
-                    <p className="font-display font-semibold text-lg text-white leading-snug [overflow-wrap:anywhere]">
+                    <p className="font-display font-semibold text-xl text-white leading-snug [overflow-wrap:anywhere]">
                       {report.collapsedSentence}
                     </p>
                   </div>
 
                   {/* Net Value Flows */}
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B] mb-2">
-                      NET ASSET DELTAS
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] mb-2.5">
+                      Net Asset Deltas
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {report.netFlows.map((nf, idx) => (
                         <div
                           key={`${nf.asset}-${idx}`}
-                          className={`rounded-2xl border p-3.5 font-mono ${
+                          className={`rounded-2xl border p-4 font-mono ${
                             nf.direction === 'in'
-                              ? 'border-emerald-400/35 bg-emerald-500/[0.08]'
-                              : 'border-white/10 bg-black/40'
+                              ? 'border-emerald-400/35 bg-emerald-500/[0.09]'
+                              : 'border-white/12 bg-black/40'
                           }`}
                         >
-                          <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
-                            {nf.direction === 'in' ? 'RECEIVE (MIN)' : 'SPEND (EXACT)'}
+                          <div className="text-[11px] uppercase tracking-wider text-[#94A3B8]">
+                            {nf.direction === 'in' ? 'Receive (Min)' : 'Spend (Exact)'}
                           </div>
                           <div
-                            className={`text-sm font-semibold mt-1 ${
+                            className={`text-lg font-bold mt-1 ${
                               nf.direction === 'in' ? 'text-emerald-300' : 'text-white'
                             }`}
                           >
@@ -355,12 +355,12 @@ export function FlowCollapseView() {
 
                   {/* Hidden Risks Alarm Panel */}
                   {report.hiddenRisks.length > 0 ? (
-                    <div className="rounded-2xl border border-red-400/60 bg-red-500/[0.12] p-4 space-y-2">
+                    <div className="rounded-2xl border border-red-400/60 bg-red-500/[0.12] p-4.5 space-y-2.5">
                       <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-red-300">
                         <AlertOctagon className="w-4 h-4 shrink-0" />
-                        UNPLANNED RISK LEAKAGE DETECTED ({report.hiddenRisks.length})
+                        Unplanned Risk Leakage ({report.hiddenRisks.length})
                       </div>
-                      <ul className="space-y-1.5 font-mono text-[11px] text-red-100">
+                      <ul className="space-y-2 font-sans text-sm text-red-100">
                         {report.hiddenRisks.map((risk, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <span className="text-red-400 shrink-0">▸</span>
@@ -370,7 +370,7 @@ export function FlowCollapseView() {
                       </ul>
                     </div>
                   ) : (
-                    <div className="rounded-2xl border border-emerald-400/35 bg-emerald-500/[0.08] p-3.5 font-mono text-xs text-emerald-200 flex items-center gap-2">
+                    <div className="rounded-2xl border border-emerald-400/35 bg-emerald-500/[0.08] p-4 font-sans text-sm text-emerald-100 flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>
                         All {report.rawInstructionCount} instructions match the expected flow.
@@ -379,16 +379,16 @@ export function FlowCollapseView() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between font-mono text-[10px] text-[#64748B]">
+                <div className="pt-3.5 border-t border-white/[0.08] flex items-center justify-between font-mono text-xs text-[#94A3B8]">
                   <span className="flex items-center gap-1.5">
-                    <Terminal className="w-3 h-3" />
-                    SCENARIO: {report.scenarioName}
+                    <Terminal className="w-3.5 h-3.5" />
+                    {report.scenarioName}
                   </span>
-                  <span>INERT LOCAL FIXTURE</span>
+                  <span>Local Fixture</span>
                 </div>
               </>
             ) : (
-              <div className="py-10 font-mono text-xs text-[#94A3B8] text-center">
+              <div className="py-10 font-sans text-sm text-[#94A3B8] text-center">
                 Awaiting live sRFC 41 flow report…
               </div>
             )}
