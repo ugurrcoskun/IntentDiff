@@ -1,0 +1,51 @@
+name: IntentDiff Clear Signing Gate
+description: Compare Solana transaction intent, message bytes, and Codama Clear Signing display.
+
+inputs:
+  fixture:
+    description: Scenario fixture path relative to the caller checkout. Leave empty to run the built-in baseline fixtures.
+    required: false
+    default: ''
+  format:
+    description: Report format (terminal, json, or markdown)
+    required: false
+    default: markdown
+  output-file:
+    description: Report path relative to the caller checkout
+    required: false
+    default: out/clear-signing-report.md
+
+outputs:
+  exit-code:
+    description: '0 for pass, 1 for mismatch or blind spot, 2 for input or runtime error'
+    value: ${{ steps.verify.outputs.exit_code }}
+  report-file:
+    description: Path to the generated report
+    value: ${{ inputs.output-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: ${{ github.action_path }}/.nvmrc
+    - name: Install IntentDiff dependencies
+      shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH"
+    - name: Verify signing
+      id: verify
+      shell: bash
+      env:
+        FIXTURE: ${{ inputs.fixture }}
+        FORMAT: ${{ inputs.format }}
+        OUTPUT_FILE: ${{ inputs.output-file }}
+      run: |
+        selection=(--all)
+        if [[ -n "$FIXTURE" ]]; then
+          selection=("$GITHUB_WORKSPACE/$FIXTURE")
+        fi
+        result=0
+        "$GITHUB_ACTION_PATH/node_modules/.bin/tsx" "$GITHUB_ACTION_PATH/packages/core/src/cli.ts" \
+          "${selection[@]}" --check --mutate --format "$FORMAT" --out "$OUTPUT_FILE" || result=$?
+        echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+        exit "$result"

@@ -1,0 +1,33 @@
+{
+  "name": "intentdiff-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspace=@intentdiff/core && npm run typecheck --workspace=@intentdiff/web",
+    "test": "npm run test --workspace=@intentdiff/core",
+    "verify:signing": "tsx packages/core/src/cli.ts --all --check --mutate",
+    "verify:swap": "tsx packages/core/src/cli.ts fixtures/swap-usdc-sol.json --check --mutate",
+    "verify:stake": "tsx packages/core/src/cli.ts fixtures/stake-withdraw.json --check --mutate",
+    "build": "npm run build --workspace=@intentdiff/core && npm run build --workspace=@intentdiff/web",
+    "dev:web": "npm run dev --workspace=@intentdiff/web"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.33"
+    }
+  }
+}

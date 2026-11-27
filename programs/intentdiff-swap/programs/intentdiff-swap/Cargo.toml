@@ -1,0 +1,21 @@
+[package]
+name = "intentdiff-swap"
+version = "0.1.0"
+description = "IntentDiff reference Anchor program for clear-signing verification"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "intentdiff_swap"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.30.1"

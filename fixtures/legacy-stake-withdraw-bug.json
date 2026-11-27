@@ -1,0 +1,26 @@
+{
+  "id": "legacy-stake-withdraw-clock-bug",
+  "title": "Real-World Regression: Legacy Stake Withdraw Clock Sysvar Mislabeling",
+  "flow": "stake.withdraw",
+  "idlPath": "fixtures/stake.idl.json",
+  "description": "Legacy Solana Stake Program Withdraw instructions place SysvarC1ock11111111111111111111111111111111 at account index 2 and StakeHistory at index 3, shifting withdrawAuthority to index 4. Newer Codama IDL maps index 2 directly to withdrawAuthority — silently mislabeling Clock sysvar as Withdraw Authority unless guarded.",
+  "reference": "https://github.com/solana-program/stake/blob/main/program/src/processor.rs",
+  "input": {
+    "amountSol": "1.5",
+    "stake": "4ztXabmmKCjCFyZ3vxZUcGDdNfVgFZvHeVTd6GmjLehS",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "withdrawAuthority": "5Z3ftpp3deUA5efjb4fjK8T48Cmyaxx2rrX6WxX6iiyq",
+    "feePayer": "7Sy5EQ8wFWhB7tfZtUrhjjqR8rYPrF5MX8UX7yxT26KP",
+    "blockhash": "4KE9FD5HKWjF9Smsu69u2g9mRkt6qCpoARekjSU8Xide"
+  },
+  "expect": {
+    "program": "Stake11111111111111111111111111111111111111",
+    "instruction": "withdraw",
+    "amountLamports": "1500000000",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "displayFields": ["amount", "recipient"]
+  },
+  "faults": {
+    "injectLegacyStakeClockLayout": true
+  }
+}

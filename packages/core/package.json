@@ -1,0 +1,25 @@
+{
+  "name": "@intentdiff/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@codama/dynamic-instructions": "1.0.0",
+    "@solana-program/stake": "0.11.0",
+    "@solana/kit": "8.6.0",
+    "codama": "1.11.0"
+  }
+}

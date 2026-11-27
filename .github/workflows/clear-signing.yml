@@ -1,0 +1,74 @@
+name: IntentDiff Clear Signing Gate
+
+on:
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: clear-signing-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Verify signing
+        id: signing
+        run: npm run verify:signing -- --format markdown --out out/pr-comment.md
+      - name: Upload signing report
+        id: report
+        if: ${{ !cancelled() && steps.signing.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: intentdiff-signing
+          path: out/pr-comment.md
+          if-no-files-found: ignore
+      - name: Run unit tests
+        if: ${{ !cancelled() && steps.signing.outcome != 'skipped' }}
+        run: npm test
+    outputs:
+      report-id: ${{ steps.report.outputs.artifact-id }}
+
+  comment:
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.outputs.report-id && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: intentdiff-signing
+          path: report
+      - name: Update PR report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { readFileSync } = require('node:fs');
+            const marker = '<!-- intentdiff-clear-signing -->';
+            const report = readFileSync('report/pr-comment.md', 'utf8');
+            const body = `${marker}\n${report.slice(0, 60000)}`;
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const comments = await github.paginate(github.rest.issues.listComments, issue);
+            const existing = comments.find(comment =>
+              comment.user?.login === 'github-actions[bot]' && comment.body?.startsWith(marker)
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }

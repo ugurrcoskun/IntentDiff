@@ -1,0 +1,32 @@
+{
+  "id": "swap-usdc-sol-100",
+  "title": "Swap 100 USDC -> min 0.62 SOL",
+  "flow": "swap.exactIn",
+  "idlPath": "fixtures/swap.idl.json",
+  "input": {
+    "programAddress": "447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn",
+    "amountInUsdc": "100",
+    "minAmountOutSol": "0.62",
+    "user": "Hd5WKULqqm1f2uTk3H2MGJUb9PU2pEFXWQFGuRQaM8y",
+    "sourceTokenAccount": "5TBaAd6S3R88W4w6CBZjH9BktcYR8AekMdYbVYbQ4rsX",
+    "destinationTokenAccount": "wtCv4CUpM4hmXixYno9Xxwq9yspfeZ2cEBdtXwgT2u7",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "pool": "F1v3Y1bieWfY3qMEGB67rmHnHqh7LUc62QbHGs1cgWnf",
+    "feePayer": "7Sy5EQ8wFWhB7tfZtUrhjjqR8rYPrF5MX8UX7yxT26KP",
+    "blockhash": "4KE9FD5HKWjF9Smsu69u2g9mRkt6qCpoARekjSU8Xide"
+  },
+  "expect": {
+    "program": "447dM6Dic28gSBAZa8vGSBTwMKLSzo3BxnPmd4ixrewn",
+    "instruction": "swapExactIn",
+    "amountInAtomic": "100000000",
+    "minAmountOutLamports": "620000000",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "displayFields": ["amountIn", "minAmountOut", "recipient"]
+  },
+  "mutations": {
+    "amountInUsdc": "1000",
+    "minAmountOutSol": "0.31",
+    "recipient": "HWNak36NDrCwmJWm3zaDPsyHk4hyc5SXrw43Ekc3s2Ev",
+    "extraSigner": "BvLrDFbnJBU1NB14Bp7XSKzDGGL3X2nSRemy2n39bqmi"
+  }
+}

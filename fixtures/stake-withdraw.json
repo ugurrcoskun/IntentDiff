@@ -1,0 +1,26 @@
+{
+  "id": "stake-withdraw-1-5-sol",
+  "title": "Stake Withdraw 1.5 SOL",
+  "flow": "stake.withdraw",
+  "idlPath": "fixtures/stake.idl.json",
+  "input": {
+    "amountSol": "1.5",
+    "stake": "4ztXabmmKCjCFyZ3vxZUcGDdNfVgFZvHeVTd6GmjLehS",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "withdrawAuthority": "5Z3ftpp3deUA5efjb4fjK8T48Cmyaxx2rrX6WxX6iiyq",
+    "feePayer": "7Sy5EQ8wFWhB7tfZtUrhjjqR8rYPrF5MX8UX7yxT26KP",
+    "blockhash": "4KE9FD5HKWjF9Smsu69u2g9mRkt6qCpoARekjSU8Xide"
+  },
+  "expect": {
+    "program": "Stake11111111111111111111111111111111111111",
+    "instruction": "withdraw",
+    "amountLamports": "1500000000",
+    "recipient": "DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf",
+    "displayFields": ["amount", "recipient"]
+  },
+  "mutations": {
+    "amountSol": "15",
+    "recipient": "HWNak36NDrCwmJWm3zaDPsyHk4hyc5SXrw43Ekc3s2Ev",
+    "extraSigner": "BvLrDFbnJBU1NB14Bp7XSKzDGGL3X2nSRemy2n39bqmi"
+  }
+}

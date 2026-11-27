@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+.next/
+.vercel/
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.vercel/
+.DS_Store
+programs/intentdiff-swap/target/
+programs/intentdiff-swap/.anchor/
