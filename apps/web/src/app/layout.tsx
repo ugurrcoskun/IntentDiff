@@ -1,6 +1,19 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Outfit,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import './globals.css';
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif-editorial',
+  display: 'swap',
+});
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -37,9 +50,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`dark ${instrumentSerif.variable} ${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-[#000000] text-[#F5F5F7] font-sans antialiased selection:bg-white/20 selection:text-white">
+      <body className="min-h-screen bg-[#060608] text-[#F5F5F7] font-sans antialiased selection:bg-white/20 selection:text-white">
         {/* SVG Optical Refraction Map for Apple Liquid Glass (Chromium progressive enhancement) */}
         <svg
           width="0"

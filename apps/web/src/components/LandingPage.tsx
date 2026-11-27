@@ -7,34 +7,72 @@ import {
   AlertOctagon,
   ArrowRight,
   ArrowUpRight,
-  Check,
   CheckCircle2,
   Lock,
-  Radio,
-  ShieldAlert,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
 import type { PresetsApiResponse } from '@/lib/types';
 import { truncateAddress } from '@/lib/format';
-import { BorderBeam, Reveal, TiltGlassCard } from './LiquidMotion';
-import { SilkShaderBackground } from './SilkShaderBackground';
+import { FlutedGlassCanvas } from './FlutedGlassCanvas';
+import { BarcodeMetricColumn, SteppedCurtain } from './EditorialTransitions';
+import { Reveal } from './LiquidMotion';
 
 interface LandingPageProps {
   initialData: PresetsApiResponse | null;
 }
 
+const ENGINE_CARDS = [
+  {
+    num: '01',
+    title: 'Signing Inspector',
+    tab: 'inspector',
+    desc: 'Compares User Intent, compiled Solana wire bytes, and Codama sRFC 39 previews side-by-side to isolate builder vs. IDL drift.',
+    tag: '3-Layer Diff',
+  },
+  {
+    num: '02',
+    title: 'Mutation Lab',
+    tab: 'lab',
+    desc: 'Mutates minAmountOut, swaps recipients, drifts decimals, or injects skip:"always" to expose frozen hardware screens before merge.',
+    tag: 'Blind-Spot Probe',
+  },
+  {
+    num: '03',
+    title: 'sRFC 41 Collapse',
+    tab: 'srfc41',
+    desc: 'Strips ComputeBudget and ATA scaffolding to reduce 5 raw instructions into 1 net user intent — halting immediately on hidden drains.',
+    tag: '5 → 1 Reducer',
+  },
+  {
+    num: '04',
+    title: 'Live Chain Auditor',
+    tab: 'live',
+    desc: 'Fetches real finalized Devnet or Mainnet wire bytes over JSON-RPC, guards legacy Stake Clock layouts, and renders Codama live.',
+    tag: 'Live RPC',
+  },
+  {
+    num: '05',
+    title: 'IDL & PR Studio',
+    tab: 'custom',
+    desc: 'Edit any Codama sRFC 39 JSON AST in browser, inject faults in one click, and preview the exact GitHub Actions PR gate report.',
+    tag: 'CI Gate',
+  },
+] as const;
+
 export function LandingPage({ initialData }: LandingPageProps) {
   const [heroMode, setHeroMode] = useState<'healthy' | 'blindspot'>('healthy');
+  const [activeCard, setActiveCard] = useState<number>(1);
 
   const healthyPreset = initialData?.presets.find((p) => p.id === 'swap-pass');
   const blindSpotPreset = initialData?.presets.find((p) => p.id === 'swap-blind-spot');
   const devnet = initialData?.devnet;
 
-  const activePreset = heroMode === 'healthy' ? healthyPreset : blindSpotPreset;
+  const isHealthy = heroMode === 'healthy';
+  const activePreset = isHealthy ? healthyPreset : blindSpotPreset;
   const previewText =
     activePreset?.report.previewLayer.preview?.interpolatedIntent ??
-    (heroMode === 'healthy'
+    (isHealthy
       ? 'Swap 100 USDC for at least 0.62 SOL to DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf'
       : 'Swap 100 USDC to DbTxNudxvQENY5RCsXSMLjG9xnUkMqHNV3fkhmazoJYf');
 
@@ -42,310 +80,251 @@ export function LandingPage({ initialData }: LandingPageProps) {
     (f) => f.status === 'BLIND_SPOT',
   );
 
-  const isHealthy = heroMode === 'healthy';
-
   return (
-    <div className="min-h-screen bg-[#020306] bg-grain relative overflow-x-clip flex flex-col">
-      {/* 21st.dev-Style GPU WebGL Liquid Silk Shader Background */}
-      <SilkShaderBackground />
-
-      {/* Fixed Floating Apple Liquid Glass Capsule Navbar */}
+    <div className="min-h-screen bg-[#060608] text-[#F5F5F7] relative overflow-x-clip flex flex-col">
+      {/* FIXED 3-PIECE DETACHED EDITORIAL TOP BAR (Inspired by video 00:07-00:11) */}
       <motion.header
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6"
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-5 inset-x-0 z-50 px-4 sm:px-8 pointer-events-none"
       >
-        <div className="max-w-6xl mx-auto liquid-glass-nav rounded-full px-5 sm:px-6 py-3.5 min-h-[72px] flex items-center justify-between gap-4">
-          {/* Brand */}
-          <Link href="/" className="flex items-center gap-3 min-w-0 group">
-            <div className="w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center shrink-0">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#30D158] shadow-[0_0_12px_rgba(48,209,88,0.85)] group-hover:scale-110 transition-transform" />
-            </div>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="font-display font-semibold tracking-[-0.025em] text-lg text-white">
-                IntentDiff
-              </span>
-              <span className="hidden sm:inline font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/12 text-[#A1A1A6]">
-                sRFC 39 · 41
-              </span>
-            </div>
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          {/* Left Detached Brand Pill */}
+          <Link
+            href="/"
+            className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/92 backdrop-blur-xl text-[#0A0A0D] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] border border-black/[0.06] hover:bg-white transition-colors"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#30D158]" />
+            <span className="font-display font-bold tracking-[-0.03em] text-[15px]">
+              IntentDiff
+            </span>
           </Link>
 
-          {/* Center Nav */}
+          {/* Center Detached Navigation Pill */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1.5 font-sans text-sm font-medium text-[#A1A1A6]"
+            className="pointer-events-auto hidden md:flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/90 backdrop-blur-xl text-[#1D1D1F] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.3)] border border-black/[0.06] font-sans text-[13px] font-medium"
           >
             <a
-              href="#capabilities"
-              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.08] transition-colors"
+              href="#statement"
+              className="px-3.5 py-1.5 rounded-lg hover:bg-black/[0.06] transition-colors"
             >
-              Capabilities
+              Mission
             </a>
             <a
-              href="#live-proof"
-              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.08] transition-colors"
+              href="#engines"
+              className="px-3.5 py-1.5 rounded-lg hover:bg-black/[0.06] transition-colors"
             >
-              On-Chain
+              Engines
             </a>
             <a
-              href="#ci-gate"
-              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.08] transition-colors"
+              href="#metrics"
+              className="px-3.5 py-1.5 rounded-lg hover:bg-black/[0.06] transition-colors"
             >
-              CI Gate
+              Proof
+            </a>
+            <a
+              href="#live-diff"
+              className="px-3.5 py-1.5 rounded-lg hover:bg-black/[0.06] transition-colors"
+            >
+              Live Diff
             </a>
             <Link
               href="/studio?tab=live"
-              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.08] transition-colors inline-flex items-center gap-2"
+              className="px-3.5 py-1.5 rounded-lg hover:bg-black/[0.06] transition-colors inline-flex items-center gap-1.5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
               Live Chain
             </Link>
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {devnet?.explorerUrl && (
-              <a
-                href={devnet.explorerUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-full liquid-glass-pill font-mono text-xs text-[#D1D1D6] hover:text-white transition-colors"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
-                <span>Devnet {truncateAddress(devnet.programId, 4, 4)}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-              </a>
-            )}
-            <Link
-              href="/studio"
-              className="liquid-btn-primary rounded-full px-5 py-2.5 font-sans font-semibold text-sm inline-flex items-center gap-1.5"
-            >
-              Launch App
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          {/* Right Detached Ink-Black CTA Pill */}
+          <Link
+            href="/studio"
+            className="pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A0A0D] text-white font-sans text-[13px] font-semibold shadow-[0_12px_30px_-10px_rgba(0,0,0,0.55)] border border-white/15 hover:bg-[#1C1C22] transition-colors"
+          >
+            <span>Launch Studio</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </motion.header>
 
-      <main className="relative z-10 flex-1 pt-28 sm:pt-32">
-        {/* HERO SECTION — Apple Product Launch Composition */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Copy — Pure Editorial Restraint */}
+      <main className="flex-1">
+        {/* ================================================================
+            CHAPTER 1: FULL-VIEWPORT FLUTED / REEDED GLASS HERO (00:06-00:12)
+        ================================================================ */}
+        <section className="relative min-h-[92vh] w-full flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-28 pb-20">
+          {/* Live 60fps WebGL Vertical Fluted Glass Shader */}
+          <FlutedGlassCanvas alertMode={!isHealthy} />
+
+          {/* Centered High-Contrast Editorial Serif Hero */}
+          <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-7"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/65 backdrop-blur-md border border-black/10 text-[#111114] font-mono text-xs font-medium"
             >
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-[#D1D1D6]">
-                <span className="w-2 h-2 rounded-full bg-[#30D158] shadow-[0_0_8px_rgba(48,209,88,0.8)]" />
-                <span>Solana Clear Signing CI · Live on Devnet</span>
-              </div>
-
-              <h1 className="font-display font-semibold text-[46px] sm:text-[58px] lg:text-[68px] leading-[1.03] tracking-[-0.035em]">
-                <span className="text-liquid-chrome block">See what users</span>
-                <span className="text-liquid-accent block mt-1">actually sign.</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#A1A1A6] leading-[1.6] max-w-lg font-normal">
-                Solana teams already test execution.{' '}
-                <span className="text-white font-medium">IntentDiff</span> verifies at pull-request
-                time that no commit hides slippage, drifts decimals, or freezes the Clear Signing
-                screen.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <Link
-                  href="/studio"
-                  className="liquid-btn-primary rounded-full px-7 py-3.5 font-sans font-semibold text-[15px] inline-flex items-center gap-2"
-                >
-                  Open Studio
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/studio?tab=live"
-                  className="liquid-btn-secondary rounded-full px-6 py-3.5 font-sans font-medium text-[15px] inline-flex items-center gap-2"
-                >
-                  <Radio className="w-4 h-4 text-[#30D158]" />
-                  Inspect Live Devnet Tx
-                </Link>
-              </div>
-
-              {/* Clean Minimal Tech Strip */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-[#6E6E73] font-mono">
-                <span>@solana/kit 8.6</span>
-                <span>·</span>
-                <span>@codama/dynamic-instructions</span>
-                <span>·</span>
-                <span>MIT Open Source</span>
-              </div>
+              <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+              <span>Solana Clear Signing CI · Live on Devnet</span>
             </motion.div>
 
-            {/* Right: 3D Tilting Apple Liquid Glass Signing Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 26, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 group/tilt"
+            <motion.h1
+              initial={{ opacity: 0, y: 22, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="font-serif text-[56px] sm:text-[80px] lg:text-[102px] leading-[0.95] tracking-[-0.03em] text-[#0A0A0D]"
             >
-              <TiltGlassCard
-                intensity={7}
-                glareColor={
-                  isHealthy ? 'rgba(255, 255, 255, 0.18)' : 'rgba(255, 69, 58, 0.18)'
-                }
-                className={`liquid-glass rounded-[32px] p-5 sm:p-6 space-y-4 transition-colors duration-300 ${
-                  !isHealthy ? 'border-[#FF453A]/55 animate-blindspot' : ''
-                }`}
+              <span className="block">
+                Verify <em className="italic font-normal">Every</em>
+              </span>
+              <span className="block mt-1">
+                <em className="italic font-normal">Solana</em> Signature
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="font-sans text-[15px] sm:text-[17px] text-[#141418]/85 max-w-xl mx-auto leading-relaxed font-medium"
+            >
+              From hidden slippage and decimal drift to legacy Stake layouts, IntentDiff verifies
+              that user intent, wire bytes, and Codama Clear Signing screens always match before a
+              pull request merges.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center justify-center gap-3 pt-2"
+            >
+              <Link
+                href="/studio"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0A0A0D] text-white font-sans text-sm font-semibold shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] hover:bg-[#1C1C22] transition-all hover:-translate-y-0.5"
               >
-                <BorderBeam tone={isHealthy ? 'titanium' : 'danger'} duration={isHealthy ? 11 : 6} />
-                {/* Card Top Bar: Status + Animated Segmented Pill Switcher */}
-                <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
-                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D1D1D6]">
-                    <Lock className="w-3.5 h-3.5 text-[#A1A1A6]" />
-                    <span>Clear Signing · sRFC 39</span>
-                  </div>
+                <span>Open Studio</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="#live-diff"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/75 backdrop-blur-md text-[#0A0A0D] border border-black/12 font-sans text-sm font-semibold hover:bg-white transition-all hover:-translate-y-0.5"
+              >
+                <span>Test Live Diff</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </motion.div>
 
-                  <div className="inline-flex p-1 rounded-full bg-black/50 border border-white/12 relative">
-                    {(['healthy', 'blindspot'] as const).map((mode) => {
-                      const active = heroMode === mode;
-                      return (
-                        <button
-                          key={mode}
-                          type="button"
-                          onClick={() => setHeroMode(mode)}
-                          className={`relative px-4 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
-                            active ? 'text-white' : 'text-[#A1A1A6] hover:text-white'
-                          }`}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="hero-card-mode-pill"
-                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                              className={`absolute inset-0 rounded-full border ${
-                                mode === 'healthy'
-                                  ? 'bg-white/[0.16] border-white/25'
-                                  : 'bg-[#FF453A]/25 border-[#FF453A]/55'
-                              }`}
-                            />
-                          )}
-                          <span className="relative z-10 flex items-center gap-1.5">
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                mode === 'healthy' ? 'bg-[#30D158]' : 'bg-[#FF453A]'
-                              }`}
-                            />
-                            {mode === 'healthy' ? 'Healthy PR' : 'Blind Spot PR'}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Animated Live Codama Signing Preview Well */}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={heroMode}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22 }}
-                    className="rounded-[24px] bg-black/55 border border-white/10 p-5 space-y-4 relative z-10"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#A1A1A6]">
-                        Swap Exact In · Hardware Preview
-                      </span>
-                      <span
-                        className={`font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${
-                          isHealthy
-                            ? 'border-[#30D158]/40 bg-[#30D158]/15 text-[#30D158]'
-                            : 'border-[#FF453A]/50 bg-[#FF453A]/15 text-[#FF453A]'
-                        }`}
-                      >
-                        {isHealthy ? 'PASS · EXIT 0' : 'BLIND SPOT · EXIT 1'}
-                      </span>
-                    </div>
-
-                    <p className="font-display font-semibold text-lg sm:text-[20px] text-white leading-snug break-words">
-                      {previewText}
-                    </p>
-
-                    {/* Apple Grouped Inset Comparison Rows */}
-                    <div className="rounded-2xl bg-black/55 border border-white/[0.08] divide-y divide-white/[0.07] text-[13px]">
-                      <div className="px-4 py-3 flex items-center justify-between">
-                        <span className="text-[#A1A1A6]">You Pay</span>
-                        <span className="font-mono font-medium text-white">100 USDC</span>
-                      </div>
-                      <div className="px-4 py-3 flex items-center justify-between">
-                        <span className="text-[#A1A1A6]">Min Receive (Signed Tx)</span>
-                        <span
-                          className={`font-mono font-semibold ${
-                            isHealthy ? 'text-[#30D158]' : 'text-[#FF453A]'
-                          }`}
-                        >
-                          {isHealthy ? '0.62 SOL' : '0.31 SOL (-50%)'}
-                        </span>
-                      </div>
-                      <div className="px-4 py-3 flex items-center justify-between">
-                        <span className="text-[#A1A1A6]">Shown on Clear Signing Screen</span>
-                        <span
-                          className={`font-mono font-medium ${
-                            isHealthy ? 'text-white' : 'text-[#FF453A]'
-                          }`}
-                        >
-                          {isHealthy ? '0.62 SOL' : 'Omitted (skip: always)'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {isHealthy ? (
-                      <div className="rounded-2xl bg-[#30D158]/12 border border-[#30D158]/30 px-4 py-3 flex items-center gap-2.5 text-xs text-[#B8F5C8]">
-                        <ShieldCheck className="w-4 h-4 text-[#30D158] shrink-0" />
-                        <span>All 5 mutation probes visibly updated the hardware screen.</span>
-                      </div>
-                    ) : (
-                      <div className="rounded-2xl bg-[#FF453A]/14 border border-[#FF453A]/45 px-4 py-3 flex items-start gap-2.5 text-xs text-[#FFD0CD]">
-                        <AlertOctagon className="w-4 h-4 text-[#FF453A] shrink-0 mt-0.5" />
-                        <span>
-                          {blindSpotFinding?.explanation ??
-                            'minAmountOut halved in signed bytes while the Clear Signing prompt stayed identical.'}
-                        </span>
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Bottom Card Action Row */}
-                <div className="flex items-center justify-between gap-3 pt-1 relative z-10">
-                  <Link
-                    href="/studio"
-                    className="flex-1 py-2.5 rounded-full bg-white/[0.08] border border-white/14 text-center text-xs font-medium text-white hover:bg-white/[0.14] transition-colors"
-                  >
-                    Inspect Full Diff
-                  </Link>
-                  <Link
-                    href="/studio?tab=lab"
-                    className="flex-1 py-2.5 rounded-full bg-white text-black text-center text-xs font-semibold hover:bg-white/90 transition-colors"
-                  >
-                    Mutate Live in Lab
-                  </Link>
-                </div>
-              </TiltGlassCard>
+            {/* Subtle Mood Toggle to Feel the Fluted Glass Shift */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="pt-4 flex items-center justify-center"
+            >
+              <div className="inline-flex p-1 rounded-full bg-black/15 backdrop-blur-md border border-black/10">
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('healthy')}
+                  className={`px-4 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer ${
+                    isHealthy
+                      ? 'bg-[#0A0A0D] text-white shadow'
+                      : 'text-[#141418]/80 hover:text-[#0A0A0D]'
+                  }`}
+                >
+                  Healthy PR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('blindspot')}
+                  className={`px-4 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer ${
+                    !isHealthy
+                      ? 'bg-[#0A0A0D] text-white shadow'
+                      : 'text-[#141418]/80 hover:text-[#0A0A0D]'
+                  }`}
+                >
+                  Blind Spot PR
+                </button>
+              </div>
             </motion.div>
           </div>
         </section>
 
-        {/* ON-CHAIN PROOF STRIP — Minimal Apple Metrics */}
-        <section id="live-proof" className="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-          <Reveal>
-            <div className="liquid-glass rounded-[32px] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-white/10">
-              <div className="space-y-1.5">
-                <div className="text-xs font-medium text-[#A1A1A6]">Devnet Anchor Program</div>
-                <div className="font-display font-semibold text-2xl text-white">Live On-Chain</div>
+        {/* STEPPED CURTAIN TRANSITION: FLUTED HERO -> PITCH BLACK (00:14-00:16) */}
+        <SteppedCurtain
+          topBg={isHealthy ? '#C7C3ED' : '#E77B4F'}
+          bottomBg="#060608"
+          barColor={isHealthy ? '#D3CFF4' : '#EE9168'}
+        />
+
+        {/* ================================================================
+            CHAPTER 2: PITCH-BLACK EDITORIAL STATEMENT WITH INLINE PILL (00:17-00:21)
+        ================================================================ */}
+        <section
+          id="statement"
+          className="relative bg-[#060608] text-white py-24 sm:py-36 px-4 sm:px-8 overflow-hidden"
+        >
+          {/* Subtle organic editorial curve line in background (video 00:18-00:21) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 600"
+            fill="none"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-25"
+          >
+            <path
+              d="M 140 80 C 380 260, 290 480, 560 560"
+              stroke="#3B82F6"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M 280 560 C 420 340, 620 260, 740 40"
+              stroke="#60A5FA"
+              strokeWidth="0.9"
+              strokeOpacity="0.6"
+            />
+          </svg>
+
+          <div className="relative z-10 max-w-6xl mx-auto space-y-20">
+            {/* Giant Centered Serif Statement with Inline Live Interactive Pill */}
+            <Reveal className="text-center">
+              <h2 className="font-serif text-[44px] sm:text-[68px] lg:text-[86px] leading-[1.06] tracking-[-0.025em] text-white">
+                <span className="block">A Clear</span>
+                <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 my-1">
+                  <span>Signing</span>
+                  {/* Inline Interactive Media Pill (video 00:19-00:20) */}
+                  <button
+                    type="button"
+                    onClick={() => setHeroMode(isHealthy ? 'blindspot' : 'healthy')}
+                    title="Click to toggle Healthy vs Blind Spot"
+                    className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border align-middle font-mono text-xs sm:text-sm transition-all cursor-pointer hover:scale-[1.03] ${
+                      isHealthy
+                        ? 'bg-[#0F1E16] border-[#30D158]/50 text-[#30D158] shadow-[0_0_30px_-8px_rgba(48,209,88,0.45)]'
+                        : 'bg-[#251011] border-[#FF453A]/60 text-[#FF453A] shadow-[0_0_30px_-8px_rgba(255,69,58,0.5)]'
+                    }`}
+                  >
+                    <Lock className="w-4 h-4 shrink-0" />
+                    <span>{isHealthy ? '0.62 SOL · PASS' : '0.31 SOL · HIDDEN'}</span>
+                  </button>
+                  <span>Path</span>
+                </span>
+                <span className="block italic font-normal text-white/90">Zero Blind Spots</span>
+              </h2>
+            </Reveal>
+
+            {/* Editorial Split Metadata + Prose Row */}
+            <Reveal
+              delay={0.1}
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-6 border-t border-white/10 items-start"
+            >
+              <div className="md:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-[#8E8E93]">
+                ABOUT INTENTDIFF
+              </div>
+              <div className="md:col-span-3 space-y-4">
+                <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#8E8E93]">
+                  DEVNET PROOF
+                </div>
                 <a
                   href={
                     devnet?.explorerUrl ??
@@ -353,327 +332,450 @@ export function LandingPage({ initialData }: LandingPageProps) {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-blue-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 group"
                 >
-                  {truncateAddress(
-                    devnet?.programId ?? 'A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7',
-                    6,
-                    6,
-                  )}
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-[#30D158]">
+                    <ShieldCheck className="w-4 h-4" />
+                  </span>
+                  <div className="text-left">
+                    <div className="font-mono text-xs text-white group-hover:text-[#30D158] transition-colors">
+                      {truncateAddress(
+                        devnet?.programId ?? 'A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7',
+                        6,
+                        5,
+                      )}
+                    </div>
+                    <div className="font-sans text-[11px] text-[#8E8E93]">
+                      Live Anchor Program · Devnet ↗
+                    </div>
+                  </div>
                 </a>
               </div>
-
-              <div className="space-y-1.5 lg:pl-6">
-                <div className="text-xs font-medium text-[#A1A1A6]">Verified Swap Proof</div>
-                <div className="font-display font-semibold text-2xl text-white">100 USDC → 0.62 SOL</div>
-                <Link
-                  href="/studio?tab=live"
-                  className="inline-flex items-center gap-1 text-xs text-blue-300 hover:text-white transition-colors"
-                >
-                  Audit live Devnet tx
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="md:col-span-6 space-y-4 font-sans text-sm sm:text-[15px] text-[#D1D1D6] leading-relaxed">
+                <p>
+                  Solana applications already test that transactions execute on-chain. Yet a single
+                  omitted Codama field or wrong decimal scale can make a hardware wallet screen lie
+                  to every user — while every unit test still passes.
+                </p>
+                <p className="text-[#8E8E93]">
+                  IntentDiff compares independent user expectations, compiled{' '}
+                  <code className="font-mono text-white">@solana/kit</code> unsigned wire bytes, and
+                  live <code className="font-mono text-white">@codama/dynamic-instructions</code>{' '}
+                  previews — then mutates critical fields one by one to catch blind spots at PR
+                  time.
+                </p>
               </div>
-
-              <div className="space-y-1.5 lg:pl-6">
-                <div className="text-xs font-medium text-[#A1A1A6]">Real-World Stake Guard</div>
-                <div className="font-display font-semibold text-2xl text-white">Clock Sysvar Catch</div>
-                <p className="text-xs text-[#A1A1A6]">Blocks legacy 5-account layout drift</p>
-              </div>
-
-              <div className="space-y-1.5 lg:pl-6">
-                <div className="text-xs font-medium text-[#A1A1A6]">Automated Verification</div>
-                <div className="font-display font-semibold text-2xl text-white">24 / 24 Passing</div>
-                <p className="text-xs text-[#A1A1A6]">+ 3 Rust Anchor unit tests</p>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* APPLE-STYLE VISUAL BENTO GRID (Mini UI Previews, Zero Icon-Box Slop) */}
-        <section id="capabilities" className="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2">
-              <div className="text-xs font-medium text-[#A1A1A6]">Architecture</div>
-              <h2 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.03em] text-liquid-chrome">
-                Four engines. Zero blind spots.
-              </h2>
-            </div>
-            <Link
-              href="/studio"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-300 hover:text-white transition-colors shrink-0"
-            >
-              Open Studio
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {/* Bento 1 — 7 cols with mini 3-layer flow visual */}
-            <Reveal delay={0.04} className="md:col-span-7 group/tilt">
-              <Link href="/studio?tab=inspector" className="block h-full">
-                <TiltGlassCard
-                  intensity={4}
-                  className="liquid-glass rounded-[32px] p-7 sm:p-8 h-full flex flex-col justify-between gap-7 hover:border-white/30 transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <h3 className="font-display font-semibold text-2xl sm:text-[28px] text-white tracking-[-0.025em]">
-                      Three-Layer Clear Signing Diff
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed max-w-lg">
-                      Compares User Intent, compiled unsigned Solana wire bytes, and live Codama
-                      sRFC 39 previews side-by-side so you immediately know whether drift came from
-                      the builder or the IDL.
-                    </p>
-                  </div>
-
-                  {/* Mini Visual UI Widget */}
-                  <div className="grid grid-cols-3 gap-2.5 font-mono text-xs">
-                    {[
-                      { step: '01', label: 'Intent', ok: true },
-                      { step: '02', label: 'Wire Bytes', ok: true },
-                      { step: '03', label: 'Screen', ok: true },
-                    ].map((layer) => (
-                      <div
-                        key={layer.step}
-                        className="rounded-2xl bg-black/50 border border-white/10 p-3.5 flex items-center justify-between"
-                      >
-                        <div>
-                          <div className="text-[10px] text-[#6E6E73]">{layer.step}</div>
-                          <div className="text-white font-medium mt-0.5">{layer.label}</div>
-                        </div>
-                        <CheckCircle2 className="w-4 h-4 text-[#30D158] shrink-0" />
-                      </div>
-                    ))}
-                  </div>
-                </TiltGlassCard>
-              </Link>
-            </Reveal>
-
-            {/* Bento 2 — 5 cols with mini iOS toggle visual */}
-            <Reveal delay={0.08} className="md:col-span-5 group/tilt">
-              <Link href="/studio?tab=lab" className="block h-full">
-                <TiltGlassCard
-                  intensity={4}
-                  glareColor="rgba(255, 69, 58, 0.14)"
-                  className="liquid-glass rounded-[32px] p-7 sm:p-8 h-full flex flex-col justify-between gap-7 hover:border-[#FF453A]/45 transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <h3 className="font-display font-semibold text-2xl sm:text-[28px] text-white tracking-[-0.025em]">
-                      Blind-Spot Mutation Lab
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed">
-                      Mutates <code className="font-mono text-white">minAmountOut</code> or injects{' '}
-                      <code className="font-mono text-[#FF453A]">skip: &quot;always&quot;</code>. If
-                      bytes change while the screen stays frozen, CI fails immediately.
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-black/55 border border-[#FF453A]/35 p-4 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-mono text-xs text-white font-medium">
-                        minAmountOut -50%
-                      </div>
-                      <div className="font-mono text-[11px] text-[#FF453A] mt-0.5">
-                        0.62 SOL → 0.31 SOL · Hidden
-                      </div>
-                    </div>
-                    <div className="w-11 h-6 rounded-full bg-[#FF453A]/35 border border-[#FF453A]/60 p-0.5 flex justify-end items-center shrink-0">
-                      <div className="w-4.5 h-4.5 rounded-full bg-white shadow" />
-                    </div>
-                  </div>
-                </TiltGlassCard>
-              </Link>
-            </Reveal>
-
-            {/* Bento 3 — 5 cols with mini 5→1 collapse visual */}
-            <Reveal delay={0.12} className="md:col-span-5 group/tilt">
-              <Link href="/studio?tab=srfc41" className="block h-full">
-                <TiltGlassCard
-                  intensity={4}
-                  className="liquid-glass rounded-[32px] p-7 sm:p-8 h-full flex flex-col justify-between gap-7 hover:border-white/30 transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <h3 className="font-display font-semibold text-2xl sm:text-[28px] text-white tracking-[-0.025em]">
-                      sRFC 41 Flow Collapse
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed">
-                      Strips ComputeBudget &amp; ATA scaffolding to collapse 5 raw instructions into
-                      1 clear net intent — halting on hidden approvals or drains.
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-black/50 border border-white/10 p-4 flex items-center justify-between font-mono text-xs">
-                    <span className="px-3 py-1.5 rounded-xl bg-white/[0.06] text-[#A1A1A6]">
-                      5 Raw IXs
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-[#6E6E73]" />
-                    <span className="px-3 py-1.5 rounded-xl bg-[#30D158]/15 border border-[#30D158]/35 text-[#30D158] font-medium">
-                      1 Net Intent
-                    </span>
-                  </div>
-                </TiltGlassCard>
-              </Link>
-            </Reveal>
-
-            {/* Bento 4 — 7 cols with mini live RPC pill */}
-            <Reveal delay={0.16} className="md:col-span-7 group/tilt">
-              <Link href="/studio?tab=live" className="block h-full">
-                <TiltGlassCard
-                  intensity={4}
-                  className="liquid-glass rounded-[32px] p-7 sm:p-8 h-full flex flex-col justify-between gap-7 hover:border-white/30 transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <h3 className="font-display font-semibold text-2xl sm:text-[28px] text-white tracking-[-0.025em]">
-                      Live Solana Devnet &amp; Mainnet Auditor
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed max-w-lg">
-                      Paste any real Base58 transaction signature. IntentDiff fetches raw wire bytes
-                      over JSON-RPC, guards unsafe Stake layouts &amp; v0 ALTs, and renders Codama
-                      live.
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-black/50 border border-white/10 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-[#30D158]" />
-                      <span className="text-white">4tiJr5Fntv…kJpuT6</span>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 text-[#30D158]">
-                      <Check className="w-3.5 h-3.5" />
-                      CLEAR SIGNED · DEVNET
-                    </span>
-                  </div>
-                </TiltGlassCard>
-              </Link>
             </Reveal>
           </div>
         </section>
 
-        {/* MACOS TAHOE LIQUID GLASS WINDOW — GITHUB CI GATE */}
-        <section id="ci-gate" className="max-w-5xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
-              <div className="text-xs font-medium text-[#A1A1A6]">GitHub Actions Gate</div>
-              <h2 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.03em] text-liquid-chrome">
-                Block blind-signing bugs before merge.
+        {/* ================================================================
+            CHAPTER 3: DEEP MIDNIGHT NAVY 3D PERSPECTIVE ENGINE DECK (00:22-00:29)
+        ================================================================ */}
+        <section
+          id="engines"
+          className="relative bg-[#07141E] text-white py-24 sm:py-36 px-4 sm:px-8 overflow-hidden"
+        >
+          {/* Ambient radial blue spotlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px] rounded-full bg-sky-500/12 blur-[140px]"
+          />
+
+          <div className="relative z-10 max-w-6xl mx-auto">
+            <Reveal className="text-center mb-16">
+              <h2 className="font-serif text-[46px] sm:text-[66px] lg:text-[78px] leading-[1.02] tracking-[-0.025em] text-white">
+                Our <em className="italic font-normal">Verification</em>
+                <span className="block">Engines</span>
               </h2>
-              <p className="text-sm sm:text-base text-[#A1A1A6] leading-relaxed">
-                Drop our composite Action into any Solana repository. Every pull request gets a
-                deterministic Clear Signing report and exit code.
-              </p>
+            </Reveal>
+
+            {/* 3D Perspective Curved Editorial Card Deck */}
+            <div
+              style={{ perspective: 1400 }}
+              className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch"
+            >
+              {ENGINE_CARDS.map((card, idx) => {
+                const isActive = activeCard === idx;
+                const offset = idx - activeCard;
+                const rotateY = Math.max(-14, Math.min(14, offset * -6));
+                const translateY = Math.abs(offset) * 14;
+
+                return (
+                  <motion.div
+                    key={card.num}
+                    onMouseEnter={() => setActiveCard(idx)}
+                    animate={{
+                      rotateY,
+                      y: translateY,
+                      scale: isActive ? 1.03 : 0.97,
+                    }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                    style={{ transformStyle: 'preserve-3d' }}
+                    className="h-full"
+                  >
+                    <Link
+                      href={`/studio?tab=${card.tab}`}
+                      className={`group h-full min-h-[290px] rounded-2xl p-6 flex flex-col justify-between border transition-colors ${
+                        isActive
+                          ? 'bg-[#0C1D2B]/95 border-white/25 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.85)]'
+                          : 'bg-[#091824]/80 border-white/[0.08] hover:border-white/20'
+                      }`}
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-xs text-[#8E9BA8]">• {card.num}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[#CBD5E1]">
+                            {card.tag}
+                          </span>
+                        </div>
+
+                        <h3 className="font-serif text-[28px] leading-[1.1] text-white tracking-[-0.015em]">
+                          {card.title}
+                        </h3>
+
+                        <p className="font-sans text-xs sm:text-[13px] text-[#9BB0C1] leading-relaxed">
+                          {card.desc}
+                        </p>
+                      </div>
+
+                      <div className="pt-5 mt-5 border-t border-white/[0.08] flex items-center justify-between font-sans text-xs font-medium text-white/85 group-hover:text-white">
+                        <span>Open in Studio</span>
+                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
+          </div>
+        </section>
 
-            {/* Authentic macOS Tahoe Window Chrome with 21st.dev BorderBeam */}
-            <div className="liquid-glass rounded-[28px] overflow-hidden relative">
-              <BorderBeam tone="titanium" duration={14} />
-              {/* macOS Window Titlebar */}
-              <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/10 bg-white/[0.03]">
-                <div className="flex items-center gap-2 z-10">
-                  <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]" />
-                  <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]" />
-                  <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]" />
-                </div>
+        {/* ================================================================
+            CHAPTER 4: PITCH-BLACK VERTICAL BARCODE-LINES METRICS (00:31-00:34)
+        ================================================================ */}
+        <section
+          id="metrics"
+          className="relative bg-[#060608] text-white py-24 sm:py-36 px-4 sm:px-8"
+        >
+          <div className="max-w-6xl mx-auto space-y-20">
+            {/* Top Editorial Row */}
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <h2 className="font-serif text-[54px] sm:text-[76px] lg:text-[92px] leading-[0.95] tracking-[-0.03em] text-white">
+                100% <em className="italic font-normal">Auditable</em>
+              </h2>
 
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs text-[#D1D1D6]">
-                    <Terminal className="w-3.5 h-3.5 text-[#A1A1A6]" />
-                    intentdiff-studio — PR #14 Verification
-                  </span>
-                </div>
+              <div className="max-w-sm space-y-4">
+                <p className="font-sans text-sm text-[#A1A1A6] leading-relaxed">
+                  Every byte verified locally, in GitHub Actions CI, and live against our deployed
+                  Solana Devnet Anchor program — with zero blind-signing guesswork.
+                </p>
+                <Link
+                  href="/studio?tab=live"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#0A0A0D] font-sans text-xs font-semibold hover:bg-white/90 transition-colors"
+                >
+                  <span>Inspect Live Devnet</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </Reveal>
 
-                <span className="z-10 font-mono text-[11px] px-3 py-1 rounded-full bg-[#FF453A]/18 border border-[#FF453A]/45 text-[#FF453A]">
-                  FAIL · EXIT 1
-                </span>
+            {/* 4 Rising Vertical Barcode-Line Metric Columns */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-end pt-6">
+              <BarcodeMetricColumn
+                value="24 / 24"
+                title="Core Conformance Tests"
+                subtitle="Swap, Stake & RPC wire decoders"
+                barHeightPx={96}
+                delay={0.04}
+              />
+              <BarcodeMetricColumn
+                value="5 / 5"
+                title="Mutation Blind-Spot Probes"
+                subtitle="Amount, recipient & extra signers"
+                barHeightPx={148}
+                delay={0.12}
+              />
+              <BarcodeMetricColumn
+                value="5 → 1"
+                title="sRFC 41 Flow Collapse"
+                subtitle="Scaffolding stripped, leakage halted"
+                barHeightPx={205}
+                delay={0.2}
+              />
+              <BarcodeMetricColumn
+                value="181 KB"
+                title="Live Devnet Anchor Binary"
+                subtitle="Verified CLEAR_SIGNED on-chain"
+                barHeightPx={270}
+                delay={0.28}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* STEPPED CURTAIN TRANSITION: PITCH BLACK -> GALLERY WHITE (00:35-00:36) */}
+        <SteppedCurtain topBg="#060608" bottomBg="#F7F7F9" barColor="#0A0A0D" />
+
+        {/* ================================================================
+            CHAPTER 5: CRISP GALLERY-WHITE LIVE DIFF & CI FINALE (00:37-00:39)
+        ================================================================ */}
+        <section
+          id="live-diff"
+          className="relative bg-[#F7F7F9] text-[#0A0A0D] py-24 sm:py-32 px-4 sm:px-8"
+        >
+          <div className="max-w-6xl mx-auto space-y-14">
+            {/* Editorial Header */}
+            <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="space-y-2">
+                <h2 className="font-serif text-[46px] sm:text-[64px] leading-[1.0] tracking-[-0.03em] text-[#0A0A0D]">
+                  Live <em className="italic font-normal">Clear Signing</em> Gate
+                </h2>
+                <p className="font-sans text-sm sm:text-base text-[#52525B] max-w-xl">
+                  Toggle between a healthy pull request and a blind-spot regression powered live by{' '}
+                  <code className="font-mono text-[#0A0A0D] font-medium">
+                    @codama/dynamic-instructions@1.0.0
+                  </code>
+                  .
+                </p>
               </div>
 
-              {/* Window Body */}
-              <div className="p-6 sm:p-8 bg-[#050507]/85 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-white font-display font-semibold text-lg">
-                    <ShieldAlert className="w-5 h-5 text-[#FF453A] shrink-0" />
-                    <span>Swap Blind-Spot Regression Detected</span>
+              {/* Clean Monochrome Mode Switcher */}
+              <div className="inline-flex p-1 rounded-xl bg-black/[0.06] border border-black/[0.08] self-start">
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('healthy')}
+                  className={`px-4 py-2 rounded-lg font-sans text-xs font-semibold transition-all cursor-pointer ${
+                    isHealthy ? 'bg-[#0A0A0D] text-white shadow' : 'text-[#52525B] hover:text-black'
+                  }`}
+                >
+                  Healthy PR (Exit 0)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('blindspot')}
+                  className={`px-4 py-2 rounded-lg font-sans text-xs font-semibold transition-all cursor-pointer ${
+                    !isHealthy ? 'bg-[#DC2626] text-white shadow' : 'text-[#52525B] hover:text-black'
+                  }`}
+                >
+                  Blind Spot PR (Exit 1)
+                </button>
+              </div>
+            </Reveal>
+
+            {/* Side-by-Side Live Preview + GitHub Actions Gate */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Left: Live Codama Preview Card */}
+              <div className="lg:col-span-6 rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.14)] flex flex-col justify-between gap-6">
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#52525B]">
+                      <Lock className="w-3.5 h-3.5" />
+                      Hardware Preview · sRFC 39
+                    </span>
+                    <span
+                      className={`font-mono text-xs font-semibold px-3 py-1 rounded-full ${
+                        isHealthy
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-red-50 text-red-700 border border-red-200'
+                      }`}
+                    >
+                      {isHealthy ? 'PASS · EXIT 0' : 'BLIND SPOT · EXIT 1'}
+                    </span>
                   </div>
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={heroMode}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="space-y-4"
+                    >
+                      <p className="font-serif text-2xl sm:text-3xl text-[#0A0A0D] leading-snug break-words">
+                        {previewText}
+                      </p>
+
+                      <div className="rounded-2xl bg-[#F7F7F9] border border-black/[0.07] divide-y divide-black/[0.06] text-xs font-mono">
+                        <div className="px-4 py-3 flex items-center justify-between">
+                          <span className="text-[#52525B]">User Intent</span>
+                          <span className="text-[#0A0A0D] font-semibold">100 USDC → min 0.62 SOL</span>
+                        </div>
+                        <div className="px-4 py-3 flex items-center justify-between">
+                          <span className="text-[#52525B]">Signed Tx Bytes</span>
+                          <span className={isHealthy ? 'text-emerald-700 font-semibold' : 'text-red-600 font-semibold'}>
+                            {isHealthy ? '0.62 SOL (620M lamports)' : '0.31 SOL (-50% mutated)'}
+                          </span>
+                        </div>
+                        <div className="px-4 py-3 flex items-center justify-between">
+                          <span className="text-[#52525B]">Wallet Display</span>
+                          <span className={isHealthy ? 'text-[#0A0A0D] font-semibold' : 'text-red-600 font-semibold'}>
+                            {isHealthy ? '0.62 SOL visible' : 'Omitted (skip: always)'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {isHealthy ? (
+                        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center gap-2.5 text-xs text-emerald-900">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>All 5 mutation probes visibly updated the Clear Signing prompt.</span>
+                        </div>
+                      ) : (
+                        <div className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 flex items-start gap-2.5 text-xs text-red-900">
+                          <AlertOctagon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                          <span>
+                            {blindSpotFinding?.explanation ??
+                              'minAmountOut halved in signed bytes while hardware prompt stayed identical.'}
+                          </span>
+                        </div>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
-                    href="/studio?tab=custom"
-                    className="liquid-btn-secondary rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5"
+                    href="/studio"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A0A0D] text-white font-sans text-xs font-semibold hover:bg-[#1E1E24] transition-colors"
                   >
-                    Open IDL &amp; PR Studio
+                    <span>Open Full Studio</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/studio?tab=lab"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F4F4F6] border border-black/10 text-[#0A0A0D] font-sans text-xs font-semibold hover:bg-black/[0.08] transition-colors"
+                  >
+                    <span>Mutate in Lab</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+              </div>
 
-                <div className="rounded-2xl border border-white/10 overflow-hidden font-mono text-xs sm:text-[13px]">
-                  <div className="grid grid-cols-3 bg-white/[0.04] px-4 py-3 text-[11px] uppercase tracking-wider text-[#A1A1A6]">
-                    <span>Layer</span>
-                    <span>Verdict</span>
-                    <span>Finding</span>
+              {/* Right: macOS Dark Terminal PR Gate Artifact */}
+              <div className="lg:col-span-6 rounded-3xl bg-[#0A0A0D] text-white overflow-hidden shadow-[0_28px_70px_-24px_rgba(0,0,0,0.45)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-white/[0.03]">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
+                      <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+                      <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A1A1A6]">
+                      <Terminal className="w-3.5 h-3.5" />
+                      GitHub Actions · intentdiff-gate
+                    </span>
+                    <span
+                      className={`font-mono text-[11px] px-2.5 py-0.5 rounded-full ${
+                        isHealthy
+                          ? 'bg-[#30D158]/15 text-[#30D158]'
+                          : 'bg-[#FF453A]/15 text-[#FF453A]'
+                      }`}
+                    >
+                      {isHealthy ? 'EXIT 0' : 'EXIT 1'}
+                    </span>
                   </div>
-                  <div className="divide-y divide-white/[0.07]">
-                    <div className="grid grid-cols-3 px-4 py-3.5">
-                      <span className="text-white">01 Message</span>
-                      <span className="text-[#30D158]">PASS</span>
-                      <span className="text-[#A1A1A6]">Compiled bytes valid</span>
+
+                  <div className="p-6 sm:p-7 font-mono text-xs space-y-4">
+                    <div className="text-[#A1A1A6]">$ npm run verify:signing -- --mutate</div>
+
+                    <div className="rounded-2xl border border-white/10 overflow-hidden">
+                      <div className="grid grid-cols-3 bg-white/[0.04] px-4 py-2.5 text-[11px] uppercase text-[#8E8E93]">
+                        <span>Layer</span>
+                        <span>Status</span>
+                        <span>Detail</span>
+                      </div>
+                      <div className="divide-y divide-white/[0.07]">
+                        <div className="grid grid-cols-3 px-4 py-3">
+                          <span>01 Message</span>
+                          <span className="text-[#30D158]">PASS</span>
+                          <span className="text-[#A1A1A6]">Wire bytes valid</span>
+                        </div>
+                        <div className="grid grid-cols-3 px-4 py-3">
+                          <span>02 Preview</span>
+                          <span className={isHealthy ? 'text-[#30D158]' : 'text-[#FF453A]'}>
+                            {isHealthy ? 'PASS' : 'FAIL'}
+                          </span>
+                          <span className={isHealthy ? 'text-[#A1A1A6]' : 'text-[#FFD0CD]'}>
+                            {isHealthy ? '0.62 SOL shown' : 'minAmountOut omitted'}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-3 px-4 py-3">
+                          <span>03 Mutate</span>
+                          <span className={isHealthy ? 'text-[#30D158]' : 'text-[#FF453A]'}>
+                            {isHealthy ? '5/5 VISIBLE' : 'BLIND_SPOT'}
+                          </span>
+                          <span className={isHealthy ? 'text-[#A1A1A6]' : 'text-[#FFD0CD]'}>
+                            {isHealthy ? 'Zero blind spots' : '0.62 → 0.31 invisible'}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="grid grid-cols-3 px-4 py-3.5">
-                      <span className="text-white">02 Preview</span>
-                      <span className="text-[#FF453A]">FAIL</span>
-                      <span className="text-[#FFD0CD]">minAmountOut omitted</span>
-                    </div>
-                    <div className="grid grid-cols-3 px-4 py-3.5 bg-[#FF453A]/[0.08]">
-                      <span className="text-white">03 Mutate</span>
-                      <span className="text-[#FF453A] font-semibold">BLIND_SPOT</span>
-                      <span className="text-[#FFD0CD]">0.62 → 0.31 SOL invisible</span>
+
+                    <div className="pt-2 text-[11px] text-[#8E8E93] space-y-1">
+                      <div>
+                        Devnet Program:{' '}
+                        <a
+                          href={
+                            devnet?.explorerUrl ??
+                            'https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet'
+                          }
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-white underline decoration-white/30 hover:decoration-white"
+                        >
+                          {truncateAddress(
+                            devnet?.programId ?? 'A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7',
+                            8,
+                            6,
+                          )}
+                        </a>
+                      </div>
+                      {devnet?.sampleSwapSignature && (
+                        <div>
+                          Live Swap Proof:{' '}
+                          <Link
+                            href="/studio?tab=live"
+                            className="text-[#30D158] underline decoration-[#30D158]/40 hover:decoration-[#30D158]"
+                          >
+                            {truncateAddress(devnet.sampleSwapSignature, 8, 6)} (CLEAR_SIGNED)
+                          </Link>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </Reveal>
-        </section>
 
-        {/* FINAL CTA */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-24 text-center">
-          <Reveal>
-            <div className="liquid-glass rounded-[36px] p-10 sm:p-16 space-y-5">
-              <h2 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.03em] text-liquid-chrome">
-                Verify every byte before your users sign.
-              </h2>
-              <p className="text-base text-[#A1A1A6] max-w-lg mx-auto leading-relaxed">
-                Zero wallet connection required. Inspect all 5 presets, run live mutations, or
-                audit Solana Devnet transactions in one click.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
-                <Link
-                  href="/studio"
-                  className="liquid-btn-primary rounded-full px-8 py-3.5 font-sans font-semibold text-[15px] inline-flex items-center gap-2"
-                >
-                  Launch App
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/studio?tab=lab"
-                  className="liquid-btn-secondary rounded-full px-6 py-3.5 font-sans font-medium text-[15px] inline-flex items-center gap-2"
-                >
-                  Try Mutation Lab
-                </Link>
+                <div className="px-6 py-4 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-xs">
+                  <span className="font-mono text-[#8E8E93]">MIT Open Source · @solana/kit</span>
+                  <Link
+                    href="/studio?tab=custom"
+                    className="font-sans font-medium text-white hover:text-[#30D158] transition-colors inline-flex items-center gap-1"
+                  >
+                    Test Custom IDL
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
 
-      {/* Minimal Apple Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-xl">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E6E73]">
-          <div className="flex items-center gap-2 text-[#A1A1A6]">
+      {/* Clean Minimal Editorial Footer */}
+      <footer className="bg-[#060608] text-[#8E8E93] border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-2.5 text-white">
             <span className="w-2 h-2 rounded-full bg-[#30D158]" />
-            <span>IntentDiff Studio · Solana Clear Signing Conformance</span>
+            <span className="font-display font-semibold">IntentDiff Studio</span>
+            <span className="text-[#8E8E93]">· Solana Clear Signing Conformance</span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6 font-sans">
             <Link href="/studio" className="hover:text-white transition-colors">
               Studio
+            </Link>
+            <Link href="/studio?tab=lab" className="hover:text-white transition-colors">
+              Mutation Lab
             </Link>
             <Link href="/studio?tab=live" className="hover:text-white transition-colors">
               Live Chain

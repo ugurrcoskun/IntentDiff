@@ -13,6 +13,7 @@
   --color-signal: #FF453A;
   --color-amber: #FF9F0A;
 
+  --font-serif: var(--font-serif-editorial), Georgia, Cambria, "Times New Roman", serif;
   --font-display: var(--font-outfit), -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
