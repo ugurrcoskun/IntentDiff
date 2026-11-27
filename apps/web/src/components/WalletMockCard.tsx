@@ -154,16 +154,18 @@ export function WalletMockCard({
               )}
             </div>
 
-            {/* Raw Codama Rendered Text */}
+            {/* Collapsible Raw Codama Rendered Text */}
             {preview.renderedText && (
-              <div className="rounded-xl px-3 py-2.5 border border-dashed border-white/12 bg-white/[0.02]">
-                <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#64748B] mb-1">
-                  RENDERED TEXT PAYLOAD ({preview.engine})
-                </div>
-                <div className="font-mono text-[11px] text-[#CBD5E1] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
+              <details className="rounded-xl border border-white/[0.08] bg-white/[0.02] group">
+                <summary className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B] hover:text-[#94A3B8] cursor-pointer list-none flex items-center justify-between">
+                  <span>Raw Codama Output</span>
+                  <span className="text-[9px] text-[#475569] group-open:hidden">Expand</span>
+                  <span className="text-[9px] text-[#475569] hidden group-open:inline">Hide</span>
+                </summary>
+                <div className="px-3 pb-2.5 pt-1 border-t border-white/[0.06] font-mono text-[11px] text-[#CBD5E1] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
                   {preview.renderedText}
                 </div>
-              </div>
+              </details>
             )}
           </>
         ) : (
