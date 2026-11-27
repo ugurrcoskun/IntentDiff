@@ -40,7 +40,7 @@ html,
 body {
   background-color: #04060A;
   color: #F5F7FA;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Spatial Obsidian + Optical Liquid Caustic Backdrop (Landing) */

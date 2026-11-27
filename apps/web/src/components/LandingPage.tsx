@@ -49,7 +49,7 @@ export function LandingPage({ initialData }: LandingPageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-liquid-canvas bg-grain relative overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-liquid-canvas bg-grain relative overflow-x-clip flex flex-col">
       {/* 60fps 3D Wireframe Geometric Prism + Floating Caustic Particles */}
       <CausticMeshCanvas />
 
@@ -63,24 +63,24 @@ export function LandingPage({ initialData }: LandingPageProps) {
         <div className="animate-orb-slow absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full bg-teal-400/9 blur-[140px]" />
       </div>
 
-      {/* Floating Apple Liquid Glass Capsule Navbar */}
+      {/* Fixed Floating Apple Liquid Glass Capsule Navbar */}
       <motion.header
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="sticky top-4 z-50 px-4 sm:px-6"
+        className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6"
       >
-        <div className="max-w-6xl mx-auto liquid-glass-nav rounded-full px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto liquid-glass-nav rounded-full px-5 sm:px-6 py-3.5 min-h-[72px] flex items-center justify-between gap-4">
           {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
-            <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center shrink-0 relative">
+          <Link href="/" className="flex items-center gap-3 min-w-0 group">
+            <div className="w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center shrink-0 relative">
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.9)] group-hover:scale-110 transition-transform" />
             </div>
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="font-display font-bold tracking-[-0.02em] text-base text-white">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="font-display font-bold tracking-[-0.02em] text-lg text-white">
                 IntentDiff
               </span>
-              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
+              <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
                 sRFC 39 · 41
               </span>
             </div>
@@ -89,63 +89,63 @@ export function LandingPage({ initialData }: LandingPageProps) {
           {/* Center Nav */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1 font-sans text-[13px] font-medium text-[#94A3B8]"
+            className="hidden md:flex items-center gap-1.5 font-sans text-sm font-medium text-[#CBD5E1]"
           >
             <a
               href="#capabilities"
-              className="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors"
             >
               Capabilities
             </a>
             <a
               href="#live-proof"
-              className="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors"
             >
               On-Chain Proof
             </a>
             <a
               href="#ci-gate"
-              className="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors"
             >
               CI Gate
             </a>
             <Link
               href="/studio?tab=live"
-              className="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors inline-flex items-center gap-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               Live Chain
             </Link>
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {devnet?.explorerUrl && (
               <a
                 href={devnet.explorerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-pill font-mono text-[11px] text-[#CBD5E1] hover:text-emerald-300 transition-colors"
+                className="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-full liquid-glass-pill font-mono text-xs text-[#CBD5E1] hover:text-emerald-300 transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>Devnet {truncateAddress(devnet.programId, 4, 4)}</span>
-                <ArrowUpRight className="w-3 h-3 opacity-70" />
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
               </a>
             )}
             <Link
               href="/studio"
-              className="liquid-btn-primary rounded-full px-4.5 py-2 font-sans font-semibold text-xs inline-flex items-center gap-1.5"
+              className="liquid-btn-primary rounded-full px-5 py-2.5 font-sans font-semibold text-sm inline-flex items-center gap-2"
             >
               Launch App
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </motion.header>
 
-      <main className="relative z-10 flex-1">
+      <main className="relative z-10 flex-1 pt-24 sm:pt-28">
         {/* HERO SECTION */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-18 sm:pb-28">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-18 sm:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left Copy */}
             <motion.div

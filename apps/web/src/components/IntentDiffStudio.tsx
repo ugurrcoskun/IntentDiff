@@ -159,28 +159,28 @@ export function IntentDiffStudio({
         <div className="animate-orb-reverse absolute top-10 -right-24 w-[440px] h-[440px] rounded-full bg-sky-500/10 blur-[140px]" />
       </div>
 
-      {/* Top Floating Liquid Glass Instrument Bar */}
-      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3.5">
-        <div className="max-w-[1440px] mx-auto liquid-glass-nav rounded-[22px] overflow-hidden">
-          <div className="px-3.5 sm:px-5 h-15 flex items-center justify-between gap-3">
+      {/* Fixed Floating Liquid Glass Instrument Bar */}
+      <header className="fixed top-4 inset-x-0 z-40 px-3 sm:px-6">
+        <div className="max-w-[1440px] mx-auto liquid-glass-nav rounded-[26px] overflow-hidden">
+          <div className="px-5 sm:px-6 py-3.5 min-h-[72px] flex items-center justify-between gap-4">
             {/* Brand Emblem + Back to Landing */}
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-3 min-w-0">
               <Link
                 href="/"
                 title="Back to Landing Page"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-pill font-sans text-xs font-medium text-[#94A3B8] hover:text-white transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-pill font-sans text-xs font-medium text-[#CBD5E1] hover:text-white transition-colors shrink-0"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Home</span>
               </Link>
-              <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center shrink-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
               </div>
               <div className="flex items-center gap-2 min-w-0">
-                <span className="font-display font-bold tracking-[-0.02em] text-base text-white truncate">
+                <span className="font-display font-bold tracking-[-0.02em] text-lg text-white truncate">
                   IntentDiff
                 </span>
-                <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">
+                <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">
                   Studio
                 </span>
               </div>
@@ -189,7 +189,7 @@ export function IntentDiffStudio({
             {/* Desktop Spring-Animated Liquid Glass Mode Pills */}
             <nav
               aria-label="Studio Views"
-              className="hidden lg:flex items-center p-1 rounded-full bg-black/45 border border-white/10"
+              className="hidden lg:flex items-center p-1.5 rounded-full bg-black/45 border border-white/10"
             >
               {NAV_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -200,7 +200,7 @@ export function IntentDiffStudio({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => handleTabClick(tab.id)}
-                    className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
+                    className={`relative flex items-center gap-2 px-4 py-2 rounded-full font-sans text-[13px] font-medium transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
                     }`}
                   >
@@ -208,10 +208,10 @@ export function IntentDiffStudio({
                       <motion.span
                         layoutId="studio-active-tab"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-white/[0.13] border border-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                        className="absolute inset-0 rounded-full bg-white/[0.14] border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
                       />
                     )}
-                    <Icon className="w-3.5 h-3.5 relative z-10" />
+                    <Icon className="w-4 h-4 relative z-10" />
                     <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
@@ -219,17 +219,17 @@ export function IntentDiffStudio({
             </nav>
 
             {/* Right Telemetry: Devnet Contract Pill + Refresh */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               {devnet && (
-                <div className="hidden md:flex items-center rounded-full liquid-glass-pill px-3.5 py-1.5 gap-2 font-mono text-[11px]">
+                <div className="hidden md:flex items-center rounded-full liquid-glass-pill px-4 py-2 gap-2 font-mono text-xs">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${
+                    className={`w-2 h-2 rounded-full ${
                       devnet.deployed
                         ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
                         : 'bg-amber-400'
                     }`}
                   />
-                  <span className="text-[#94A3B8] uppercase text-[10px]">
+                  <span className="text-[#94A3B8] uppercase text-[11px]">
                     {devnet.deployed ? devnet.network : 'Local'}
                   </span>
                   <span className="text-white" title={devnet.programId}>
@@ -239,7 +239,7 @@ export function IntentDiffStudio({
                     type="button"
                     onClick={() => void handleCopyProgram()}
                     aria-label="Copy program address"
-                    className="text-[#64748B] hover:text-white cursor-pointer transition-colors"
+                    className="text-[#94A3B8] hover:text-white cursor-pointer transition-colors"
                   >
                     {copiedProgram ? (
                       <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -253,7 +253,7 @@ export function IntentDiffStudio({
                       target="_blank"
                       rel="noreferrer"
                       aria-label="View Program on Solana Explorer"
-                      className="text-[#64748B] hover:text-emerald-300 transition-colors"
+                      className="text-[#94A3B8] hover:text-emerald-300 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -266,7 +266,7 @@ export function IntentDiffStudio({
                 onClick={() => void fetchPresets()}
                 disabled={loading}
                 aria-label="Re-run live verification engine"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass-pill hover:border-white/30 font-sans text-xs font-medium text-[#CBD5E1] hover:text-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full liquid-glass-pill hover:border-white/30 font-sans text-xs font-medium text-[#E2E8F0] hover:text-white cursor-pointer transition-colors"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                 <span className="hidden sm:inline">Re-run</span>
@@ -302,7 +302,7 @@ export function IntentDiffStudio({
       </header>
 
       {/* Main Content Stage */}
-      <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
+      <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-36 lg:pt-28 pb-8">
         {error && (
           <div className="mb-6 rounded-2xl border border-red-400/50 bg-red-500/10 p-4 font-mono text-xs text-red-200 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
