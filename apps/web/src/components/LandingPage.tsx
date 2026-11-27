@@ -14,11 +14,11 @@ import {
   ShieldAlert,
   ShieldCheck,
   Terminal,
-  Wifi,
 } from 'lucide-react';
 import type { PresetsApiResponse } from '@/lib/types';
 import { truncateAddress } from '@/lib/format';
 import { Reveal, TiltGlassCard } from './LiquidMotion';
+import { SilkShaderBackground } from './SilkShaderBackground';
 
 interface LandingPageProps {
   initialData: PresetsApiResponse | null;
@@ -45,16 +45,9 @@ export function LandingPage({ initialData }: LandingPageProps) {
   const isHealthy = heroMode === 'healthy';
 
   return (
-    <div className="min-h-screen bg-liquid-canvas bg-grain relative overflow-x-clip flex flex-col">
-      {/* Subtle Apple Wallpaper Aurora Ribbons */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden z-0"
-      >
-        <div className="animate-orb-slow absolute -top-40 left-1/4 w-[620px] h-[420px] rounded-full bg-blue-500/14 blur-[150px]" />
-        <div className="animate-orb-reverse absolute top-24 -right-24 w-[480px] h-[480px] rounded-full bg-violet-400/10 blur-[150px]" />
-        <div className="animate-orb-slow absolute bottom-0 left-1/3 w-[520px] h-[360px] rounded-full bg-sky-400/8 blur-[150px]" />
-      </div>
+    <div className="min-h-screen bg-[#020306] bg-grain relative overflow-x-clip flex flex-col">
+      {/* 21st.dev-Style GPU WebGL Liquid Silk Shader Background */}
+      <SilkShaderBackground />
 
       {/* Fixed Floating Apple Liquid Glass Capsule Navbar */}
       <motion.header
@@ -191,215 +184,156 @@ export function LandingPage({ initialData }: LandingPageProps) {
               </div>
             </motion.div>
 
-            {/* Right: Authentic 3D Tilting iPhone Titanium Mockup with Dynamic Island */}
+            {/* Right: 3D Tilting Apple Liquid Glass Signing Card */}
             <motion.div
               initial={{ opacity: 0, y: 26, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 flex flex-col items-center gap-5"
+              className="lg:col-span-6 group/tilt"
             >
-              {/* iOS Segmented Control Above iPhone */}
-              <div className="inline-flex p-1 rounded-full liquid-glass-pill relative">
-                {(['healthy', 'blindspot'] as const).map((mode) => {
-                  const active = heroMode === mode;
-                  return (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setHeroMode(mode)}
-                      className={`relative px-5 py-2 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
-                        active ? 'text-white' : 'text-[#A1A1A6] hover:text-white'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="iphone-mode-pill"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className={`absolute inset-0 rounded-full border ${
-                            mode === 'healthy'
-                              ? 'bg-white/[0.16] border-white/25'
-                              : 'bg-[#FF453A]/25 border-[#FF453A]/50'
+              <TiltGlassCard
+                intensity={7}
+                glareColor={
+                  isHealthy ? 'rgba(255, 255, 255, 0.18)' : 'rgba(255, 69, 58, 0.18)'
+                }
+                className={`liquid-glass rounded-[32px] p-5 sm:p-6 space-y-4 transition-colors duration-300 ${
+                  !isHealthy ? 'border-[#FF453A]/55 animate-blindspot' : ''
+                }`}
+              >
+                {/* Card Top Bar: Status + Animated Segmented Pill Switcher */}
+                <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D1D1D6]">
+                    <Lock className="w-3.5 h-3.5 text-[#A1A1A6]" />
+                    <span>Clear Signing · sRFC 39</span>
+                  </div>
+
+                  <div className="inline-flex p-1 rounded-full bg-black/50 border border-white/12 relative">
+                    {(['healthy', 'blindspot'] as const).map((mode) => {
+                      const active = heroMode === mode;
+                      return (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => setHeroMode(mode)}
+                          className={`relative px-4 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
+                            active ? 'text-white' : 'text-[#A1A1A6] hover:text-white'
                           }`}
-                        />
-                      )}
-                      <span className="relative z-10 flex items-center gap-2">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            mode === 'healthy' ? 'bg-[#30D158]' : 'bg-[#FF453A]'
-                          }`}
-                        />
-                        {mode === 'healthy' ? 'Healthy PR' : 'Blind Spot PR'}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="hero-card-mode-pill"
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className={`absolute inset-0 rounded-full border ${
+                                mode === 'healthy'
+                                  ? 'bg-white/[0.16] border-white/25'
+                                  : 'bg-[#FF453A]/25 border-[#FF453A]/55'
+                              }`}
+                            />
+                          )}
+                          <span className="relative z-10 flex items-center gap-1.5">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                mode === 'healthy' ? 'bg-[#30D158]' : 'bg-[#FF453A]'
+                              }`}
+                            />
+                            {mode === 'healthy' ? 'Healthy PR' : 'Blind Spot PR'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Animated Live Codama Signing Preview Well */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={heroMode}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="rounded-[24px] bg-black/55 border border-white/10 p-5 space-y-4 relative z-10"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-[#A1A1A6]">
+                        Swap Exact In · Hardware Preview
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* 3D Tilt iPhone 16 Pro Titanium Bezel */}
-              <div className="w-full max-w-[390px] group/tilt">
-                <TiltGlassCard
-                  intensity={7}
-                  glareColor={
-                    isHealthy ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 69, 58, 0.18)'
-                  }
-                  className="iphone-titanium-frame rounded-[50px] p-[10px] relative"
-                >
-                  {/* Physical Side Titanium Buttons */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute -left-[3px] top-28 w-[3px] h-10 rounded-l bg-white/25"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute -left-[3px] top-42 w-[3px] h-10 rounded-l bg-white/25"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute -right-[3px] top-36 w-[3px] h-16 rounded-r bg-white/25"
-                  />
-
-                  {/* iPhone OLED Inner Screen */}
-                  <div className="rounded-[40px] bg-[#060609] overflow-hidden relative border border-white/[0.08] flex flex-col">
-                    {/* Ambient Wallpaper Glow Inside Phone */}
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute -top-16 inset-x-0 h-56 blur-3xl transition-colors duration-500 ${
-                        isHealthy ? 'bg-blue-500/22' : 'bg-[#FF453A]/22'
-                      }`}
-                    />
-
-                    {/* iOS Status Bar + Morphing Dynamic Island */}
-                    <div className="relative z-10 px-6 pt-3.5 pb-2 flex items-center justify-between text-[11px] font-semibold text-white">
-                      <span>9:41</span>
-                      <motion.div
-                        layout
-                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                        className={`px-3.5 py-1 rounded-full bg-black border flex items-center gap-1.5 text-[10px] font-medium ${
+                      <span
+                        className={`font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${
                           isHealthy
-                            ? 'border-white/15 text-[#30D158]'
-                            : 'border-[#FF453A]/55 text-[#FF453A]'
+                            ? 'border-[#30D158]/40 bg-[#30D158]/15 text-[#30D158]'
+                            : 'border-[#FF453A]/50 bg-[#FF453A]/15 text-[#FF453A]'
                         }`}
                       >
+                        {isHealthy ? 'PASS · EXIT 0' : 'BLIND SPOT · EXIT 1'}
+                      </span>
+                    </div>
+
+                    <p className="font-display font-semibold text-lg sm:text-[20px] text-white leading-snug break-words">
+                      {previewText}
+                    </p>
+
+                    {/* Apple Grouped Inset Comparison Rows */}
+                    <div className="rounded-2xl bg-black/55 border border-white/[0.08] divide-y divide-white/[0.07] text-[13px]">
+                      <div className="px-4 py-3 flex items-center justify-between">
+                        <span className="text-[#A1A1A6]">You Pay</span>
+                        <span className="font-mono font-medium text-white">100 USDC</span>
+                      </div>
+                      <div className="px-4 py-3 flex items-center justify-between">
+                        <span className="text-[#A1A1A6]">Min Receive (Signed Tx)</span>
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isHealthy ? 'bg-[#30D158]' : 'bg-[#FF453A] animate-pulse'
+                          className={`font-mono font-semibold ${
+                            isHealthy ? 'text-[#30D158]' : 'text-[#FF453A]'
                           }`}
-                        />
-                        <span>{isHealthy ? 'Verified' : 'Blind Spot'}</span>
-                      </motion.div>
-                      <div className="flex items-center gap-1.5 text-white/85">
-                        <Wifi className="w-3.5 h-3.5" />
-                        <div className="w-5 h-2.5 rounded-[3px] border border-white/60 p-[1.5px] flex items-center">
-                          <div className="w-full h-full bg-white rounded-[1px]" />
-                        </div>
+                        >
+                          {isHealthy ? '0.62 SOL' : '0.31 SOL (-50%)'}
+                        </span>
+                      </div>
+                      <div className="px-4 py-3 flex items-center justify-between">
+                        <span className="text-[#A1A1A6]">Shown on Clear Signing Screen</span>
+                        <span
+                          className={`font-mono font-medium ${
+                            isHealthy ? 'text-white' : 'text-[#FF453A]'
+                          }`}
+                        >
+                          {isHealthy ? '0.62 SOL' : 'Omitted (skip: always)'}
+                        </span>
                       </div>
                     </div>
 
-                    {/* iOS 26 Liquid Glass Signing Sheet */}
-                    <div className="relative z-10 p-4 pt-3 space-y-3.5">
-                      <div className="flex items-center justify-between px-1">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#A1A1A6]">
-                          <Lock className="w-3 h-3" />
-                          Clear Signing · sRFC 39
-                        </span>
-                        <span
-                          className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border ${
-                            isHealthy
-                              ? 'border-[#30D158]/40 bg-[#30D158]/15 text-[#30D158]'
-                              : 'border-[#FF453A]/50 bg-[#FF453A]/15 text-[#FF453A]'
-                          }`}
-                        >
-                          {isHealthy ? 'EXIT 0' : 'EXIT 1'}
+                    {isHealthy ? (
+                      <div className="rounded-2xl bg-[#30D158]/12 border border-[#30D158]/30 px-4 py-3 flex items-center gap-2.5 text-xs text-[#B8F5C8]">
+                        <ShieldCheck className="w-4 h-4 text-[#30D158] shrink-0" />
+                        <span>All 5 mutation probes visibly updated the hardware screen.</span>
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl bg-[#FF453A]/14 border border-[#FF453A]/45 px-4 py-3 flex items-start gap-2.5 text-xs text-[#FFD0CD]">
+                        <AlertOctagon className="w-4 h-4 text-[#FF453A] shrink-0 mt-0.5" />
+                        <span>
+                          {blindSpotFinding?.explanation ??
+                            'minAmountOut halved in signed bytes while the Clear Signing prompt stayed identical.'}
                         </span>
                       </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
 
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={heroMode}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.22 }}
-                          className="liquid-glass rounded-[26px] p-4 space-y-3.5"
-                        >
-                          <div>
-                            <div className="text-[11px] font-medium text-[#A1A1A6] mb-1">
-                              Swap Exact In
-                            </div>
-                            <p className="font-display font-semibold text-[16px] text-white leading-snug break-words">
-                              {previewText}
-                            </p>
-                          </div>
-
-                          {/* iOS Grouped Inset Rows */}
-                          <div className="rounded-2xl bg-black/50 border border-white/[0.08] divide-y divide-white/[0.07] text-xs">
-                            <div className="px-3.5 py-2.5 flex items-center justify-between">
-                              <span className="text-[#A1A1A6]">You Pay</span>
-                              <span className="font-mono font-medium text-white">100 USDC</span>
-                            </div>
-                            <div className="px-3.5 py-2.5 flex items-center justify-between">
-                              <span className="text-[#A1A1A6]">Min Receive (Tx)</span>
-                              <span
-                                className={`font-mono font-semibold ${
-                                  isHealthy ? 'text-[#30D158]' : 'text-[#FF453A]'
-                                }`}
-                              >
-                                {isHealthy ? '0.62 SOL' : '0.31 SOL (-50%)'}
-                              </span>
-                            </div>
-                            <div className="px-3.5 py-2.5 flex items-center justify-between">
-                              <span className="text-[#A1A1A6]">Shown on Screen</span>
-                              <span
-                                className={`font-mono font-medium ${
-                                  isHealthy ? 'text-white' : 'text-[#FF453A]'
-                                }`}
-                              >
-                                {isHealthy ? '0.62 SOL' : 'Omitted'}
-                              </span>
-                            </div>
-                          </div>
-
-                          {isHealthy ? (
-                            <div className="rounded-xl bg-[#30D158]/12 border border-[#30D158]/30 px-3 py-2 flex items-center gap-2 text-[11px] text-[#B8F5C8]">
-                              <ShieldCheck className="w-4 h-4 text-[#30D158] shrink-0" />
-                              <span>5/5 mutation probes visible on screen.</span>
-                            </div>
-                          ) : (
-                            <div className="rounded-xl bg-[#FF453A]/14 border border-[#FF453A]/45 px-3 py-2 flex items-start gap-2 text-[11px] text-[#FFD0CD]">
-                              <AlertOctagon className="w-4 h-4 text-[#FF453A] shrink-0 mt-0.5" />
-                              <span>
-                                {blindSpotFinding?.explanation ??
-                                  'minAmountOut halved in signed bytes while hardware prompt stayed identical.'}
-                              </span>
-                            </div>
-                          )}
-                        </motion.div>
-                      </AnimatePresence>
-
-                      {/* iOS Liquid Glass Bottom Action Bar */}
-                      <div className="grid grid-cols-2 gap-2.5 pt-0.5">
-                        <Link
-                          href="/studio"
-                          className="py-2.5 rounded-full bg-white/[0.08] border border-white/14 text-center text-xs font-medium text-white hover:bg-white/[0.14] transition-colors"
-                        >
-                          Inspect Diff
-                        </Link>
-                        <Link
-                          href="/studio?tab=lab"
-                          className="py-2.5 rounded-full bg-white text-black text-center text-xs font-semibold hover:bg-white/90 transition-colors"
-                        >
-                          Mutate Live
-                        </Link>
-                      </div>
-
-                      {/* iPhone Home Indicator */}
-                      <div className="flex justify-center pt-1 pb-0.5">
-                        <div className="w-28 h-1 rounded-full bg-white/30" />
-                      </div>
-                    </div>
-                  </div>
-                </TiltGlassCard>
-              </div>
+                {/* Bottom Card Action Row */}
+                <div className="flex items-center justify-between gap-3 pt-1 relative z-10">
+                  <Link
+                    href="/studio"
+                    className="flex-1 py-2.5 rounded-full bg-white/[0.08] border border-white/14 text-center text-xs font-medium text-white hover:bg-white/[0.14] transition-colors"
+                  >
+                    Inspect Full Diff
+                  </Link>
+                  <Link
+                    href="/studio?tab=lab"
+                    className="flex-1 py-2.5 rounded-full bg-white text-black text-center text-xs font-semibold hover:bg-white/90 transition-colors"
+                  >
+                    Mutate Live in Lab
+                  </Link>
+                </div>
+              </TiltGlassCard>
             </motion.div>
           </div>
         </section>
