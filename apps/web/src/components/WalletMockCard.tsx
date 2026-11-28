@@ -63,8 +63,8 @@ export function WalletMockCard({
     <div
       className={`relative apple-glass-light rounded-[30px] border ${borderTone} transition-all duration-300 flex flex-col justify-between overflow-hidden`}
     >
-      {/* Apple iOS Light Header with Dark Dynamic Island Status Pill */}
-      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-black/[0.06] bg-white/60">
+      {/* Apple iOS Soft Mist Header with Dark Dynamic Island Status Pill */}
+      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-black/[0.07] bg-white/35">
         <div className="flex items-center gap-2 min-w-0">
           <Lock className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
           <span className="font-sans text-xs font-medium text-[#3F3F46] truncate">
@@ -87,7 +87,7 @@ export function WalletMockCard({
       </div>
 
       {/* Crisp iOS Wallet Viewport */}
-      <div className={`${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4 bg-white/40`}>
+      <div className={`${compact ? 'p-4' : 'p-5'} flex-1 flex flex-col gap-4 bg-white/20`}>
         {preview ? (
           <>
             <div className="space-y-1">
@@ -179,8 +179,8 @@ export function WalletMockCard({
         )}
       </div>
 
-      {/* Apple iOS Light Confirmation Bar */}
-      <div className="px-5 py-3.5 border-t border-black/[0.06] bg-white/70">
+      {/* Apple iOS Soft Confirmation Bar */}
+      <div className="px-5 py-3.5 border-t border-black/[0.07] bg-white/35">
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
