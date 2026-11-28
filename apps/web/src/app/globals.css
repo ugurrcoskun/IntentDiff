@@ -17,6 +17,16 @@
   --font-display: var(--font-outfit), -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Elevated projector- & Retina-friendly type scale (no cramped 10-12px micro text) */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
 }
 
 :root {
@@ -107,12 +117,12 @@ body {
   border-color: rgba(15, 15, 22, 0.24);
 }
 
-/* Apple macOS Tahoe Dark Titanium Studio Canvas */
+/* Apple macOS Tahoe Dark Titanium Studio Canvas with subtle Landing Page lavender/amber aura */
 .bg-studio-canvas {
-  background-color: #050507;
+  background-color: #08080C;
   background-image:
-    radial-gradient(ellipse 68% 36% at 22% -6%, rgba(147, 197, 253, 0.09), transparent 58%),
-    radial-gradient(ellipse 56% 34% at 82% -2%, rgba(196, 181, 253, 0.075), transparent 54%);
+    radial-gradient(ellipse 68% 36% at 18% -6%, rgba(139, 128, 224, 0.14), transparent 58%),
+    radial-gradient(ellipse 56% 34% at 84% -2%, rgba(226, 118, 72, 0.11), transparent 54%);
 }
 
 /* Subtle Optical Film Grain */

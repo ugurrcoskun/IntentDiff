@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import './globals.css';
+import { LanguageProvider } from '@/lib/i18n';
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -87,7 +88,7 @@ export default function RootLayout({
             </filter>
           </defs>
         </svg>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -157,16 +157,16 @@ export function BarcodeMetricColumn({
       transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-col justify-end h-full"
     >
-      <div className="mb-4 space-y-1">
-        <div className="font-serif text-3xl sm:text-[42px] leading-none text-white tracking-[-0.025em]">
+      <div className="mb-4 space-y-1.5">
+        <div className="font-serif text-4xl sm:text-5xl leading-none text-white tracking-[-0.025em]">
           {numericTarget !== undefined ? (
             <CountUpNumber target={numericTarget} suffix={suffix} />
           ) : (
             staticValue
           )}
         </div>
-        <div className="font-sans text-[13px] font-medium text-white/95 pt-1">{title}</div>
-        <div className="font-sans text-xs text-[#8E8E93]">{subtitle}</div>
+        <div className="font-sans text-base font-semibold text-white pt-1">{title}</div>
+        <div className="font-sans text-sm text-[#A1A1A6]">{subtitle}</div>
       </div>
 
       {/* Vertical barcode lines rising with subtle left-to-right staggered sweep */}

@@ -14,3 +14,9 @@ apps/web/next-env.d.ts
 programs/intentdiff-swap/target/
 programs/intentdiff-swap/.anchor/
 .vercel
+# Personal local scratch notes (keep out of public repo)
+3-proje.md
+INTENTDIFF-MASTER-PLAN.md
+UYGULAMA-PLANI.md
+baskasina-fikirler.md
+clear-signing-ci.md
