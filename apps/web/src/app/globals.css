@@ -54,6 +54,69 @@ body {
   overflow-x: clip;
 }
 
+/* Apple macOS Tahoe Soft Mist / Muted Editorial Studio Canvas (Zero Glare) */
+.bg-studio-light {
+  background-color: #DCDCE6;
+  background-image:
+    radial-gradient(ellipse 72% 45% at 12% -4%, rgba(118, 108, 212, 0.26), transparent 60%),
+    radial-gradient(ellipse 62% 40% at 88% 0%, rgba(217, 119, 87, 0.2), transparent 58%),
+    radial-gradient(ellipse 55% 42% at 50% 102%, rgba(99, 132, 205, 0.18), transparent 65%);
+}
+
+/* Soft Frosted Apple Liquid Glass Surface (Toned-Down Mist, Never Blinding White) */
+.apple-glass-light {
+  background: linear-gradient(
+    160deg,
+    rgba(244, 244, 249, 0.78) 0%,
+    rgba(232, 232, 241, 0.64) 100%
+  );
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(15, 15, 22, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 20px 48px -24px rgba(15, 23, 42, 0.2),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Soft Recessed iOS Grouped Inset Well */
+.apple-well-light {
+  background: rgba(15, 15, 22, 0.055);
+  border: 1px solid rgba(15, 15, 22, 0.08);
+}
+
+/* Signature Editorial Ink-Black Pill CTA */
+.apple-btn-ink {
+  background: #111116;
+  color: #F5F5F7;
+  border: 1px solid rgba(17, 17, 22, 0.92);
+  box-shadow: 0 12px 28px -12px rgba(15, 15, 22, 0.45);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apple-btn-ink:hover {
+  transform: translateY(-1px);
+  background: #23232B;
+  box-shadow: 0 16px 34px -12px rgba(15, 15, 22, 0.55);
+}
+
+/* Soft Frosted Secondary Glass Pill */
+.apple-btn-light {
+  background: rgba(242, 242, 248, 0.74);
+  color: #111116;
+  border: 1px solid rgba(15, 15, 22, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 6px 18px -10px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.apple-btn-light:hover {
+  transform: translateY(-1px);
+  background: rgba(248, 248, 252, 0.92);
+  border-color: rgba(15, 15, 22, 0.24);
+}
+
 /* Apple macOS Tahoe Dark Titanium Studio Canvas with subtle Landing Page lavender/amber aura */
 .bg-studio-canvas {
   background-color: #08080C;
