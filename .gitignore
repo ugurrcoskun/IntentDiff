@@ -6,17 +6,10 @@ dist/
 apps/web/.next/
 apps/web/out/
 apps/web/next-env.d.ts
+packages/core/dist/
 *.tsbuildinfo
 .env
 .env.local
-.vercel/
 .DS_Store
 programs/intentdiff-swap/target/
 programs/intentdiff-swap/.anchor/
-.vercel
-# Personal local scratch notes (keep out of public repo)
-3-proje.md
-INTENTDIFF-MASTER-PLAN.md
-UYGULAMA-PLANI.md
-baskasina-fikirler.md
-clear-signing-ci.md
