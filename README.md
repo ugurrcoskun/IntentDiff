@@ -8,11 +8,11 @@ Solana Clear Signing CI · TypeScript · `@solana/kit` · Codama `sRFC 39` / `sR
 
 ![IntentDiff Landing Page — Fluted Glass Editorial Hero with TR/EN Switcher](artifacts/screenshots/01-landing-hero.png)
 
-![Signing Inspector — 3-Layer Clear Signing Diff & Hardware Wallet Preview](artifacts/screenshots/02-signing-inspector.png)
+![Signing Inspector — Soft-Mist Apple Liquid Glass & sRFC 39 Hardware Preview](artifacts/screenshots/02-studio-inspector.png)
 
-![Mutation Lab — Live Blind-Spot Detection with iOS Fault Toggles](artifacts/screenshots/03-mutation-lab.png)
+![Mutation Lab — Live Blind-Spot Detection with iOS Fault Toggles](artifacts/screenshots/03-studio-mutation-lab.png)
 
-[Mobile Inspector](artifacts/screenshots/04-mobile-inspector.png)
+[Mobile Inspector](artifacts/screenshots/04-studio-mobile.png)
 
 ## Run the Studio
 
