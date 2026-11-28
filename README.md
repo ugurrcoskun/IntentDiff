@@ -6,7 +6,9 @@ Solana Clear Signing CI · TypeScript · `@solana/kit` · Codama `sRFC 39` / `sR
 
 **Live App:** [intentdiff-studio.vercel.app](https://intentdiff-studio.vercel.app) · **Studio:** [intentdiff-studio.vercel.app/studio](https://intentdiff-studio.vercel.app/studio) · **Devnet Program:** [`A1s6up…xsP7`](https://explorer.solana.com/address/A1s6upNL9nMgTxYTUhUzJWvXQ3dvybDBqG4xEisTxsP7?cluster=devnet) · **Live Swap Proof:** [`4tiJr5…puT6`](https://explorer.solana.com/tx/4tiJr5FntvucyreUxjoNj718Fjiq5G9SsoJBeWj5iMBAHSKzWoZfHKcbm4XXqFRtwtjWA57DSNoYEtGEq7kJpuT6?cluster=devnet)
 
-![Signing Inspector with live intent, unsigned message, and Codama preview](artifacts/screenshots/signing-inspector.png)
+![IntentDiff Landing Page — Fluted Glass Editorial Hero with TR/EN Switcher](artifacts/screenshots/landing-hero.png)
+
+![Signing Inspector — 3-Layer Clear Signing Diff & Hardware Wallet Preview](artifacts/screenshots/signing-inspector.png)
 
 [Mutation Lab](artifacts/screenshots/mutation-lab.png) · [Mobile Inspector](artifacts/screenshots/mobile-inspector.png)
 
