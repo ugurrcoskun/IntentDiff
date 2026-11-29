@@ -11,8 +11,11 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { Srfc41ApiResponse, Srfc41FlowReport } from '@/lib/types';
+import { useLocale } from '@/lib/i18n';
 
 export function FlowCollapseView() {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [malicious, setMalicious] = useState(false);
   const [riskKind, setRiskKind] = useState<'approve' | 'transfer'>('approve');
   const [loading, setLoading] = useState(false);
@@ -52,10 +55,12 @@ export function FlowCollapseView() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
-            sRFC 41 <em className="italic font-normal">Flow Collapse</em>
+            sRFC 41 <em className="italic font-normal">{isTr ? 'Akış İndirgeme' : 'Flow Collapse'}</em>
           </h1>
           <p className="text-[15px] text-[#52525B] mt-1.5">
-            Collapses 5 raw Solana instructions into 1 readable user intent — halting on hidden risk.
+            {isTr
+              ? '5 ham Solana komutunu tek okunabilir kullanıcı niyetine indirger — gizli risk varsa anında durdurur.'
+              : 'Collapses 5 raw Solana instructions into 1 readable user intent — halting on hidden risk.'}
           </p>
         </div>
 
@@ -73,7 +78,13 @@ export function FlowCollapseView() {
                       : 'text-red-700 hover:text-red-900'
                   }`}
                 >
-                  {kind === 'approve' ? 'Hidden Approve' : 'Hidden Transfer'}
+                  {kind === 'approve'
+                    ? isTr
+                      ? 'Gizli Onay (Approve)'
+                      : 'Hidden Approve'
+                    : isTr
+                      ? 'Gizli Transfer'
+                      : 'Hidden Transfer'}
                 </button>
               ))}
             </div>
@@ -86,7 +97,7 @@ export function FlowCollapseView() {
             className="apple-glass-light inline-flex items-center gap-3 px-4 py-2 rounded-2xl cursor-pointer"
           >
             <span className="font-sans text-xs font-semibold text-[#0A0A0D]">
-              Simulate Hidden Risk
+              {isTr ? 'Gizli Risk Simüle Et' : 'Simulate Hidden Risk'}
             </span>
             <div
               className={`w-11 h-6 rounded-full p-[2px] flex items-center transition-colors ${
@@ -114,16 +125,18 @@ export function FlowCollapseView() {
         <div className="lg:col-span-6 apple-glass-light rounded-[28px] overflow-hidden">
           <div className="px-5 py-4 border-b border-black/[0.06] bg-white/60 flex items-center justify-between">
             <span className="font-display font-semibold text-base text-[#0A0A0D]">
-              Raw Instructions ({report?.rawInstructionCount ?? 5})
+              {isTr ? 'Ham Komutlar' : 'Raw Instructions'} ({report?.rawInstructionCount ?? 5})
             </span>
-            <span className="font-sans text-xs text-[#71717A]">Before collapse</span>
+            <span className="font-sans text-xs text-[#71717A]">
+              {isTr ? 'İndirgeme öncesi' : 'Before collapse'}
+            </span>
           </div>
 
           <div className="divide-y divide-black/[0.06]">
             {loading && !report ? (
               <div className="p-10 flex items-center justify-center gap-2 font-sans text-sm text-[#52525B]">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Evaluating flow…
+                {isTr ? 'Akış değerlendiriliyor…' : 'Evaluating flow…'}
               </div>
             ) : (
               report?.steps.map((step) => {
@@ -147,7 +160,17 @@ export function FlowCollapseView() {
                               : 'bg-black/[0.04] text-[#52525B] border-black/[0.06]'
                         }`}
                       >
-                        {isRisk ? 'Hidden Risk' : isValue ? 'Value' : 'Scaffolding'}
+                        {isRisk
+                          ? isTr
+                            ? 'Gizli Risk'
+                            : 'Hidden Risk'
+                          : isValue
+                            ? isTr
+                              ? 'Değer Akışı'
+                              : 'Value'
+                            : isTr
+                              ? 'Altyapı'
+                              : 'Scaffolding'}
                       </span>
                     </div>
                     <p className="font-sans text-xs text-[#52525B] leading-relaxed">
@@ -173,8 +196,8 @@ export function FlowCollapseView() {
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-display font-semibold text-base text-[#0A0A0D]">
-              Collapsed User Intent ({report?.rawInstructionCount ?? 5} →{' '}
-              {report?.collapsedIntentCount ?? 1})
+              {isTr ? 'İndirgenmiş Kullanıcı Niyeti' : 'Collapsed User Intent'} (
+              {report?.rawInstructionCount ?? 5} → {report?.collapsedIntentCount ?? 1})
             </span>
             <span
               className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold px-3 py-1 rounded-full border ${
@@ -188,7 +211,13 @@ export function FlowCollapseView() {
               ) : (
                 <ShieldCheck className="w-3.5 h-3.5" />
               )}
-              {isRiskDetected ? 'Risk Halted' : 'Safe Collapse'}
+              {isRiskDetected
+                ? isTr
+                  ? 'Risk Durduruldu'
+                  : 'Risk Halted'
+                : isTr
+                  ? 'Güvenli İndirgeme'
+                  : 'Safe Collapse'}
             </span>
           </div>
 
@@ -196,7 +225,7 @@ export function FlowCollapseView() {
             <>
               <div className="rounded-2xl apple-well-light p-5">
                 <div className="font-sans text-xs font-medium text-[#71717A] mb-1.5">
-                  What the user actually sees
+                  {isTr ? 'Kullanıcının gerçekte gördüğü ekran' : 'What the user actually sees'}
                 </div>
                 <p className="font-serif text-2xl sm:text-3xl text-[#0A0A0D] leading-snug [overflow-wrap:anywhere]">
                   {report.collapsedSentence}
@@ -215,7 +244,13 @@ export function FlowCollapseView() {
                       ) : (
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#52525B]" />
                       )}
-                      {nf.direction === 'in' ? 'Receive (Min)' : 'Spend'}
+                      {nf.direction === 'in'
+                        ? isTr
+                          ? 'Alınan (Min)'
+                          : 'Receive (Min)'
+                        : isTr
+                          ? 'Harcanan'
+                          : 'Spend'}
                     </div>
                     <div
                       className={`font-mono text-lg font-bold mt-1.5 ${
@@ -234,7 +269,9 @@ export function FlowCollapseView() {
                 <div className="rounded-2xl border border-red-200 bg-red-50 p-4 space-y-2">
                   <div className="flex items-center gap-2 font-sans text-xs font-semibold text-red-700">
                     <AlertOctagon className="w-4 h-4 shrink-0" />
-                    Unplanned leakage blocked ({report.hiddenRisks.length})
+                    {isTr
+                      ? `Planlanmayan sızıntı engellendi (${report.hiddenRisks.length})`
+                      : `Unplanned leakage blocked (${report.hiddenRisks.length})`}
                   </div>
                   <ul className="space-y-1.5 font-sans text-xs text-red-900">
                     {report.hiddenRisks.map((risk, idx) => (
@@ -245,13 +282,17 @@ export function FlowCollapseView() {
               ) : (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 font-sans text-sm text-emerald-900 flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>All {report.rawInstructionCount} instructions match the expected flow.</span>
+                  <span>
+                    {isTr
+                      ? `${report.rawInstructionCount} komutun tamamı beklenen akışla eşleşiyor.`
+                      : `All ${report.rawInstructionCount} instructions match the expected flow.`}
+                  </span>
                 </div>
               )}
             </>
           ) : (
             <div className="py-10 font-sans text-sm text-[#52525B] text-center">
-              Loading sRFC 41 flow…
+              {isTr ? 'sRFC 41 akışı yükleniyor…' : 'Loading sRFC 41 flow…'}
             </div>
           )}
         </div>

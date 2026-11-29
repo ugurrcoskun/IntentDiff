@@ -17,6 +17,7 @@ import type {
   IntentDiffReport,
 } from '@/lib/types';
 import { base64ToHex, diffHexBytes } from '@/lib/format';
+import { useLocale } from '@/lib/i18n';
 import { WalletMockCard } from './WalletMockCard';
 
 interface BlindSpotLabProps {
@@ -80,6 +81,8 @@ export function BlindSpotLab({
   initialFlow = 'swap.exactIn',
   initialFaults,
 }: BlindSpotLabProps) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const hasPresetFaults = Boolean(initialFaults && Object.keys(initialFaults).length > 0);
   const [flow, setFlow] = useState<FlowKind>(initialFlow);
   const [mutateMinOut, setMutateMinOut] = useState(
@@ -221,10 +224,20 @@ export function BlindSpotLab({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
-            Mutation <em className="italic font-normal">Lab</em>
+            {isTr ? (
+              <>
+                Mutasyon <em className="italic font-normal">Laboratuvarı</em>
+              </>
+            ) : (
+              <>
+                Mutation <em className="italic font-normal">Lab</em>
+              </>
+            )}
           </h1>
           <p className="text-[15px] text-[#52525B] mt-1.5">
-            Flip any switch to mutate the real Solana message and see if the wallet screen hides it.
+            {isTr
+              ? 'Gerçek Solana mesajını bozmak için herhangi bir anahtarı çevirin ve cüzdan ekranının bunu gizleyip gizlemediğini görün.'
+              : 'Flip any switch to mutate the real Solana message and see if the wallet screen hides it.'}
           </p>
         </div>
 
@@ -251,7 +264,7 @@ export function BlindSpotLab({
             className="apple-btn-light inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-semibold cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset
+            {isTr ? 'Sıfırla' : 'Reset'}
           </button>
         </div>
       </div>
@@ -295,17 +308,29 @@ export function BlindSpotLab({
             }`}
           >
             {liveBlindSpotTriggered
-              ? 'Blind spot triggered — bytes changed while wallet screen stayed frozen'
+              ? isTr
+                ? 'Kör nokta tetiklendi — byte’lar değişti ama cüzdan ekranı sabit kaldı'
+                : 'Blind spot triggered — bytes changed while wallet screen stayed frozen'
               : messageBytesChanged && !previewTextIdentical
-                ? 'Safe — both the signed message and wallet screen updated'
+                ? isTr
+                  ? 'Güvenli — hem imzalanan mesaj hem de cüzdan ekranı güncellendi'
+                  : 'Safe — both the signed message and wallet screen updated'
                 : !messageBytesChanged && !previewTextIdentical && mutated
-                  ? 'Display drift — message stayed identical while screen changed'
-                  : 'Clean baseline — flip a switch below to test'}
+                  ? isTr
+                    ? 'Gösterim kayması — mesaj aynı kaldı ama cüzdan ekranı değişti'
+                    : 'Display drift — message stayed identical while screen changed'
+                  : isTr
+                    ? 'Temiz baz durum — test etmek için soldaki anahtarlardan birini açın'
+                    : 'Clean baseline — flip a switch below to test'}
           </div>
         </div>
 
         <span className="px-3 py-1 rounded-full bg-white/80 border border-black/[0.08] font-mono text-xs text-[#3F3F46] shrink-0 self-start sm:self-auto">
-          {messageBytesChanged ? `${changedByteCount} bytes changed` : '0 bytes changed'}
+          {messageBytesChanged
+            ? `${changedByteCount} ${isTr ? 'byte değişti' : 'bytes changed'}`
+            : isTr
+              ? '0 byte değişti'
+              : '0 bytes changed'}
         </span>
       </section>
 
@@ -313,38 +338,70 @@ export function BlindSpotLab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 apple-glass-light rounded-[26px] overflow-hidden divide-y divide-black/[0.06]">
           <div className="px-5 py-3.5 bg-black/[0.02] font-sans text-xs font-semibold text-[#52525B]">
-            Fault &amp; Mutation Controls
+            {isTr ? 'Hata & Mutasyon Kontrolleri' : 'Fault & Mutation Controls'}
           </div>
           <IosToggleRow
             active={mutateMinOut}
             onToggle={() => setMutateMinOut((v) => !v)}
-            title={flow === 'swap.exactIn' ? 'Cut min output by 50%' : 'Multiply withdraw 10x'}
-            subtitle={flow === 'swap.exactIn' ? '0.62 SOL → 0.31 SOL in tx' : '1.5 SOL → 15 SOL in tx'}
+            title={
+              flow === 'swap.exactIn'
+                ? isTr
+                  ? 'Minimum çıktıyı %50 düşür'
+                  : 'Cut min output by 50%'
+                : isTr
+                  ? 'Çekim tutarını 10 katına çıkar'
+                  : 'Multiply withdraw 10x'
+            }
+            subtitle={
+              flow === 'swap.exactIn'
+                ? isTr
+                  ? 'İşlemde 0.62 SOL → 0.31 SOL'
+                  : '0.62 SOL → 0.31 SOL in tx'
+                : isTr
+                  ? 'İşlemde 1.5 SOL → 15 SOL'
+                  : '1.5 SOL → 15 SOL in tx'
+            }
           />
           <IosToggleRow
             active={hideWithSkipAlways}
             onToggle={() => setHideWithSkipAlways((v) => !v)}
-            title='Hide field with skip: "always"'
-            subtitle="Omit the mutated field from the Codama hardware prompt"
+            title={
+              isTr ? 'Alanı skip: "always" ile gizle' : 'Hide field with skip: "always"'
+            }
+            subtitle={
+              isTr
+                ? 'Mutasyona uğrayan alanı Codama cüzdan ekranından kaldır'
+                : 'Omit the mutated field from the Codama hardware prompt'
+            }
           />
           <IosToggleRow
             active={mutateRecipient}
             onToggle={() => setMutateRecipient((v) => !v)}
-            title="Redirect recipient address"
-            subtitle="Swap recipient to HWNak3…s2Ev"
+            title={isTr ? 'Alıcı adresini değiştir' : 'Redirect recipient address'}
+            subtitle={
+              isTr ? 'Alıcıyı HWNak3…s2Ev adresine yönlendir' : 'Swap recipient to HWNak3…s2Ev'
+            }
           />
           <IosToggleRow
             active={corruptDecimals}
             onToggle={() => setCorruptDecimals((v) => !v)}
-            title="Corrupt decimals (9 → 8)"
-            subtitle="Display 6.2 SOL instead of 0.62 SOL"
+            title={isTr ? 'Ondalık basamağı boz (9 → 8)' : 'Corrupt decimals (9 → 8)'}
+            subtitle={
+              isTr
+                ? '0.62 SOL yerine 6.2 SOL göster'
+                : 'Display 6.2 SOL instead of 0.62 SOL'
+            }
             tone="amber"
           />
           <IosToggleRow
             active={injectExtraSigner}
             onToggle={() => setInjectExtraSigner((v) => !v)}
-            title="Inject extra hidden signer"
-            subtitle="Append unauthorized signer BvLr…bqmi"
+            title={isTr ? 'Gizli ekstra imzacı ekle' : 'Inject extra hidden signer'}
+            subtitle={
+              isTr
+                ? 'Yetkisiz BvLr…bqmi imzacısını ekle'
+                : 'Append unauthorized signer BvLr…bqmi'
+            }
             tone="amber"
           />
         </div>
@@ -352,13 +409,13 @@ export function BlindSpotLab({
         <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className="px-1 font-sans text-xs font-semibold text-[#52525B]">
-              Baseline (Expected)
+              {isTr ? 'Baz Durum (Beklenen)' : 'Baseline (Expected)'}
             </div>
             <WalletMockCard
               preview={baseline?.previewLayer.preview ?? null}
               status={baseline?.previewLayer.status ?? 'UNVERIFIABLE'}
               errorMessage={baseline?.previewLayer.errorMessage}
-              deviceLabel="Baseline Screen"
+              deviceLabel={isTr ? 'Baz Ekran' : 'Baseline Screen'}
               variant="baseline"
               compact
             />
@@ -366,13 +423,13 @@ export function BlindSpotLab({
 
           <div className="space-y-2">
             <div className="px-1 font-sans text-xs font-semibold text-[#52525B]">
-              Mutated Output
+              {isTr ? 'Mutasyonlu Çıktı' : 'Mutated Output'}
             </div>
             <WalletMockCard
               preview={mutated?.previewLayer.preview ?? null}
               status={mutated?.previewLayer.status ?? 'UNVERIFIABLE'}
               errorMessage={mutated?.previewLayer.errorMessage}
-              deviceLabel="Mutated Screen"
+              deviceLabel={isTr ? 'Mutasyon Ekranı' : 'Mutated Screen'}
               variant="mutated"
               blindSpotAlert={liveBlindSpotTriggered}
               frozenNotice={messageBytesChanged && previewTextIdentical}
@@ -387,15 +444,21 @@ export function BlindSpotLab({
         <summary className="px-6 py-4 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-black/[0.02]">
           <span className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold text-[#0A0A0D]">
             <ArrowLeftRight className="w-4 h-4 text-[#52525B]" />
-            Inspect Byte-Level Wire HEX Diff ({changedByteCount} changed)
+            {isTr
+              ? `Byte Seviyesi Wire HEX Farkını İncele (${changedByteCount} değişti)`
+              : `Inspect Byte-Level Wire HEX Diff (${changedByteCount} changed)`}
           </span>
-          <span className="font-sans text-xs text-[#52525B] group-open:hidden">Show</span>
-          <span className="font-sans text-xs text-[#52525B] hidden group-open:inline">Hide</span>
+          <span className="font-sans text-xs text-[#52525B] group-open:hidden">
+            {isTr ? 'Göster' : 'Show'}
+          </span>
+          <span className="font-sans text-xs text-[#52525B] hidden group-open:inline">
+            {isTr ? 'Gizle' : 'Hide'}
+          </span>
         </summary>
 
         <div className="p-5 pt-3 grid grid-cols-1 lg:grid-cols-2 gap-4 border-t border-black/[0.06]">
           <div className="rounded-2xl bg-white border border-black/[0.07] p-4 font-mono text-xs text-[#52525B] break-all leading-relaxed max-h-36 overflow-y-auto">
-            {baseHex || 'Loading baseline wire bytes...'}
+            {baseHex || (isTr ? 'Baz wire byte’ları yükleniyor...' : 'Loading baseline wire bytes...')}
           </div>
           <div
             key={`hex-${pulseKey}`}

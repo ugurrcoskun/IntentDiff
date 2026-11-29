@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { CheckStatus, PreviewSummary } from '@/lib/types';
 import { truncateAddress } from '@/lib/format';
+import { useLocale } from '@/lib/i18n';
 
 interface WalletMockCardProps {
   preview: PreviewSummary | null;
@@ -35,7 +36,21 @@ export function WalletMockCard({
   frozenNotice = false,
   compact = false,
 }: WalletMockCardProps) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [decision, setDecision] = useState<'idle' | 'signed' | 'rejected'>('idle');
+
+  const statusLabel = blindSpotAlert
+    ? isTr
+      ? 'Kör Nokta'
+      : 'Blind Spot'
+    : isTr
+      ? status === 'PASS'
+        ? 'Geçti'
+        : status === 'FAIL'
+          ? 'Hata'
+          : 'Doğrulanamaz'
+      : status;
 
   const borderTone = blindSpotAlert
     ? 'border-red-300 ring-2 ring-red-500/20'
@@ -75,13 +90,13 @@ export function WalletMockCard({
         <div className="flex items-center gap-2 shrink-0">
           {frozenNotice && (
             <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 font-semibold">
-              Frozen
+              {isTr ? 'Dondu' : 'Frozen'}
             </span>
           )}
           {/* Iconic Dark Dynamic Island Status Pill */}
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A0A0D] font-mono text-[10px] uppercase tracking-wider shadow-xs">
             <span className={`w-1.5 h-1.5 rounded-full ${statusDotColor}`} />
-            <span className={statusTextColor}>{blindSpotAlert ? 'Blind Spot' : status}</span>
+            <span className={statusTextColor}>{statusLabel}</span>
           </span>
         </div>
       </div>
@@ -92,7 +107,7 @@ export function WalletMockCard({
           <>
             <div className="space-y-1">
               <div className="font-sans text-xs font-medium text-[#71717A]">
-                {preview.intent ?? 'Transaction Intent'}
+                {preview.intent ?? (isTr ? 'İşlem Niyeti' : 'Transaction Intent')}
               </div>
               <p
                 className={`font-serif text-[#0A0A0D] leading-snug break-words ${
@@ -101,7 +116,9 @@ export function WalletMockCard({
               >
                 {preview.interpolatedIntent ??
                   preview.renderedText ??
-                  'No interpolated intent rendered by Codama.'}
+                  (isTr
+                    ? 'Codama tarafından okunabilir bir niyet üretilmedi.'
+                    : 'No interpolated intent rendered by Codama.')}
               </p>
             </div>
 
@@ -132,7 +149,9 @@ export function WalletMockCard({
                 })
               ) : (
                 <div className="px-4 py-3 font-sans text-xs text-amber-700">
-                  No display fields emitted by Codama AST.
+                  {isTr
+                    ? 'Codama AST hiçbir gösterim alanı üretmedi.'
+                    : 'No display fields emitted by Codama AST.'}
                 </div>
               )}
             </div>
@@ -141,9 +160,13 @@ export function WalletMockCard({
             {preview.renderedText && (
               <details className="rounded-xl border border-black/[0.07] bg-white/70 group">
                 <summary className="px-3.5 py-2.5 font-sans text-xs font-medium text-[#52525B] hover:text-[#0A0A0D] cursor-pointer list-none flex items-center justify-between">
-                  <span>Raw Codama Output</span>
-                  <span className="text-[11px] text-[#71717A] group-open:hidden">Show</span>
-                  <span className="text-[11px] text-[#71717A] hidden group-open:inline">Hide</span>
+                  <span>{isTr ? 'Ham Codama Çıktısı' : 'Raw Codama Output'}</span>
+                  <span className="text-[11px] text-[#71717A] group-open:hidden">
+                    {isTr ? 'Göster' : 'Show'}
+                  </span>
+                  <span className="text-[11px] text-[#71717A] hidden group-open:inline">
+                    {isTr ? 'Gizle' : 'Hide'}
+                  </span>
                 </summary>
                 <div className="px-3.5 pb-3 pt-1.5 border-t border-black/[0.06] font-mono text-xs text-[#27272A] whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
                   {preview.renderedText}
@@ -156,12 +179,14 @@ export function WalletMockCard({
             <div className="flex items-center gap-2 text-amber-700">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span className="font-sans text-xs font-semibold uppercase tracking-wider">
-                Clear Signing Blocked
+                {isTr ? 'Clear Signing Engellendi' : 'Clear Signing Blocked'}
               </span>
             </div>
             <p className="font-sans text-xs text-amber-900 leading-relaxed break-words">
               {errorMessage ??
-                'No verified preview could be generated for this transaction message.'}
+                (isTr
+                  ? 'Bu işlem mesajı için doğrulanmış bir önizleme üretilemedi.'
+                  : 'No verified preview could be generated for this transaction message.')}
             </p>
           </div>
         )}
@@ -171,9 +196,11 @@ export function WalletMockCard({
             <AlertOctagon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <div className="font-sans text-xs leading-relaxed">
               <strong className="block font-semibold text-red-700 mb-0.5">
-                WYSIWYS Violation
+                {isTr ? 'WYSIWYS İhlali' : 'WYSIWYS Violation'}
               </strong>
-              User sees an identical prompt while critical signed bytes changed underneath.
+              {isTr
+                ? 'Arka planda kritik byte’lar değişirken kullanıcı birebir aynı ekranı görüyor.'
+                : 'User sees an identical prompt while critical signed bytes changed underneath.'}
             </div>
           </div>
         )}
@@ -192,7 +219,7 @@ export function WalletMockCard({
             }`}
           >
             <X className="w-4 h-4" />
-            Reject
+            {isTr ? 'Reddet' : 'Reject'}
           </button>
           <button
             type="button"
@@ -206,7 +233,7 @@ export function WalletMockCard({
             }`}
           >
             <Check className="w-4 h-4" />
-            Sign Mock
+            {isTr ? 'Simülasyon İmzala' : 'Sign Mock'}
           </button>
         </div>
 
@@ -230,17 +257,29 @@ export function WalletMockCard({
                 {decision === 'rejected' ? (
                   <>
                     <ShieldCheck className="w-4 h-4 shrink-0" />
-                    <span>Mock signature aborted before broadcast.</span>
+                    <span>
+                      {isTr
+                        ? 'Simülasyon imzası yayınlanmadan iptal edildi.'
+                        : 'Mock signature aborted before broadcast.'}
+                    </span>
                   </>
                 ) : blindSpotAlert || status !== 'PASS' ? (
                   <>
                     <ShieldAlert className="w-4 h-4 shrink-0 text-red-600" />
-                    <span>DANGER: User would have signed a compromised transaction!</span>
+                    <span>
+                      {isTr
+                        ? 'TEHLİKE: Kullanıcı bozuk veya yanıltıcı bir işlemi imzalamış olacaktı!'
+                        : 'DANGER: User would have signed a compromised transaction!'}
+                    </span>
                   </>
                 ) : (
                   <>
                     <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
-                    <span>Verified Clear Signing mock approved (simulation only).</span>
+                    <span>
+                      {isTr
+                        ? 'Doğrulanmış Clear Signing simülasyonu onaylandı.'
+                        : 'Verified Clear Signing mock approved (simulation only).'}
+                    </span>
                   </>
                 )}
               </div>

@@ -92,59 +92,81 @@ export function getLayerDiagnosis(
   messageStatus: CheckStatus,
   previewStatus: CheckStatus,
   blindSpotCount: number,
+  locale: 'en' | 'tr' = 'en',
 ): { headline: string; detail: string; tone: CheckStatus } {
+  const isTr = locale === 'tr';
+
   if (messageStatus === 'UNVERIFIABLE') {
     return {
-      headline: 'Unverifiable message layout guarded',
-      detail:
-        'The compiled Solana message layout triggered safety guards (such as legacy Clock sysvar account ordering or an unresolved ALT). Refusing silent mislabeling.',
+      headline: isTr
+        ? 'Doğrulanamayan mesaj yerleşimi engellendi'
+        : 'Unverifiable message layout guarded',
+      detail: isTr
+        ? 'Derlenen Solana mesajı güvenlik kurallarına takıldı (eski Clock sysvar hesap sıralaması veya çözümlenmemiş ALT gibi). Yanlış etiketleme engellendi.'
+        : 'The compiled Solana message layout triggered safety guards (such as legacy Clock sysvar account ordering or an unresolved ALT). Refusing silent mislabeling.',
       tone: 'UNVERIFIABLE',
     };
   }
   if (blindSpotCount > 0) {
     return {
-      headline: 'Blind spot detected in Clear Signing',
-      detail:
-        'A critical signed message field changed while the hardware preview stayed identical.',
+      headline: isTr
+        ? 'Clear Signing ekranında kör nokta tespit edildi'
+        : 'Blind spot detected in Clear Signing',
+      detail: isTr
+        ? 'İmzalanan kritik bir mesaj alanı değiştiği halde donanım cüzdanı önizlemesi tamamen aynı kaldı.'
+        : 'A critical signed message field changed while the hardware preview stayed identical.',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'FAIL' && previewStatus === 'PASS') {
     return {
-      headline: 'Wallet is honest — transaction builder drifted',
-      detail:
-        'The unsigned message diverged from user intent, while Clear Signing accurately displayed the wrong bytes. Fix the dApp transaction builder.',
+      headline: isTr
+        ? 'Cüzdan dürüst — işlem oluşturucu (builder) kaymış'
+        : 'Wallet is honest — transaction builder drifted',
+      detail: isTr
+        ? 'İmzasız mesaj kullanıcı niyetinden saptı; Clear Signing ekranı ise yanlış byte’ları doğru şekilde gösterdi. dApp işlem oluşturucusunu düzeltin.'
+        : 'The unsigned message diverged from user intent, while Clear Signing accurately displayed the wrong bytes. Fix the dApp transaction builder.',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'PASS' && previewStatus === 'FAIL') {
     return {
-      headline: 'Message valid — IDL display drifted',
-      detail:
-        'The compiled Solana message matches user intent, but Codama display metadata rendered misleading values (such as wrong decimals or an omitted field).',
+      headline: isTr
+        ? 'Mesaj geçerli — IDL cüzdan gösterimi hatalı'
+        : 'Message valid — IDL display drifted',
+      detail: isTr
+        ? 'Derlenen Solana mesajı kullanıcı niyetiyle eşleşiyor ancak Codama gösterim metaverisi yanıltıcı değerler üretti (yanlış ondalık veya gizlenen alan gibi).'
+        : 'The compiled Solana message matches user intent, but Codama display metadata rendered misleading values (such as wrong decimals or an omitted field).',
       tone: 'FAIL',
     };
   }
   if (messageStatus === 'FAIL' && previewStatus === 'FAIL') {
     return {
-      headline: 'Message and preview both diverged',
-      detail:
-        'Both the unsigned Solana message and Clear Signing display disagreed with expected user intent.',
+      headline: isTr
+        ? 'Hem mesaj hem cüzdan önizlemesi uyuşmuyor'
+        : 'Message and preview both diverged',
+      detail: isTr
+        ? 'Hem imzasız Solana mesajı hem de Clear Signing ekranı beklenen kullanıcı niyetiyle uyuşmadı.'
+        : 'Both the unsigned Solana message and Clear Signing display disagreed with expected user intent.',
       tone: 'FAIL',
     };
   }
   if (previewStatus === 'UNVERIFIABLE') {
     return {
-      headline: 'Preview layer unverifiable',
-      detail:
-        'Codama dynamic instruction renderer could not derive a deterministic Clear Signing preview.',
+      headline: isTr ? 'Önizleme katmanı doğrulanamadı' : 'Preview layer unverifiable',
+      detail: isTr
+        ? 'Codama dinamik komut motoru bu işlem için deterministik bir Clear Signing ekranı üretemedi.'
+        : 'Codama dynamic instruction renderer could not derive a deterministic Clear Signing preview.',
       tone: 'UNVERIFIABLE',
     };
   }
   return {
-    headline: 'Intent, message, and preview aligned',
-    detail:
-      'Unsigned Solana message matches expected atomic parameters and the Clear Signing screen faithfully surfaces every critical field.',
+    headline: isTr
+      ? 'Niyet, mesaj ve cüzdan ekranı birebir uyumlu'
+      : 'Intent, message, and preview aligned',
+    detail: isTr
+      ? 'İmzasız Solana mesajı beklenen atomik değerlerle eşleşiyor ve Clear Signing ekranı tüm kritik alanları eksiksiz gösteriyor.'
+      : 'Unsigned Solana message matches expected atomic parameters and the Clear Signing screen faithfully surfaces every critical field.',
     tone: 'PASS',
   };
 }

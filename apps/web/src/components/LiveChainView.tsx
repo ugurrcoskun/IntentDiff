@@ -22,6 +22,7 @@ import type {
   SolanaCluster,
 } from '@/lib/types';
 import { truncateAddress } from '@/lib/format';
+import { useLocale } from '@/lib/i18n';
 import { WalletMockCard } from './WalletMockCard';
 
 interface LiveChainViewProps {
@@ -32,53 +33,67 @@ interface CuratedTxSample {
   id: string;
   label: string;
   badge: string;
+  badgeTone: 'clear' | 'guarded';
   cluster: SolanaCluster;
   signature: string;
   note: string;
 }
 
-const DEFAULT_SAMPLES: CuratedTxSample[] = [
-  {
-    id: 'devnet-stake-live',
-    label: 'Live Devnet Stake Tx (Clock Bug)',
-    badge: 'GUARDED ALERT',
-    cluster: 'devnet',
-    signature:
-      '3gKCgRVBhiLhFJjJsDiFSpYE4sEdX1FZbqzdPHTcAG3p8GDYsWEzpq5WdZuWMF5nRGYWEbgbEvZRyLJZgf6KQGPW',
-    note: 'Real finalized Devnet transaction showing Deactivate + legacy 5-account Withdraw Clock layout guard.',
-  },
-];
-
-function verdictStyle(verdict: LiveChainInspectionReport['overallVerdict']) {
+function verdictStyle(
+  verdict: LiveChainInspectionReport['overallVerdict'],
+  isTr: boolean,
+) {
   switch (verdict) {
     case 'CLEAR_SIGNED':
       return {
         border: 'border-emerald-200',
         pill: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        label: 'CLEAR SIGNED',
+        label: isTr ? 'DOĞRULANDI (CLEAR SIGNED)' : 'CLEAR SIGNED',
       };
     case 'GUARDED_WARNING':
       return {
         border: 'border-red-200',
         pill: 'bg-red-50 text-red-700 border-red-200',
-        label: 'GUARDED WARNING',
+        label: isTr ? 'KORUMALI UYARI' : 'GUARDED WARNING',
       };
     case 'PARTIAL_BLIND_SIGNING':
       return {
         border: 'border-amber-200',
         pill: 'bg-amber-50 text-amber-700 border-amber-200',
-        label: 'PARTIAL CLEAR SIGNING',
+        label: isTr ? 'KISMİ CLEAR SIGNING' : 'PARTIAL CLEAR SIGNING',
       };
     default:
       return {
         border: 'border-amber-200',
         pill: 'bg-amber-50 text-amber-700 border-amber-200',
-        label: 'BLIND SIGNING EXPOSURE',
+        label: isTr ? 'KÖR İMZALAMA RİSKİ' : 'BLIND SIGNING EXPOSURE',
       };
   }
 }
 
-function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
+function formatIxStatus(status: LiveTxInstructionReport['clearSigningStatus'], isTr: boolean) {
+  if (!isTr) return status.replace(/_/g, ' ');
+  switch (status) {
+    case 'VERIFIED_PREVIEW':
+      return 'DOĞRULANDI';
+    case 'GUARDED_LAYOUT':
+      return 'KORUMALI DÜZEN';
+    case 'UNRESOLVED_ALT':
+      return 'ÇÖZÜMLENEMEYEN ALT';
+    case 'NO_IDL_AVAILABLE':
+      return 'IDL YOK (KÖR RİSK)';
+    default:
+      return String(status).replace(/_/g, ' ');
+  }
+}
+
+function InstructionInspectCard({
+  ix,
+  isTr,
+}: {
+  ix: LiveTxInstructionReport;
+  isTr: boolean;
+}) {
   const isVerified = ix.clearSigningStatus === 'VERIFIED_PREVIEW';
   const isGuarded =
     ix.clearSigningStatus === 'GUARDED_LAYOUT' ||
@@ -114,7 +129,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
         <span
           className={`font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border font-semibold ${badgeTone}`}
         >
-          {ix.clearSigningStatus.replace(/_/g, ' ')}
+          {formatIxStatus(ix.clearSigningStatus, isTr)}
         </span>
       </div>
 
@@ -146,7 +161,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
 
           <div>
             <div className="font-sans text-xs font-semibold text-[#52525B] mb-2">
-              Accounts ({ix.accountCount})
+              {isTr ? `Hesaplar (${ix.accountCount})` : `Accounts (${ix.accountCount})`}
             </div>
             <div className="rounded-2xl bg-white border border-black/[0.07] divide-y divide-black/[0.06] max-h-60 overflow-y-auto">
               {ix.accounts.length > 0 ? (
@@ -174,7 +189,9 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
                 ))
               ) : (
                 <div className="px-4 py-3 font-sans text-xs text-[#71717A]">
-                  No accounts referenced by this instruction.
+                  {isTr
+                    ? 'Bu komutta referans verilen hesap yok.'
+                    : 'No accounts referenced by this instruction.'}
                 </div>
               )}
             </div>
@@ -184,13 +201,15 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
             <summary className="px-4 py-3 flex items-center justify-between font-mono text-xs text-[#52525B] hover:text-[#0A0A0D] cursor-pointer list-none">
               <span className="inline-flex items-center gap-2">
                 <Binary className="w-3.5 h-3.5" />
-                Instruction Data Hex ({ix.dataLength} bytes)
+                {isTr
+                  ? `Komut Verisi Hex (${ix.dataLength} bayt)`
+                  : `Instruction Data Hex (${ix.dataLength} bytes)`}
               </span>
-              <span className="text-[11px] group-open:hidden">Show</span>
-              <span className="text-[11px] hidden group-open:inline">Hide</span>
+              <span className="text-[11px] group-open:hidden">{isTr ? 'Göster' : 'Show'}</span>
+              <span className="text-[11px] hidden group-open:inline">{isTr ? 'Gizle' : 'Hide'}</span>
             </summary>
             <div className="px-4 pb-3.5 pt-2 border-t border-black/[0.06] font-mono text-xs text-[#27272A] break-all">
-              {ix.dataHex || '(empty)'}
+              {ix.dataHex || (isTr ? '(boş)' : '(empty)')}
             </div>
           </details>
         </div>
@@ -200,7 +219,7 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
             preview={ix.preview}
             status={isVerified ? 'PASS' : isGuarded ? 'FAIL' : 'UNVERIFIABLE'}
             errorMessage={ix.warning}
-            deviceLabel="Live RPC · sRFC 39"
+            deviceLabel={isTr ? 'Canlı RPC · sRFC 39' : 'Live RPC · sRFC 39'}
             blindSpotAlert={isGuarded}
             compact
           />
@@ -211,20 +230,37 @@ function InstructionInspectCard({ ix }: { ix: LiveTxInstructionReport }) {
 }
 
 export function LiveChainView({ devnet }: LiveChainViewProps) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
+
   const samples: CuratedTxSample[] = [
     ...(devnet?.sampleSwapSignature
       ? [
           {
             id: 'devnet-intentdiff-swap',
-            label: 'IntentDiff Live Devnet Swap Tx',
-            badge: 'CLEAR SIGNED',
+            label: isTr ? 'IntentDiff Canlı Devnet Takas İşlemi' : 'IntentDiff Live Devnet Swap Tx',
+            badge: isTr ? 'DOĞRULANDI' : 'CLEAR SIGNED',
+            badgeTone: 'clear' as const,
             cluster: 'devnet' as SolanaCluster,
             signature: devnet.sampleSwapSignature,
-            note: 'Real on-chain swap_exact_in (100 USDC → min 0.62 SOL) executed on our Devnet Anchor program.',
+            note: isTr
+              ? 'Devnet üzerindeki gerçek Anchor programımızda çalışan swap_exact_in (100 USDC → min 0.62 SOL) işlemi.'
+              : 'Real on-chain swap_exact_in (100 USDC → min 0.62 SOL) executed on our Devnet Anchor program.',
           },
         ]
       : []),
-    ...DEFAULT_SAMPLES,
+    {
+      id: 'devnet-stake-live',
+      label: isTr ? 'Canlı Devnet Stake İşlemi (Clock Hatası)' : 'Live Devnet Stake Tx (Clock Bug)',
+      badge: isTr ? 'KORUMALI UYARI' : 'GUARDED ALERT',
+      badgeTone: 'guarded' as const,
+      cluster: 'devnet',
+      signature:
+        '3gKCgRVBhiLhFJjJsDiFSpYE4sEdX1FZbqzdPHTcAG3p8GDYsWEzpq5WdZuWMF5nRGYWEbgbEvZRyLJZgf6KQGPW',
+      note: isTr
+        ? 'Deactivate + eski 5 hesaplı Withdraw Clock düzeni korumasını gösteren gerçek Devnet işlemi.'
+        : 'Real finalized Devnet transaction showing Deactivate + legacy 5-account Withdraw Clock layout guard.',
+    },
   ];
 
   const [cluster, setCluster] = useState<SolanaCluster>('devnet');
@@ -273,7 +309,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
     void inspect(signature, cluster);
   };
 
-  const style = report ? verdictStyle(report.overallVerdict) : null;
+  const style = report ? verdictStyle(report.overallVerdict, isTr) : null;
 
   return (
     <div className="space-y-6">
@@ -282,10 +318,20 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
-              Live <em className="italic font-normal">Chain Auditor</em>
+              {isTr ? (
+                <>
+                  Canlı <em className="italic font-normal">Zincir Denetçisi</em>
+                </>
+              ) : (
+                <>
+                  Live <em className="italic font-normal">Chain Auditor</em>
+                </>
+              )}
             </h1>
             <p className="text-[15px] text-[#52525B] mt-1.5">
-              Inspect any real Solana Devnet or Mainnet transaction directly over JSON-RPC.
+              {isTr
+                ? 'Herhangi bir gerçek Solana Devnet veya Mainnet işlemini doğrudan JSON-RPC üzerinden denetleyin.'
+                : 'Inspect any real Solana Devnet or Mainnet transaction directly over JSON-RPC.'}
             </p>
           </div>
 
@@ -315,8 +361,12 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                 type="text"
                 value={signature}
                 onChange={(e) => setSignature(e.target.value)}
-                placeholder="Paste Base58 Solana transaction signature..."
-                aria-label="Solana transaction signature"
+                placeholder={
+                  isTr
+                    ? 'Base58 Solana işlem imzasını yapıştırın...'
+                    : 'Paste Base58 Solana transaction signature...'
+                }
+                aria-label={isTr ? 'Solana işlem imzası' : 'Solana transaction signature'}
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-black/[0.1] focus:border-[#0A0A0D] focus:outline-none font-mono text-[13px] text-[#0A0A0D] placeholder:text-[#A1A1AA] transition-colors"
               />
             </div>
@@ -330,7 +380,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
               ) : (
                 <Globe className="w-4 h-4" />
               )}
-              Inspect Live Tx
+              {isTr ? 'Canlı İşlemi Denetle' : 'Inspect Live Tx'}
             </button>
           </form>
 
@@ -352,7 +402,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                   </span>
                   <span
                     className={`font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full border shrink-0 font-semibold ${
-                      s.badge === 'CLEAR SIGNED'
+                      s.badgeTone === 'clear'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : 'border-red-200 bg-red-50 text-red-700'
                     }`}
@@ -364,7 +414,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                 <div className="flex items-center justify-between font-mono text-xs text-[#71717A] pt-1">
                   <span>{truncateAddress(s.signature, 10, 8)}</span>
                   <span className="inline-flex items-center gap-1 text-[#0A0A0D] font-sans font-semibold">
-                    Audit Live <ArrowRight className="w-3.5 h-3.5" />
+                    {isTr ? 'Canlı Denetle' : 'Audit Live'} <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </button>
@@ -422,7 +472,9 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1 font-mono">
               <div className="rounded-2xl bg-white border border-black/[0.07] px-4 py-3">
-                <div className="text-[11px] uppercase text-[#71717A]">Instructions</div>
+                <div className="text-[11px] uppercase text-[#71717A]">
+                  {isTr ? 'Komutlar' : 'Instructions'}
+                </div>
                 <div className="text-lg font-bold text-[#0A0A0D] mt-0.5">
                   {report.instructionCount}
                 </div>
@@ -434,19 +486,25 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-black/[0.07] px-4 py-3">
-                <div className="text-[11px] uppercase text-[#71717A]">Blind Exposure</div>
+                <div className="text-[11px] uppercase text-[#71717A]">
+                  {isTr ? 'Kör Risk' : 'Blind Exposure'}
+                </div>
                 <div className="text-lg font-bold text-amber-700 mt-0.5">
                   {report.blindSigningCount}
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-black/[0.07] px-4 py-3">
-                <div className="text-[11px] uppercase text-[#71717A]">Guarded Alerts</div>
+                <div className="text-[11px] uppercase text-[#71717A]">
+                  {isTr ? 'Korumalı Uyarı' : 'Guarded Alerts'}
+                </div>
                 <div className="text-lg font-bold text-red-600 mt-0.5">
                   {report.guardedCount}
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-black/[0.07] px-4 py-3 col-span-2 sm:col-span-1">
-                <div className="text-[11px] uppercase text-[#71717A]">Signers / ALTs</div>
+                <div className="text-[11px] uppercase text-[#71717A]">
+                  {isTr ? 'İmzacı / ALT' : 'Signers / ALTs'}
+                </div>
                 <div className="text-lg font-bold text-[#0A0A0D] mt-0.5">
                   {report.signerCount} / {report.addressTableLookupCount}
                 </div>
@@ -456,7 +514,7 @@ export function LiveChainView({ devnet }: LiveChainViewProps) {
 
           <div className="space-y-4">
             {report.instructions.map((ix) => (
-              <InstructionInspectCard key={ix.index} ix={ix} />
+              <InstructionInspectCard key={ix.index} ix={ix} isTr={isTr} />
             ))}
           </div>
         </>

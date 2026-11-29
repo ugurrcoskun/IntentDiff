@@ -22,6 +22,7 @@ import type {
   PresetRunEntry,
   TemplateBundleResponse,
 } from '@/lib/types';
+import { useLocale } from '@/lib/i18n';
 
 /**
  * Lightweight safe GitHub PR Markdown preview renderer (Apple Light editorial styling).
@@ -165,6 +166,8 @@ export function PrMarkdownSlideOver({
   entry: PresetRunEntry | null;
   onClose: () => void;
 }) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<'rendered' | 'raw'>('rendered');
 
@@ -185,7 +188,7 @@ export function PrMarkdownSlideOver({
           className="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="GitHub PR Markdown Report"
+          aria-label={isTr ? 'GitHub PR Markdown Raporu' : 'GitHub PR Markdown Report'}
         >
           <motion.div
             initial={{ x: '100%' }}
@@ -199,7 +202,7 @@ export function PrMarkdownSlideOver({
                 <GitPullRequest className="w-4 h-4 text-emerald-600 shrink-0" />
                 <div className="min-w-0">
                   <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                    GitHub PR Comment Artifact
+                    {isTr ? 'GitHub PR Yorum Çıktısı' : 'GitHub PR Comment Artifact'}
                   </div>
                   <div className="font-display font-semibold text-base text-[#0A0A0D] truncate">
                     {entry.descriptor.title || entry.label}
@@ -214,12 +217,18 @@ export function PrMarkdownSlideOver({
                   className="apple-btn-ink inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl font-sans text-xs font-semibold cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy MD'}
+                  {copied
+                    ? isTr
+                      ? 'Kopyalandı'
+                      : 'Copied'
+                    : isTr
+                      ? 'MD Kopyala'
+                      : 'Copy MD'}
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close drawer"
+                  aria-label={isTr ? 'Paneli kapat' : 'Close drawer'}
                   className="p-2 rounded-xl bg-black/[0.05] hover:bg-black/[0.1] text-[#3F3F46] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -243,7 +252,13 @@ export function PrMarkdownSlideOver({
                         : 'text-[#52525B] hover:text-[#0A0A0D]'
                     }`}
                   >
-                    {m === 'rendered' ? 'Rendered' : 'Raw Markdown'}
+                    {m === 'rendered'
+                      ? isTr
+                        ? 'Önizleme'
+                        : 'Rendered'
+                      : isTr
+                        ? 'Ham Markdown'
+                        : 'Raw Markdown'}
                   </button>
                 ))}
               </div>
@@ -271,6 +286,8 @@ export function PrMarkdownSlideOver({
  * Custom Codama IDL & Fixture Tester + Live GitHub PR Markdown Studio.
  */
 export function PrReportDrawer() {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [flow, setFlow] = useState<FlowKind>('swap.exactIn');
   const [editorTab, setEditorTab] = useState<'idl' | 'fixture'>('idl');
   const [idlText, setIdlText] = useState('');
@@ -331,14 +348,22 @@ export function PrReportDrawer() {
     try {
       parsedIdl = JSON.parse(idlText) as Record<string, unknown>;
     } catch (err) {
-      setError(`Invalid Codama IDL JSON: ${(err as Error).message}`);
+      setError(
+        isTr
+          ? `Geçersiz Codama IDL JSON: ${(err as Error).message}`
+          : `Invalid Codama IDL JSON: ${(err as Error).message}`,
+      );
       return;
     }
 
     try {
       parsedFixture = JSON.parse(fixtureText) as Record<string, unknown>;
     } catch (err) {
-      setError(`Invalid Fixture JSON: ${(err as Error).message}`);
+      setError(
+        isTr
+          ? `Geçersiz Senaryo (Fixture) JSON: ${(err as Error).message}`
+          : `Invalid Fixture JSON: ${(err as Error).message}`,
+      );
       return;
     }
 
@@ -360,7 +385,10 @@ export function PrReportDrawer() {
       }
       setResult(json);
     } catch (err) {
-      setError((err as Error).message || 'Custom verification failed.');
+      setError(
+        (err as Error).message ||
+          (isTr ? 'Özel doğrulama başarısız oldu.' : 'Custom verification failed.'),
+      );
     } finally {
       setRunning(false);
     }
@@ -417,7 +445,11 @@ export function PrReportDrawer() {
       setEditorTab('idl');
       setError(null);
     } catch {
-      setError('Cannot apply quick patch: fix JSON syntax in IDL editor first.');
+      setError(
+        isTr
+          ? 'Hızlı yama uygulanamadı: önce IDL editöründeki JSON sözdizimini düzeltin.'
+          : 'Cannot apply quick patch: fix JSON syntax in IDL editor first.',
+      );
     }
   };
 
@@ -436,10 +468,12 @@ export function PrReportDrawer() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
-            IDL &amp; PR <em className="italic font-normal">Studio</em>
+            IDL &amp; PR <em className="italic font-normal">{isTr ? 'Stüdyosu' : 'Studio'}</em>
           </h1>
           <p className="text-[15px] text-[#52525B] mt-1.5">
-            Edit a Codama IDL, inject a bug with one click, and preview the exact GitHub PR comment.
+            {isTr
+              ? 'Bir Codama IDL dosyasını düzenleyin, tek tıkla hata enjekte edin ve gerçek GitHub PR yorumunu önizleyin.'
+              : 'Edit a Codama IDL, inject a bug with one click, and preview the exact GitHub PR comment.'}
           </p>
         </div>
 
@@ -454,7 +488,7 @@ export function PrReportDrawer() {
                 : 'text-[#52525B] hover:text-[#0A0A0D]'
             }`}
           >
-            Swap Template
+            {isTr ? 'Takas Şablonu' : 'Swap Template'}
           </button>
           <button
             type="button"
@@ -466,7 +500,7 @@ export function PrReportDrawer() {
                 : 'text-[#52525B] hover:text-[#0A0A0D]'
             }`}
           >
-            Stake Template
+            {isTr ? 'Stake Şablonu' : 'Stake Template'}
           </button>
         </div>
       </div>
@@ -512,7 +546,7 @@ export function PrReportDrawer() {
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  Fixture
+                  {isTr ? 'Senaryo (Fixture)' : 'Fixture'}
                 </button>
               </div>
             </div>
@@ -530,7 +564,7 @@ export function PrReportDrawer() {
                 onClick={() => applyQuickIdlPatch('decimals-8')}
                 className="px-2.5 py-1 rounded-lg border border-amber-400/40 bg-amber-500/15 font-mono text-[11px] text-amber-200 hover:bg-amber-500/25 cursor-pointer transition-colors"
               >
-                + Decimals 9→8
+                {isTr ? '+ Ondalık 9→8' : '+ Decimals 9→8'}
               </button>
             </div>
           </div>
@@ -553,7 +587,15 @@ export function PrReportDrawer() {
                 onChange={(e) => setRunMutations(e.target.checked)}
                 className="accent-emerald-400"
               />
-              Include <code className="font-mono text-emerald-300">--mutate</code> sweep
+              {isTr ? (
+                <>
+                  <code className="font-mono text-emerald-300">--mutate</code> taramasını dahil et
+                </>
+              ) : (
+                <>
+                  Include <code className="font-mono text-emerald-300">--mutate</code> sweep
+                </>
+              )}
             </label>
             <button
               type="button"
@@ -566,7 +608,7 @@ export function PrReportDrawer() {
               ) : (
                 <Play className="w-3.5 h-3.5 fill-current" />
               )}
-              Run Live Verification
+              {isTr ? 'Canlı Doğrulamayı Çalıştır' : 'Run Live Verification'}
             </button>
           </div>
         </div>
@@ -577,7 +619,7 @@ export function PrReportDrawer() {
             <div className="flex items-center gap-2">
               <GitPullRequest className="w-4 h-4 text-emerald-600" />
               <span className="font-display font-semibold text-base text-[#0A0A0D]">
-                GitHub PR Comment Preview
+                {isTr ? 'GitHub PR Yorum Önizlemesi' : 'GitHub PR Comment Preview'}
               </span>
             </div>
 
@@ -594,7 +636,13 @@ export function PrReportDrawer() {
                         : 'text-[#52525B] hover:text-[#0A0A0D]'
                     }`}
                   >
-                    {m === 'rendered' ? 'Preview' : 'Raw MD'}
+                    {m === 'rendered'
+                      ? isTr
+                        ? 'Önizleme'
+                        : 'Preview'
+                      : isTr
+                        ? 'Ham MD'
+                        : 'Raw MD'}
                   </button>
                 ))}
               </div>
@@ -605,7 +653,13 @@ export function PrReportDrawer() {
                 className="apple-btn-ink inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-sans text-xs font-semibold cursor-pointer disabled:opacity-40"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy'}
+                {copied
+                  ? isTr
+                    ? 'Kopyalandı'
+                    : 'Copied'
+                  : isTr
+                    ? 'Kopyala'
+                    : 'Copy'}
               </button>
             </div>
           </div>
@@ -645,11 +699,14 @@ export function PrReportDrawer() {
               <div className="h-full min-h-[280px] rounded-2xl flex flex-col items-center justify-center text-center p-6 border border-dashed border-black/15 bg-white/50">
                 <GitPullRequest className="w-6 h-6 text-[#71717A] mb-2.5" />
                 <div className="font-display font-semibold text-base text-[#0A0A0D]">
-                  Ready to Verify Custom IDL &amp; Fixture
+                  {isTr
+                    ? 'Özel IDL & Fixture Doğrulamaya Hazır'
+                    : 'Ready to Verify Custom IDL & Fixture'}
                 </div>
                 <p className="font-sans text-xs text-[#52525B] mt-1.5 max-w-sm leading-relaxed">
-                  Click &ldquo;Run Live Verification&rdquo; to execute your edited Codama IDL against
-                  @intentdiff/core and preview the exact GitHub PR comment Markdown.
+                  {isTr
+                    ? 'Düzenlediğiniz Codama IDL dosyasını @intentdiff/core motoruyla test etmek ve gerçek GitHub PR Markdown yorumunu görmek için “Canlı Doğrulamayı Çalıştır” butonuna tıklayın.'
+                    : 'Click “Run Live Verification” to execute your edited Codama IDL against @intentdiff/core and preview the exact GitHub PR comment Markdown.'}
                 </p>
               </div>
             )}

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useLocale } from '@/lib/i18n';
 
 interface SpotlightPreloaderProps {
   forceOpen?: boolean;
@@ -18,6 +19,8 @@ export function SpotlightPreloader({
   forceOpen = false,
   onFinish,
 }: SpotlightPreloaderProps) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [visible, setVisible] = useState(true);
   const [percent, setPercent] = useState(1);
 
@@ -103,14 +106,16 @@ export function SpotlightPreloader({
           {/* Top Bar: Subtle Story Label + Skip */}
           <div className="absolute top-6 inset-x-6 sm:inset-x-10 z-20 flex items-center justify-between font-mono text-xs text-[#F5C6B4]/75">
             <span className="uppercase tracking-[0.16em]">
-              Blind Signing Exposure · Scanning Bytes
+              {isTr
+                ? 'Kör İmzalama Riski · Baytlar Taranıyor'
+                : 'Blind Signing Exposure · Scanning Bytes'}
             </span>
             <button
               type="button"
               onClick={handleSkip}
               className="px-3.5 py-1.5 rounded-full border border-[#F5C6B4]/25 bg-black/30 hover:bg-black/55 text-[#F5C6B4] cursor-pointer transition-colors"
             >
-              Skip Intro
+              {isTr ? 'İntroyu Geç' : 'Skip Intro'}
             </button>
           </div>
 
@@ -249,10 +254,16 @@ export function SpotlightPreloader({
           <div className="absolute bottom-8 left-6 sm:left-10 z-20 max-w-xs hidden sm:block">
             <p className="font-sans text-xs text-[#F5C6B4]/80 leading-relaxed">
               {percent < 45
-                ? 'A user prepares to sign an unsigned Solana transaction…'
+                ? isTr
+                  ? 'Bir kullanıcı imzasız bir Solana işlemini imzalamaya hazırlanıyor…'
+                  : 'A user prepares to sign an unsigned Solana transaction…'
                 : percent < 85
-                  ? 'Hidden slippage & omitted IDL fields lurk beneath the prompt…'
-                  : 'Illuminating every byte with IntentDiff Clear Signing.'}
+                  ? isTr
+                    ? 'Gizli slippage ve eksik IDL alanları ekranın altında saklanıyor…'
+                    : 'Hidden slippage & omitted IDL fields lurk beneath the prompt…'
+                  : isTr
+                    ? 'IntentDiff Clear Signing ile her bayt aydınlatılıyor.'
+                    : 'Illuminating every byte with IntentDiff Clear Signing.'}
             </p>
           </div>
 

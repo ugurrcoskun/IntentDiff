@@ -330,7 +330,7 @@ export function IntentDiffStudio({
               onClick={() => void fetchPresets()}
               className="px-3.5 py-1.5 rounded-full bg-red-600 text-white text-xs font-medium cursor-pointer shrink-0"
             >
-              Retry
+              {isTr ? 'Tekrar Dene' : 'Retry'}
             </button>
           </div>
         )}
@@ -339,10 +339,14 @@ export function IntentDiffStudio({
           <div className="apple-glass-light rounded-3xl p-16 flex flex-col items-center justify-center gap-3 text-center">
             <Loader2 className="w-6 h-6 text-[#0A0A0D] animate-spin" />
             <div className="font-serif text-2xl text-[#0A0A0D]">
-              Running Live Codama Verification Engine…
+              {isTr
+                ? 'Canlı Codama Doğrulama Motoru Çalıştırılıyor…'
+                : 'Running Live Codama Verification Engine…'}
             </div>
             <div className="font-mono text-xs text-[#71717A]">
-              Executing @solana/kit message decoders + {engineLabel}
+              {isTr
+                ? `@solana/kit mesaj çözücüleri + ${engineLabel} çalıştırılıyor`
+                : `Executing @solana/kit message decoders + ${engineLabel}`}
             </div>
           </div>
         ) : (
@@ -388,11 +392,14 @@ export function IntentDiffStudio({
           <div className="flex items-center gap-2 text-[#3F3F46]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
             <span>
-              Live engine: <span className="text-[#0A0A0D] font-medium">{engineLabel}</span>
+              {isTr ? 'Canlı motor:' : 'Live engine:'}{' '}
+              <span className="text-[#0A0A0D] font-medium">{engineLabel}</span>
             </span>
           </div>
-          <div className="text-[11px] text-[#71717A]">
-            Interactive hardware simulations powered by live Codama output.
+          <div className="text-xs text-[#71717A]">
+            {isTr
+              ? 'Canlı Codama çıktısıyla çalışan interaktif donanım simülasyonları.'
+              : 'Interactive hardware simulations powered by live Codama output.'}
           </div>
         </div>
       </footer>

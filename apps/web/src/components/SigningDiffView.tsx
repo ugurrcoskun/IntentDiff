@@ -28,8 +28,17 @@ import {
   getLayerDiagnosis,
   truncateAddress,
 } from '@/lib/format';
+import { useLocale } from '@/lib/i18n';
 import { TiltGlassCard } from './LiquidMotion';
 import { WalletMockCard } from './WalletMockCard';
+
+const PRESET_TITLES_TR: Record<string, string> = {
+  'swap-pass': 'Sağlıklı Takas (100 USDC → min 0.62 SOL)',
+  'swap-builder-drift': 'Builder Slippage Hatası (Niyet 0.62 → Mesaj 0.60 SOL)',
+  'swap-decimal-drift': 'IDL Ondalık Kayması (Mesaj 0.62 → Ekran 6.2 SOL)',
+  'swap-blind-spot': 'Gizli Slippage Kör Noktası (minAmountOut atlandı)',
+  'stake-legacy-bug': 'Stake Çekim: Eski Clock Yerleşimi ve Ekstra İmzacı',
+};
 
 interface SigningDiffViewProps {
   presets: PresetRunEntry[];
@@ -72,7 +81,7 @@ function StatusIcon({
   return <AlertTriangle className={`${className} text-amber-600`} />;
 }
 
-function ComparisonRow({ item }: { item: FieldComparison }) {
+function ComparisonRow({ item, isTr }: { item: FieldComparison; isTr: boolean }) {
   return (
     <div className="px-5 py-3.5 border-b border-black/[0.06] last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div className="min-w-0">
@@ -95,7 +104,7 @@ function ComparisonRow({ item }: { item: FieldComparison }) {
         </span>
         <span className="text-[#A1A1AA]">→</span>
         <span
-          title={item.actual ?? 'Omitted'}
+          title={item.actual ?? (isTr ? 'Gizlendi' : 'Omitted')}
           className={`font-semibold truncate max-w-[170px] ${
             item.status === 'PASS'
               ? 'text-emerald-700'
@@ -108,14 +117,16 @@ function ComparisonRow({ item }: { item: FieldComparison }) {
             ? item.actual.length > 20
               ? truncateAddress(item.actual, 7, 5)
               : item.actual
-            : 'Omitted'}
+            : isTr
+              ? 'Gizlendi'
+              : 'Omitted'}
         </span>
       </div>
     </div>
   );
 }
 
-function MutationFindingCard({ finding }: { finding: MutationFinding }) {
+function MutationFindingCard({ finding, isTr }: { finding: MutationFinding; isTr: boolean }) {
   const isBlindSpot = finding.status === 'BLIND_SPOT';
   const style = lightBadge(finding.status === 'BLIND_SPOT' ? 'BLIND_SPOT' : 'VISIBLE_CHANGE');
   return (
@@ -139,7 +150,7 @@ function MutationFindingCard({ finding }: { finding: MutationFinding }) {
         <span
           className={`font-mono text-[11px] uppercase px-2.5 py-0.5 rounded-full border ${style.pill}`}
         >
-          {isBlindSpot ? 'Blind Spot' : 'Visible'}
+          {isBlindSpot ? (isTr ? 'Kör Nokta' : 'Blind Spot') : isTr ? 'Görünür' : 'Visible'}
         </span>
       </div>
 
@@ -157,6 +168,8 @@ export function SigningDiffView({
   onOpenPrMarkdown,
   onJumpToMutationLab,
 }: SigningDiffViewProps) {
+  const { locale } = useLocale();
+  const isTr = locale === 'tr';
   const [showTechnical, setShowTechnical] = useState(false);
   const [detailTab, setDetailTab] = useState<DetailTab>('mutations');
   const [rawEncoding, setRawEncoding] = useState<'hex' | 'base64'>('hex');
@@ -167,7 +180,9 @@ export function SigningDiffView({
   if (!activeEntry) {
     return (
       <div className="apple-glass-light rounded-3xl p-10 text-center font-sans text-sm text-[#52525B]">
-        No live presets loaded from @intentdiff/core.
+        {isTr
+          ? '@intentdiff/core üzerinden canlı senaryo yüklenemedi.'
+          : 'No live presets loaded from @intentdiff/core.'}
       </div>
     );
   }
@@ -181,6 +196,7 @@ export function SigningDiffView({
     report.messageLayer.status,
     report.previewLayer.status,
     report.mutations.blindSpotCount,
+    locale,
   );
   const decoded = report.messageLayer.decoded;
   const intentEntries = Object.entries(report.intent);
@@ -195,10 +211,20 @@ export function SigningDiffView({
       <section aria-label="Preset Verification Scenarios" className="space-y-4">
         <div>
           <h1 className="font-serif text-4xl sm:text-[46px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0D]">
-            Signing <em className="italic font-normal">Inspector</em>
+            {isTr ? (
+              <>
+                İmza <em className="italic font-normal">Denetleyici</em>
+              </>
+            ) : (
+              <>
+                Signing <em className="italic font-normal">Inspector</em>
+              </>
+            )}
           </h1>
           <p className="text-[15px] text-[#52525B] mt-1.5">
-            Pick a scenario to verify that the wallet screen matches what the user intends to sign.
+            {isTr
+              ? 'Cüzdan ekranının kullanıcının imzalamak istediği işlemle eşleştiğini doğrulamak için bir senaryo seçin.'
+              : 'Pick a scenario to verify that the wallet screen matches what the user intends to sign.'}
           </p>
         </div>
 
@@ -206,6 +232,10 @@ export function SigningDiffView({
           {presets.map((entry) => {
             const isSelected = entry.id === activeEntry.id;
             const st = lightBadge(entry.report.overallStatus);
+            const label =
+              isTr && PRESET_TITLES_TR[entry.id]
+                ? PRESET_TITLES_TR[entry.id]
+                : entry.descriptor.title || entry.label;
             return (
               <button
                 key={entry.id}
@@ -219,7 +249,7 @@ export function SigningDiffView({
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full shrink-0 ${st.dot}`} />
-                <span>{entry.descriptor.title || entry.label}</span>
+                <span>{label}</span>
               </button>
             );
           })}
@@ -242,25 +272,31 @@ export function SigningDiffView({
                   <AlertTriangle className="w-4 h-4" />
                 )}
                 {report.overallStatus === 'PASS'
-                  ? 'Verified · Exit 0'
+                  ? isTr
+                    ? 'Doğrulandı · Exit 0'
+                    : 'Verified · Exit 0'
                   : report.overallStatus === 'FAIL'
-                    ? 'Blocked · Exit 1'
-                    : 'Guarded · Exit 1'}
+                    ? isTr
+                      ? 'Engellendi · Exit 1'
+                      : 'Blocked · Exit 1'
+                    : isTr
+                      ? 'Korumalı · Exit 1'
+                      : 'Guarded · Exit 1'}
               </span>
 
               <div className="flex items-center gap-3.5 font-sans text-xs font-medium text-[#52525B]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className={`w-2 h-2 rounded-full ${msgStyle.dot}`} />
-                  Message
+                  {isTr ? 'Mesaj' : 'Message'}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className={`w-2 h-2 rounded-full ${prevStyle.dot}`} />
-                  Screen
+                  {isTr ? 'Ekran' : 'Screen'}
                 </span>
                 {report.mutations.executed && (
                   <span className="inline-flex items-center gap-1.5">
                     <span className={`w-2 h-2 rounded-full ${mutStyle.dot}`} />
-                    Mutations
+                    {isTr ? 'Mutasyonlar' : 'Mutations'}
                   </span>
                 )}
               </div>
@@ -271,7 +307,7 @@ export function SigningDiffView({
                 {diagnosis.headline}
               </h2>
               <p className="text-[15px] text-[#3F3F46] leading-relaxed">
-                {report.messageLayer.errorMessage ?? diagnosis.detail}
+                {isTr ? diagnosis.detail : (report.messageLayer.errorMessage ?? diagnosis.detail)}
               </p>
             </div>
 
@@ -314,7 +350,7 @@ export function SigningDiffView({
                 className="apple-btn-ink inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-sans font-semibold cursor-pointer"
               >
                 <FlaskConical className="w-4 h-4" />
-                Test in Mutation Lab
+                {isTr ? 'Mutasyon Lab’da Test Et' : 'Test in Mutation Lab'}
                 <ChevronRight className="w-4 h-4" />
               </button>
               <button
@@ -323,7 +359,7 @@ export function SigningDiffView({
                 className="apple-btn-light inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-sans font-semibold cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-[#52525B]" />
-                PR Report
+                {isTr ? 'PR Raporu' : 'PR Report'}
               </button>
             </div>
           </div>
@@ -360,12 +396,15 @@ export function SigningDiffView({
           <div className="flex items-center gap-3">
             <Binary className="w-4 h-4 text-[#52525B]" />
             <span className="font-sans text-sm font-semibold text-[#0A0A0D]">
-              Technical Inspection Details
+              {isTr ? 'Teknik İnceleme Detayları' : 'Technical Inspection Details'}
             </span>
             <span className="hidden sm:inline font-mono text-xs text-[#71717A]">
-              {hasMutations ? `${report.mutations.findings.length} mutations · ` : ''}
-              {report.messageLayer.comparisons.length + report.previewLayer.comparisons.length} assertions
-              {decoded ? ` · ${decoded.accounts.length} accounts` : ''}
+              {hasMutations
+                ? `${report.mutations.findings.length} ${isTr ? 'mutasyon' : 'mutations'} · `
+                : ''}
+              {report.messageLayer.comparisons.length + report.previewLayer.comparisons.length}{' '}
+              {isTr ? 'kontrol' : 'assertions'}
+              {decoded ? ` · ${decoded.accounts.length} ${isTr ? 'hesap' : 'accounts'}` : ''}
             </span>
           </div>
           <ChevronDown
@@ -397,7 +436,7 @@ export function SigningDiffView({
                       }`}
                     >
                       <FlaskConical className="w-3.5 h-3.5" />
-                      Mutations ({report.mutations.findings.length})
+                      {isTr ? 'Mutasyonlar' : 'Mutations'} ({report.mutations.findings.length})
                     </button>
                   )}
                   <button
@@ -410,7 +449,7 @@ export function SigningDiffView({
                     }`}
                   >
                     <ListChecks className="w-3.5 h-3.5" />
-                    Assertions
+                    {isTr ? 'Kontroller' : 'Assertions'}
                   </button>
                   <button
                     type="button"
@@ -422,7 +461,7 @@ export function SigningDiffView({
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
-                    Wire Bytes &amp; Accounts
+                    {isTr ? 'Wire Byte & Hesaplar' : 'Wire Bytes & Accounts'}
                   </button>
                 </div>
 
@@ -432,6 +471,7 @@ export function SigningDiffView({
                       <MutationFindingCard
                         key={`${finding.targetField}-${idx}`}
                         finding={finding}
+                        isTr={isTr}
                       />
                     ))}
                   </div>
@@ -441,30 +481,42 @@ export function SigningDiffView({
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                     <div className="rounded-2xl bg-white border border-black/[0.07] overflow-hidden">
                       <div className="px-5 py-3 border-b border-black/[0.06] font-sans text-xs font-semibold text-[#52525B] bg-black/[0.02]">
-                        Intent → Message Checks
+                        {isTr ? 'Niyet → Mesaj Kontrolleri' : 'Intent → Message Checks'}
                       </div>
                       {report.messageLayer.comparisons.length > 0 ? (
                         report.messageLayer.comparisons.map((cmp, idx) => (
-                          <ComparisonRow key={`msg-${cmp.field}-${idx}`} item={cmp} />
+                          <ComparisonRow
+                            key={`msg-${cmp.field}-${idx}`}
+                            item={cmp}
+                            isTr={isTr}
+                          />
                         ))
                       ) : (
                         <div className="p-4 font-sans text-xs text-amber-700">
-                          {report.messageLayer.errorMessage ?? 'Skipped due to safety guard.'}
+                          {report.messageLayer.errorMessage ??
+                            (isTr ? 'Güvenlik koruması nedeniyle atlandı.' : 'Skipped due to safety guard.')}
                         </div>
                       )}
                     </div>
 
                     <div className="rounded-2xl bg-white border border-black/[0.07] overflow-hidden">
                       <div className="px-5 py-3 border-b border-black/[0.06] font-sans text-xs font-semibold text-[#52525B] bg-black/[0.02]">
-                        Message → Preview Checks
+                        {isTr ? 'Mesaj → Önizleme Kontrolleri' : 'Message → Preview Checks'}
                       </div>
                       {report.previewLayer.comparisons.length > 0 ? (
                         report.previewLayer.comparisons.map((cmp, idx) => (
-                          <ComparisonRow key={`prev-${cmp.field}-${idx}`} item={cmp} />
+                          <ComparisonRow
+                            key={`prev-${cmp.field}-${idx}`}
+                            item={cmp}
+                            isTr={isTr}
+                          />
                         ))
                       ) : (
                         <div className="p-4 font-sans text-xs text-amber-700">
-                          {report.previewLayer.errorMessage ?? 'Preview assertions unavailable.'}
+                          {report.previewLayer.errorMessage ??
+                            (isTr
+                              ? 'Önizleme kontrolleri kullanılamıyor.'
+                              : 'Preview assertions unavailable.')}
                         </div>
                       )}
                     </div>
@@ -489,7 +541,7 @@ export function SigningDiffView({
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="font-sans text-xs font-semibold text-[#52525B]">
-                              Compiled Wire Payload
+                              {isTr ? 'Derlenen Wire Verisi' : 'Compiled Wire Payload'}
                             </span>
                             <div className="inline-flex p-0.5 rounded-lg bg-black/[0.05] border border-black/[0.07]">
                               {(['hex', 'base64'] as const).map((enc) => (
@@ -536,7 +588,9 @@ export function SigningDiffView({
                     </div>
                   ) : (
                     <div className="rounded-2xl bg-white border border-black/[0.07] p-5 font-sans text-sm text-[#52525B]">
-                      Wire message could not be decoded into safe structured fields.
+                      {isTr
+                        ? 'Wire mesajı güvenli yapısal alanlara çözümlenemedi.'
+                        : 'Wire message could not be decoded into safe structured fields.'}
                     </div>
                   ))}
               </div>
